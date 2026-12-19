@@ -158,6 +158,20 @@ describe("parseAmsReport spool presence", () => {
     ]);
   });
 
+  it("reads the 9 slots of an AMS 3H", () => {
+    const payload = {
+      print: {
+        ams: {
+          tray_exist_bits: "1090000000",
+          ams: [{ id: "32", info: "6", tray: trays(9) }],
+        },
+      },
+    };
+    expect(presence(payload)).toEqual([
+      [32, [true, false, false, true, false, false, false, false, true]],
+    ]);
+  });
+
   it("keeps a spool without a tag in an AMS 3P as unidentified", () => {
     const payload = {
       print: {
