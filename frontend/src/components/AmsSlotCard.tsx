@@ -7,7 +7,7 @@ import { spoolHexes } from "./spoolLabel";
 import { useMatchStatus } from "./matchStatus";
 import { spoolFillColor } from "./spoolFillColor";
 import { spoolLabels } from "./spoolLabel";
-import type { AmsSlot } from "../api";
+import type { AmsModel, AmsSlot } from "../api";
 
 export function amsSlotKey(s: AmsSlot): string {
   return `${s.ams_id}/${s.slot_id}`;
@@ -47,7 +47,13 @@ function SlotFill({
   );
 }
 
-export function AmsSlotCard({ s }: { s: AmsSlot }) {
+export function AmsSlotCard({
+  s,
+  amsModel,
+}: {
+  s: AmsSlot;
+  amsModel: AmsModel | null;
+}) {
   const isEmpty = s.match_type === "empty";
   const isUnknownSpool = s.match_type === "unidentified";
   const [opened, { open, close }] = useDisclosure(false);
@@ -148,7 +154,12 @@ export function AmsSlotCard({ s }: { s: AmsSlot }) {
         </Stack>
       </Card>
       {!isEmpty && (
-        <AmsSlotDetailModal slot={s} opened={opened} onClose={close} />
+        <AmsSlotDetailModal
+          slot={s}
+          amsModel={amsModel}
+          opened={opened}
+          onClose={close}
+        />
       )}
     </>
   );

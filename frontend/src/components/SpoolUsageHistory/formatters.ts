@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import type { AmsModel } from "../../api";
 import { amsLabel } from "../amsLabel";
 
 const DATE_KEY = "date";
@@ -41,6 +42,7 @@ export function formatAmsSlot(
   t: TFunction,
   amsId: number,
   slotId: number,
+  amsModel: AmsModel | null = null,
 ): string {
-  return `${amsLabel(amsId)} · ${t("slot.label", { n: slotId + 1 })}`;
+  return `${amsLabel(amsId, amsModel)} · ${t("slot.label", { n: slotId + 1 })}`;
 }

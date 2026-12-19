@@ -1,4 +1,4 @@
-import type { SpoolReading } from "@pandaroo/shared";
+import type { AmsModel, SpoolReading } from "@pandaroo/shared";
 import type { ParsedAmsUnit } from "./types.js";
 
 export function toSpoolReading(tray: unknown): SpoolReading | null {
@@ -44,10 +44,58 @@ export function decodeNozzleId(info: unknown): number | null {
   return id;
 }
 
-function parseHexBits(value: unknown): number | null {
-  if (typeof value !== "string" || value.length === 0) return null;
-  const n = parseInt(value, 16);
-  return Number.isFinite(n) ? n : null;
+export function decodeAmsType(info: unknown): number | null {
+  if (info == null) return null;
+  const parsed = parseInt(String(info), 16);
+  if (!Number.isFinite(parsed)) return null;
+  return parsed & 0xf;
+}
+
+const AMS_MODELS: Record<number, AmsModel> = {
+  1: "AMS",
+  2: "AMS Lite",
+  3: "AMS 2 Pro",
+  4: "AMS HT",
+  5: "AMS Lite",
+  6: "AMS 3H",
+  7: "AMS 3P",
+};
+
+export function amsModel(type: number | null): AmsModel | null {
+  return type != null ? (AMS_MODELS[type] ?? null) : null;
+}
+
+function parseHexBits(value: unknown): bigint | null {
+  if (typeof value !== "string" || !/^[0-9a-f]+$/i.test(value)) return null;
+  return BigInt(`0x${value}`);
+}
+
+// Bit position in `tray_exist_bits` per AMS type, as in Bambu Studio's DevAms::GetTrayId.
+function trayExistBit(
+  type: number | null,
+  amsId: number,
+  slotId: number,
+): number | null {
+  switch (type) {
+    case 1:
+    case 2:
+    case 3:
+      return amsId * 4 + slotId;
+    case 4:
+      return 16 + (amsId - 128) + slotId;
+    case 5:
+      return 24 + slotId;
+    case 6:
+      return 28 + slotId;
+    case 7:
+      return 37 + slotId;
+    case null:
+      if (amsId < 4) return amsId * 4 + slotId;
+      if (amsId >= 128) return 16 + (amsId - 128) + slotId;
+      return null;
+    default:
+      return null;
+  }
 }
 
 export function parseAmsReport(
@@ -64,23 +112,26 @@ export function parseAmsReport(
   const amsList = amsPayload?.ams;
   if (!Array.isArray(amsList)) return [];
 
-  const previousNozzle = new Map<number, number | null>();
-  for (const u of previousUnits) previousNozzle.set(u.id, u.nozzle_id);
+  const previousById = new Map<number, ParsedAmsUnit>();
+  for (const u of previousUnits) previousById.set(u.id, u);
 
   const units: ParsedAmsUnit[] = [];
   for (const ams of amsList) {
     const amsId = Number(ams?.id ?? 0);
-    const decoded = decodeNozzleId(ams?.info);
+    const previous = previousById.get(amsId);
     // Bambu sends partial AMS updates without `info`; fall back to the last
-    // known nozzle id so the value doesn't flicker to null between pushalls.
-    const nozzleId = decoded ?? previousNozzle.get(amsId) ?? null;
+    // known values so they don't flicker to null between pushalls.
+    const nozzleId = decodeNozzleId(ams?.info) ?? previous?.nozzle_id ?? null;
+    const type = decodeAmsType(ams?.info) ?? previous?.type ?? null;
     const trays: unknown[] = Array.isArray(ams?.tray) ? ams.tray : [];
     const slots = trays.map((tray) => {
       const t = tray as Record<string, unknown> | null;
       const slotId = Number(t?.id ?? 0);
-      const globalBit = amsId * 4 + slotId;
+      const bit = trayExistBit(type, amsId, slotId);
       const hasSpool =
-        trayExistBits != null ? ((trayExistBits >> globalBit) & 1) === 1 : true;
+        trayExistBits != null && bit != null
+          ? ((trayExistBits >> BigInt(bit)) & 1n) === 1n
+          : true;
       return {
         printer_serial: printerSerial,
         ams_id: amsId,
@@ -91,7 +142,7 @@ export function parseAmsReport(
       };
     });
     slots.sort((a, b) => a.slot_id - b.slot_id);
-    units.push({ id: amsId, nozzle_id: nozzleId, slots });
+    units.push({ id: amsId, type, nozzle_id: nozzleId, slots });
   }
   return units;
 }

@@ -39,6 +39,7 @@ describe("parseAmsReport", () => {
     expect(units).toEqual([
       {
         id: 0,
+        type: 3,
         nozzle_id: 0,
         slots: [
           expect.objectContaining({
@@ -130,6 +131,150 @@ describe("parseAmsReport", () => {
       [0, 0],
       [1, 0],
       [128, 1],
+    ]);
+  });
+});
+
+describe("parseAmsReport spool presence", () => {
+  const presence = (payload: unknown) =>
+    parseAmsReport("AC12", payload).map((u) => [
+      u.id,
+      u.slots.map((s) => s.has_spool),
+    ]);
+  const trays = (count: number) =>
+    Array.from({ length: count }, (_, id) => ({ id: String(id) }));
+
+  it("reads the 7 slots of an AMS 3P", () => {
+    const payload = {
+      print: {
+        ams: {
+          tray_exist_bits: "d2000000000",
+          ams: [{ id: "33", info: "140001007", tray: trays(7) }],
+        },
+      },
+    };
+    expect(presence(payload)).toEqual([
+      [33, [true, false, false, true, false, true, true]],
+    ]);
+  });
+
+  it("reads the 9 slots of an AMS 3H", () => {
+    const payload = {
+      print: {
+        ams: {
+          tray_exist_bits: "1090000000",
+          ams: [{ id: "32", info: "6", tray: trays(9) }],
+        },
+      },
+    };
+    expect(presence(payload)).toEqual([
+      [32, [true, false, false, true, false, false, false, false, true]],
+    ]);
+  });
+
+  it("keeps a spool without a tag in an AMS 3P as unidentified", () => {
+    const payload = {
+      print: {
+        ams: {
+          tray_exist_bits: "fe000000000",
+          ams: [
+            {
+              id: "33",
+              info: "140001007",
+              tray: [
+                {
+                  id: "0",
+                  tray_id_name: "A00-P6",
+                  tray_type: "PLA",
+                  tray_uuid: "UUID-A",
+                },
+                {
+                  id: "1",
+                  tray_id_name: "",
+                  tray_type: "",
+                  tray_sub_brands: "",
+                  tray_uuid: "00000000000000000000000000000000",
+                },
+              ],
+            },
+          ],
+        },
+      },
+    };
+    const [unit] = parseAmsReport("AC12", payload);
+    expect(unit?.slots[0]?.spool?.variant_id).toBe("A00-P6");
+    expect(unit?.slots[1]).toMatchObject({ has_spool: true, spool: null });
+  });
+
+  it("reads an AMS HT next to 4-slot units", () => {
+    const payload = {
+      print: {
+        ams: {
+          tray_exist_bits: "20061",
+          ams: [
+            { id: "0", info: "1003", tray: trays(4) },
+            { id: "1", info: "1003", tray: trays(4) },
+            { id: "128", info: "2104", tray: trays(1) },
+            { id: "129", info: "2104", tray: trays(1) },
+          ],
+        },
+      },
+    };
+    expect(presence(payload)).toEqual([
+      [0, [true, false, false, false]],
+      [1, [false, true, true, false]],
+      [128, [false]],
+      [129, [true]],
+    ]);
+  });
+
+  it("reads 4-slot units and AMS HT when the firmware sends no info", () => {
+    const payload = {
+      print: {
+        ams: {
+          tray_exist_bits: "10020",
+          ams: [
+            { id: "1", tray: trays(4) },
+            { id: "128", tray: trays(1) },
+          ],
+        },
+      },
+    };
+    expect(presence(payload)).toEqual([
+      [1, [false, true, false, false]],
+      [128, [true]],
+    ]);
+  });
+
+  it("keeps the AMS type from previous units when partial updates omit the info field", () => {
+    const initial = parseAmsReport("AC12", {
+      print: {
+        ams: {
+          tray_exist_bits: "0",
+          ams: [{ id: "33", info: "140001007", tray: trays(7) }],
+        },
+      },
+    });
+    const updated = parseAmsReport(
+      "AC12",
+      {
+        print: {
+          ams: {
+            tray_exist_bits: "2000000000",
+            ams: [{ id: "33", tray: trays(7) }],
+          },
+        },
+      },
+      initial,
+    );
+    expect(updated[0]?.slots.map((s) => s.has_spool)).toEqual([
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
     ]);
   });
 });

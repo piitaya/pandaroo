@@ -1,4 +1,9 @@
-export { parseAmsReport, decodeNozzleId, toSpoolReading } from "./parse.js";
+export {
+  parseAmsReport,
+  decodeNozzleId,
+  toSpoolReading,
+  amsModel,
+} from "./parse.js";
 export { classifyMqttError } from "./errors.js";
 export { type PrinterRuntime, type InternalClient } from "./connection.js";
 export {

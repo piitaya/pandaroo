@@ -11,6 +11,7 @@ export interface ParsedSlot {
 
 export interface ParsedAmsUnit {
   id: number;
+  type: number | null;
   nozzle_id: number | null;
   slots: ParsedSlot[];
 }

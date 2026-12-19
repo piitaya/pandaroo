@@ -45,7 +45,7 @@ describe("AmsChangeDetector", () => {
     bus.on("spool:detected", detected);
 
     bus.emit("ams:reported", printer, [
-      { id: 0, nozzle_id: 0, slots: [makeSlot()] },
+      { id: 0, type: 3, nozzle_id: 0, slots: [makeSlot()] },
     ]);
 
     expect(detected).toHaveBeenCalledOnce();
@@ -67,7 +67,7 @@ describe("AmsChangeDetector", () => {
     const detected = vi.fn();
     bus.on("spool:detected", detected);
 
-    const units = [{ id: 0, nozzle_id: 0, slots: [makeSlot()] }];
+    const units = [{ id: 0, type: 3, nozzle_id: 0, slots: [makeSlot()] }];
     bus.emit("ams:reported", printer, units);
     bus.emit("ams:reported", printer, units);
 
@@ -85,7 +85,7 @@ describe("AmsChangeDetector", () => {
     bus.on("spool:detected", detected);
 
     bus.emit("ams:reported", printer, [
-      { id: 0, nozzle_id: 0, slots: [makeSlot()] },
+      { id: 0, type: 3, nozzle_id: 0, slots: [makeSlot()] },
     ]);
 
     const changedSpool: SpoolReading = {
@@ -95,6 +95,7 @@ describe("AmsChangeDetector", () => {
     bus.emit("ams:reported", printer, [
       {
         id: 0,
+        type: 3,
         nozzle_id: 0,
         slots: [makeSlot({ spool: changedSpool })],
       },
@@ -114,7 +115,7 @@ describe("AmsChangeDetector", () => {
     bus.on("spool:slot-exited", exited);
 
     bus.emit("ams:reported", printer, [
-      { id: 0, nozzle_id: 0, slots: [makeSlot()] },
+      { id: 0, type: 3, nozzle_id: 0, slots: [makeSlot()] },
     ]);
 
     const emptySlot: AmsSlot = {
@@ -123,7 +124,7 @@ describe("AmsChangeDetector", () => {
       spool: null,
     };
     bus.emit("ams:reported", printer, [
-      { id: 0, nozzle_id: 0, slots: [emptySlot] },
+      { id: 0, type: 3, nozzle_id: 0, slots: [emptySlot] },
     ]);
 
     expect(exited).toHaveBeenCalledOnce();
@@ -146,7 +147,7 @@ describe("AmsChangeDetector", () => {
     bus.on("spool:slot-exited", exited);
 
     bus.emit("ams:reported", printer, [
-      { id: 0, nozzle_id: 0, slots: [makeSlot()] },
+      { id: 0, type: 3, nozzle_id: 0, slots: [makeSlot()] },
     ]);
 
     const swappedSpool: SpoolReading = {
@@ -156,6 +157,7 @@ describe("AmsChangeDetector", () => {
     bus.emit("ams:reported", printer, [
       {
         id: 0,
+        type: 3,
         nozzle_id: 0,
         slots: [makeSlot({ spool: swappedSpool })],
       },
@@ -175,7 +177,7 @@ describe("AmsChangeDetector", () => {
     const detected = vi.fn();
     bus.on("spool:detected", detected);
 
-    const units = [{ id: 0, nozzle_id: 0, slots: [makeSlot()] }];
+    const units = [{ id: 0, type: 3, nozzle_id: 0, slots: [makeSlot()] }];
     bus.emit("ams:reported", printer, units);
     bus.emit("ams:reported", printer, units);
     expect(detected).toHaveBeenCalledOnce();
@@ -210,6 +212,7 @@ describe("AmsChangeDetector", () => {
     bus.emit("ams:reported", printer, [
       {
         id: 0,
+        type: 3,
         nozzle_id: 0,
         slots: [makeSlot({ spool: noTagSpool })],
       },

@@ -2,6 +2,7 @@ import type { AmsSlot, Printer } from "@pandaroo/shared";
 import { matchSlot, type Mapping } from "../filament-catalog.js";
 import type { ConfigStore } from "../config-store.js";
 import {
+  amsModel,
   listRuntimes,
   type PrinterConnectionPool,
 } from "../clients/bambu/index.js";
@@ -24,6 +25,7 @@ export function listPrinterStatuses({
     const runtime = bySerial.get(p.serial);
     const ams_units = (runtime?.ams_units ?? []).map((unit) => ({
       id: unit.id,
+      model: amsModel(unit.type),
       nozzle_id: unit.nozzle_id,
       slots: unit.slots.map((slot): AmsSlot => {
         const match = matchSlot(slot, mapping.byId);
