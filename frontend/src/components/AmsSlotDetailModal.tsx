@@ -22,7 +22,7 @@ import { ReportUnknownFilamentAlert } from "./ReportUnknownFilamentAlert";
 import { spoolFillColor } from "./spoolFillColor";
 import { spoolLabels } from "./spoolLabel";
 import { useSlotSpool } from "../hooks";
-import type { AmsSlot, Spool } from "../api";
+import type { AmsModel, AmsSlot, Spool } from "../api";
 
 function ReadingSection({ slot }: { slot: AmsSlot }) {
   const { t } = useTranslation();
@@ -221,16 +221,18 @@ function LinkedSpoolCard({
 
 export function AmsSlotDetailModal({
   slot,
+  amsModel,
   opened,
   onClose,
 }: {
   slot: AmsSlot;
+  amsModel: AmsModel | null;
   opened: boolean;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
   const slotName = t("slot.label", { n: slot.slot_id + 1 });
-  const title = `${amsLabel(slot.ams_id)} · ${slotName}`;
+  const title = `${amsLabel(slot.ams_id, amsModel)} · ${slotName}`;
   const spool = useSlotSpool(slot.reading?.tag_id);
 
   return (

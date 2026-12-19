@@ -55,6 +55,7 @@ export interface AmsLocation {
   printer_serial: string;
   printer_name: string;
   ams_id: number;
+  ams_model: AmsModel | null;
   slot_id: number;
 }
 
@@ -204,8 +205,12 @@ export interface AmsSlot {
 // AMS unit — a physical AMS module
 // ---------------------------------------------------------------------------
 
+export type AmsModel =
+  "AMS" | "AMS Lite" | "AMS 2 Pro" | "AMS HT" | "AMS 3H" | "AMS 3P";
+
 export interface AmsUnit {
   id: number;
+  model: AmsModel | null;
   nozzle_id: number | null;
   slots: AmsSlot[];
 }

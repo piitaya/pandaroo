@@ -16,6 +16,7 @@ import {
   type Printer,
   type Spool,
   type AmsLocation,
+  type AmsModel,
 } from "./api";
 import type { SpoolReading } from "@pandaroo/shared";
 import {
@@ -156,6 +157,7 @@ function buildSlotInfoMap(
             printer_serial: printer.serial,
             printer_name: printer.name,
             ams_id: unit.id,
+            ams_model: unit.model,
             slot_id: slot.slot_id,
           },
           reading,
@@ -177,6 +179,15 @@ export function useSpoolLocation(tagId: string): AmsLocation | null {
   return (
     buildSlotInfoMap(printers ?? EMPTY_PRINTERS).get(tagId)?.location ?? null
   );
+}
+
+export function useAmsModel(
+  printerSerial: string | null,
+  amsId: number | null,
+): AmsModel | null {
+  const { data: printers } = usePrinters();
+  const printer = printers?.find((p) => p.serial === printerSerial);
+  return printer?.ams_units.find((u) => u.id === amsId)?.model ?? null;
 }
 
 export function useLoadedTagIds(): ReadonlySet<string> {

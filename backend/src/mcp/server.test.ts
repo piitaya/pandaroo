@@ -119,6 +119,7 @@ const printers: Printer[] = [
     ams_units: [
       {
         id: 0,
+        model: null,
         nozzle_id: null,
         slots: [
           {

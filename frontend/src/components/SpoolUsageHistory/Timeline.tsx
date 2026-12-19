@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { ConfirmModal } from "../ConfirmModal";
-import { useDeleteHistoryEvent } from "../../hooks";
+import { useAmsModel, useDeleteHistoryEvent } from "../../hooks";
 import { EditManualModal } from "./EditManualModal";
 import { formatAmsSlot, formatDateTime } from "./formatters";
 import { pinMeta, SESSION_COLOR } from "./pinMeta";
@@ -198,12 +198,13 @@ function PinContent({
   locale: string;
 }) {
   const meta = pinMeta(pin.kind, t);
+  const amsModel = useAmsModel(pin.event.printer_serial, pin.event.ams_id);
   const dateTime = formatDateTime(pin.t, locale);
   const showAmsChip =
     pin.kind === "enter" || pin.kind === "exit" || pin.kind === "ams_last";
   const chip =
     showAmsChip && pin.event.ams_id != null && pin.event.slot_id != null
-      ? formatAmsSlot(t, pin.event.ams_id, pin.event.slot_id)
+      ? formatAmsSlot(t, pin.event.ams_id, pin.event.slot_id, amsModel)
       : null;
   const remain = pin.event.remain;
 

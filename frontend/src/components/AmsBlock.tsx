@@ -51,7 +51,7 @@ export function AmsBlock({
           whiteSpace: "nowrap",
         }}
       >
-        {amsLabel(ams.id)}
+        {amsLabel(ams.id, ams.model)}
       </Title>
       {showNozzle && <NozzleBadge nozzleId={ams.nozzle_id} />}
     </Group>
@@ -74,7 +74,7 @@ export function AmsBlock({
           spacing={8}
         >
           {ams.slots.map((s) => (
-            <AmsSlotCard key={amsSlotKey(s)} s={s} />
+            <AmsSlotCard key={amsSlotKey(s)} s={s} amsModel={ams.model} />
           ))}
         </SimpleGrid>
       </Stack>

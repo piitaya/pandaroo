@@ -13,6 +13,7 @@ export type {
   AmsSlot,
   AmsUnit,
   AmsLocation,
+  AmsModel,
   PrinterErrorCode,
   CatalogEntry,
 } from "@pandaroo/shared";
