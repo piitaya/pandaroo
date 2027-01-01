@@ -267,15 +267,15 @@ function SpoolSheetContent({
           </dl>
           <div className={classes.tiles}>
             <ActionTile
+              icon={IconHistory}
+              label={t("history.title")}
+              onClick={() => setMode("history")}
+            />
+            <ActionTile
               icon={IconWeight}
               label={t("inventory.adjust")}
               disabled={amsManagesRemain}
               onClick={() => adjustFrom(known ?? 50)}
-            />
-            <ActionTile
-              icon={IconHistory}
-              label={t("history.title")}
-              onClick={() => setMode("history")}
             />
             <ActionTile
               icon={IconArchive}
