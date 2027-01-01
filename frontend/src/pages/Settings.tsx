@@ -122,7 +122,7 @@ export default function SettingsPage() {
             }
           >
             <Button
-              variant="default"
+              variant="light"
               size="xs"
               fz="sm"
               loading={refresh.isPending}

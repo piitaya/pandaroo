@@ -41,6 +41,11 @@
   padding: var(--inset);
   border-radius: 8px;
   background: var(--panel);
+
+  @mixin light {
+    --button-quiet: var(--mantine-color-white);
+    --button-quiet-hover: var(--mantine-color-gray-0);
+  }
 }
 
 .ask .question {

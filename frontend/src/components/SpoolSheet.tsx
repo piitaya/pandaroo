@@ -224,7 +224,7 @@ function SpoolSheetContent({
                       })
                     : t("to_measure.new")}
                 </SheetButton>
-                <SheetButton variant="default" onClick={() => adjustFrom(50)}>
+                <SheetButton variant="light" onClick={() => adjustFrom(50)}>
                   {t("inventory.adjust")}
                 </SheetButton>
               </SheetActions>

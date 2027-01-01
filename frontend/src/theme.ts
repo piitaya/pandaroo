@@ -2,13 +2,13 @@ import { Button, createTheme, type CSSVariablesResolver } from "@mantine/core";
 
 const NEUTRAL_BUTTONS: Record<string, Record<string, string>> = {
   filled: {
-    "--button-bg": "var(--mantine-color-text)",
-    "--button-hover": "light-dark(#343a40, #e0e0e0)",
+    "--button-bg": "var(--button-main)",
+    "--button-hover": "var(--button-main-hover)",
     "--button-color": "var(--mantine-color-body)",
   },
   light: {
-    "--button-bg": "var(--panel)",
-    "--button-hover": "var(--soft)",
+    "--button-bg": "var(--button-quiet)",
+    "--button-hover": "var(--button-quiet-hover)",
     "--button-color": "var(--mantine-color-text)",
   },
 };

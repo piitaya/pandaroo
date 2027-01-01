@@ -14,7 +14,11 @@
     --selected: var(--mantine-color-gray-3);
     --accent: #e5572d;
     --focus: var(--mantine-color-gray-6);
-    --control: var(--mantine-color-text);
+    --control: var(--mantine-color-gray-8);
+    --button-main: var(--mantine-color-gray-8);
+    --button-main-hover: var(--mantine-color-gray-7);
+    --button-quiet: var(--mantine-color-gray-1);
+    --button-quiet-hover: var(--soft);
     --ring: rgba(0, 0, 0, 0.22);
     --edge: rgba(0, 0, 0, 0.14);
   }
@@ -31,6 +35,10 @@
     --accent: #ff8a61;
     --focus: var(--mantine-color-dark-2);
     --control: var(--mantine-color-dark-2);
+    --button-main: var(--mantine-color-text);
+    --button-main-hover: #e0e0e0;
+    --button-quiet: var(--mantine-color-dark-5);
+    --button-quiet-hover: var(--mantine-color-dark-4);
     --ring: rgba(255, 255, 255, 0.3);
     --edge: rgba(255, 255, 255, 0.18);
   }

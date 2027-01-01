@@ -128,13 +128,7 @@ export function SheetCancel({
 }) {
   const { t } = useTranslation();
   return (
-    <SheetButton
-      color="gray"
-      variant="light"
-      c="inherit"
-      style={{ "--button-bg": "var(--panel)" }}
-      onClick={onClick}
-    >
+    <SheetButton variant="light" onClick={onClick}>
       {label ?? t("common.cancel")}
     </SheetButton>
   );
