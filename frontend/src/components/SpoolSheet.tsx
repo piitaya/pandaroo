@@ -89,11 +89,11 @@ function SpoolSheetContent({
   const labels = spoolLabels(spool);
   const { data: spools = [] } = useSpools();
   const others = labels.primary
-    ? toFilaments(spools)
+    ? (toFilaments(spools)
         .find((f) => f.spools.some((s) => s.tag_id === spool.tag_id))
-        ?.spools.filter((s) => s.tag_id !== spool.tag_id)
-    : undefined;
-  const othersWeight = totalWeight(others ?? []);
+        ?.spools.filter((s) => s.tag_id !== spool.tag_id) ?? [])
+    : [];
+  const othersWeight = totalWeight(others);
   const isAdjusting = mode === "adjust";
   const percent = isAdjusting ? draft : known;
   const grams = remainingWeight({ ...spool, remain: percent });
@@ -245,17 +245,15 @@ function SpoolSheetContent({
                 ].join(" · ")}
               </SheetDetail>
             )}
-            {others && (
+            {others.length > 0 && (
               <SheetDetail label={t("inventory.others")}>
-                {others.length > 0
-                  ? [
-                      othersWeight != null &&
-                        formatWeight(othersWeight, i18n.language),
-                      t("inventory.n_spools", { count: others.length }),
-                    ]
-                      .filter(Boolean)
-                      .join(", ")
-                  : t("inventory.no_others")}
+                {[
+                  othersWeight != null &&
+                    formatWeight(othersWeight, i18n.language),
+                  t("inventory.n_spools", { count: others.length }),
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
               </SheetDetail>
             )}
             <SheetDetail label={t("slot.fields.last_used")}>

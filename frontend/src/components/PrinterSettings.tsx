@@ -1,4 +1,4 @@
-import { Button } from "@mantine/core";
+import { UnstyledButton } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -25,6 +25,7 @@ import { SettingRow } from "./SettingRow";
 import { SortablePrinterRow } from "./SortablePrinterRow";
 import { PrinterFormModal } from "./PrinterFormModal";
 import { ConfirmModal } from "./ConfirmModal";
+import classes from "./PrinterSettings.module.css";
 
 export function PrinterSettings() {
   const { data, error } = useConfig();
@@ -96,14 +97,7 @@ export function PrinterSettings() {
 
   return (
     <>
-      <Section
-        title={t("printers.title")}
-        action={
-          <Button size="xs" fz="sm" onClick={openNew}>
-            {t("printers.add")}
-          </Button>
-        }
-      >
+      <Section title={t("printers.title")}>
         {!data ? (
           <SettingRow
             label={error ? t("printers.failed_to_load") : "…"}
@@ -132,6 +126,9 @@ export function PrinterSettings() {
             </SortableContext>
           </DndContext>
         )}
+        <UnstyledButton className={classes.add} onClick={openNew}>
+          {t("printers.add_printer")}
+        </UnstyledButton>
       </Section>
 
       <PrinterFormModal

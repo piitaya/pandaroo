@@ -24,7 +24,7 @@
 }
 
 .row:focus-visible {
-  outline: 2px solid var(--mantine-color-blue-filled);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
   border-radius: 7px;
 }
@@ -34,7 +34,6 @@
   flex-shrink: 0;
   width: var(--swatch);
   place-items: center;
-  color: var(--link);
 }
 
 .label {

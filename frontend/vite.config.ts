@@ -7,12 +7,12 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icon.svg", "apple-touch-icon.png"],
+      includeAssets: ["icon.svg", "logo.svg", "apple-touch-icon.png"],
       manifest: {
         name: "Pandaroo",
         short_name: "Pandaroo",
         description: "Bambu Lab AMS inventory and filament tracker",
-        theme_color: "#228BE6",
+        theme_color: "#F0683A",
         background_color: "#ffffff",
         display: "standalone",
         orientation: "portrait",

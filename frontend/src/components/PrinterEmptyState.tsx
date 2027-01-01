@@ -11,7 +11,7 @@ export function PrinterEmptyState() {
   const { t } = useTranslation();
   return (
     <PrinterStatusCard
-      icon={<Loader size={16} color="gray" />}
+      icon={<Loader size={16} />}
       color="gray"
       title={t("dashboard.empty.title")}
       description={t("dashboard.empty.body")}

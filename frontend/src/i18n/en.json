@@ -83,7 +83,6 @@
   },
   "printers": {
     "title": "Printers",
-    "add": "Add",
     "disabled": "Disabled",
     "add_printer": "Add a printer",
     "edit_printer": "Edit printer",
@@ -175,8 +174,7 @@
     "remain_aria": "Filament left",
     "remove_title": "Delete this spool?",
     "location": "Location",
-    "others": "Other spools",
-    "no_others": "None",
+    "others": "Also in stock",
     "close_sheet": "Close details",
     "other_finish": "Other",
     "n_spools_one": "{{count}} spool",

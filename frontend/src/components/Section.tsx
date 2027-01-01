@@ -3,19 +3,14 @@ import classes from "./Section.module.css";
 
 export function Section({
   title,
-  action,
   children,
 }: {
   title: string;
-  action?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section>
-      <div className={classes.header}>
-        <h2 className={classes.title}>{title}</h2>
-        {action}
-      </div>
+      <h2 className={classes.title}>{title}</h2>
       <div className={classes.card}>{children}</div>
     </section>
   );

@@ -6,7 +6,7 @@ export function Header({ items }: { items: NavItem[] }) {
   return (
     <header className={classes.header}>
       <Link to="/" className={classes.brand}>
-        <img src="/icon.svg" alt="" width={26} height={26} />
+        <img src="/logo.svg" alt="" width={26} height={26} />
         Pandaroo
       </Link>
       <nav className={classes.nav}>

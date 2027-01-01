@@ -17,7 +17,7 @@
 
 .close {
   position: absolute;
-  top: 24px;
+  top: 16px;
   right: 16px;
 }
 
@@ -41,6 +41,6 @@
 
 @media (min-width: 48em) {
   .color {
-    margin: -16px -24px 16px;
+    margin: -24px -24px 16px;
   }
 }

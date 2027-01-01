@@ -16,7 +16,7 @@
 }
 
 .search:focus-within {
-  outline: 2px solid var(--mantine-color-blue-filled);
+  outline: 2px solid var(--focus);
 }
 
 .searchIcon {
@@ -44,7 +44,7 @@
   padding: 0 7px 0 9px;
   border-radius: 8px;
   background: var(--card);
-  color: var(--link);
+  color: var(--mantine-color-text);
   font-size: var(--mantine-font-size-md);
   line-height: 28px;
   font-weight: 600;

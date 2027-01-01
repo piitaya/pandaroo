@@ -20,11 +20,11 @@
 }
 
 .tab[aria-current="page"] {
-  color: var(--link);
+  color: var(--accent);
 }
 
 .tab:focus-visible {
-  outline: 2px solid var(--mantine-color-blue-filled);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
   border-radius: 8px;
 }

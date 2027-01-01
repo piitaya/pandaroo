@@ -39,6 +39,6 @@
 }
 
 .select:focus-visible + .label {
-  outline: 2px solid var(--mantine-color-blue-filled);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }

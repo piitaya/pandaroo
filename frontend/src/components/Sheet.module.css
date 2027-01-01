@@ -14,7 +14,7 @@
 }
 
 .dialog .body {
-  padding: 16px 24px 20px;
+  padding: 24px;
 }
 
 .body {
@@ -25,6 +25,10 @@
 .grip {
   padding-top: 8px;
   touch-action: none;
+}
+
+.dialog .grip {
+  padding-top: 0;
 }
 
 .handle {
@@ -44,7 +48,7 @@
   width: 44px;
   height: 44px;
   align-self: flex-start;
-  margin: -4px -8px 0 0;
+  margin: -6px -6px 0 0;
   color: var(--muted);
 }
 
@@ -63,11 +67,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .header .close {
-  margin: -9px -8px -9px 0;
+  margin-bottom: -6px;
 }
 
 .text {
@@ -78,7 +82,7 @@
 
 .actions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .title {
@@ -95,10 +99,14 @@
 }
 
 .details {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   padding: 0 var(--inset);
   border-radius: 8px;
   background: var(--panel);
+}
+
+.details:last-child {
+  margin-bottom: 0;
 }
 
 .detail + .detail {

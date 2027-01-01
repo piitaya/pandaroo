@@ -55,7 +55,7 @@
 .color[aria-pressed="true"] .dot {
   box-shadow:
     0 0 0 3px var(--surface),
-    0 0 0 6px var(--link);
+    0 0 0 6px var(--mantine-color-text);
 }
 
 .color:focus-visible,
@@ -65,7 +65,7 @@
 
 .color:focus-visible .dot,
 .pill:focus-visible .pillLabel {
-  outline: 2px solid var(--mantine-color-blue-filled);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -95,8 +95,8 @@
 }
 
 .pill[aria-pressed="true"] .pillLabel {
-  background: var(--mantine-color-blue-8);
-  color: var(--mantine-color-white);
+  background: var(--mantine-color-text);
+  color: var(--mantine-color-body);
 }
 
 .list {

@@ -53,7 +53,7 @@
 }
 
 .plot:focus-visible {
-  outline: 2px solid var(--mantine-color-blue-filled);
+  outline: 2px solid var(--focus);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -67,14 +67,14 @@
 
 .line {
   fill: none;
-  stroke: var(--link);
+  stroke: var(--mantine-color-text);
   stroke-linejoin: round;
   stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
 
 .area {
-  fill: var(--link);
+  fill: var(--mantine-color-text);
   opacity: 0.12;
 }
 
@@ -92,7 +92,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--link);
+  background: var(--mantine-color-text);
   box-shadow: 0 0 0 2px var(--card);
   translate: -50% -50%;
 }

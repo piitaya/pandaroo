@@ -11,8 +11,10 @@
     --line: var(--mantine-color-gray-3);
     --divider: var(--mantine-color-gray-2);
     --hover: rgba(0, 0, 0, 0.03);
-    --selected: var(--mantine-color-blue-1);
-    --link: var(--mantine-color-blue-8);
+    --selected: var(--mantine-color-gray-3);
+    --accent: #e5572d;
+    --focus: var(--mantine-color-gray-6);
+    --control: var(--mantine-color-text);
     --ring: rgba(0, 0, 0, 0.22);
     --edge: rgba(0, 0, 0, 0.14);
   }
@@ -25,8 +27,10 @@
     --line: var(--mantine-color-dark-4);
     --divider: var(--mantine-color-dark-4);
     --hover: rgba(255, 255, 255, 0.04);
-    --selected: var(--mantine-color-blue-9);
-    --link: var(--mantine-color-blue-4);
+    --selected: var(--mantine-color-dark-4);
+    --accent: #ff8a61;
+    --focus: var(--mantine-color-dark-2);
+    --control: var(--mantine-color-dark-2);
     --ring: rgba(255, 255, 255, 0.3);
     --edge: rgba(255, 255, 255, 0.18);
   }
@@ -37,6 +41,11 @@
     --page-gutter: 16px;
     --inset: 14px;
   }
+}
+
+:root :focus-visible,
+:root :focus-visible + .mantine-Switch-track {
+  outline-color: var(--focus);
 }
 
 html,

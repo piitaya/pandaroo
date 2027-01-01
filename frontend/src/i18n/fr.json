@@ -83,7 +83,6 @@
   },
   "printers": {
     "title": "Imprimantes",
-    "add": "Ajouter",
     "disabled": "Désactivée",
     "add_printer": "Ajouter une imprimante",
     "edit_printer": "Modifier l'imprimante",
@@ -175,8 +174,7 @@
     "remain_aria": "Filament restant",
     "remove_title": "Supprimer cette bobine ?",
     "location": "Emplacement",
-    "others": "Autres bobines",
-    "no_others": "Aucune",
+    "others": "Aussi en stock",
     "close_sheet": "Fermer la fiche",
     "other_finish": "Autres",
     "n_spools_one": "{{count}} bobine",

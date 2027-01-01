@@ -1,10 +1,35 @@
-import { createTheme, type CSSVariablesResolver } from "@mantine/core";
+import { Button, createTheme, type CSSVariablesResolver } from "@mantine/core";
+
+const NEUTRAL_BUTTONS: Record<string, Record<string, string>> = {
+  filled: {
+    "--button-bg": "var(--mantine-color-text)",
+    "--button-hover": "light-dark(#343a40, #e0e0e0)",
+    "--button-color": "var(--mantine-color-body)",
+  },
+  light: {
+    "--button-bg": "var(--panel)",
+    "--button-hover": "var(--soft)",
+    "--button-color": "var(--mantine-color-text)",
+  },
+};
 
 export const theme = createTheme({
+  primaryColor: "gray",
   primaryShade: 8,
   defaultRadius: "md",
   activeClassName: "",
   black: "#212529",
+  components: {
+    Button: Button.extend({
+      vars: (_, { color, variant = "filled" }) => ({
+        root: color ? {} : (NEUTRAL_BUTTONS[variant] ?? {}),
+      }),
+    }),
+    Loader: { defaultProps: { color: "var(--muted)" } },
+    Slider: { defaultProps: { color: "var(--control)" } },
+    Switch: { defaultProps: { color: "var(--control)" } },
+    Input: { styles: { wrapper: { "--input-bd-focus": "var(--focus)" } } },
+  },
   headings: { fontWeight: "600" },
   lineHeights: { xs: "16px", sm: "20px", xl: "28px" },
 });
