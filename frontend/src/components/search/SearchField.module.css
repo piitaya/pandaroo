@@ -5,14 +5,12 @@
   align-items: center;
   height: var(--height);
   padding-left: 12px;
-  border-radius: 8px;
+  border-radius: var(--mantine-radius-md);
   background: var(--soft);
 }
 
 .search[data-compact] {
   --height: 38px;
-
-  border-radius: 8px;
 }
 
 .search:focus-within {

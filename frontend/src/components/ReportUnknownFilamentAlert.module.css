@@ -1,7 +1,7 @@
 .panel {
   margin-bottom: 12px;
   padding: 12px var(--inset) 4px;
-  border-radius: 8px;
+  border-radius: var(--mantine-radius-md);
   background: light-dark(
     var(--mantine-color-yellow-0),
     var(--mantine-color-dark-6)

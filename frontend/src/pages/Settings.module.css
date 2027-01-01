@@ -16,7 +16,7 @@
 }
 
 .link:focus-visible {
-  border-radius: 7px;
+  border-radius: calc(var(--mantine-radius-md) - 1px);
   outline-offset: -2px;
 }
 

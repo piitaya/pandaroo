@@ -10,7 +10,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--mantine-radius-md);
   background: var(--card);
 }
 
@@ -91,7 +91,7 @@
   height: 100%;
   box-sizing: border-box;
   padding: 0 8px;
-  border-radius: 8px;
+  border-radius: var(--mantine-radius-md);
   color: inherit;
   text-decoration: none;
 }

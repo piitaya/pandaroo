@@ -1,7 +1,7 @@
 .card {
   padding: 10px 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--mantine-radius-md);
   background: var(--card);
 }
 
@@ -65,7 +65,7 @@
   width: 25%;
   max-width: 110px;
   padding: 4px 0;
-  border-radius: 8px;
+  border-radius: var(--mantine-radius-md);
   text-align: center;
 }
 

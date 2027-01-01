@@ -39,7 +39,7 @@
 .ask {
   margin-bottom: 16px;
   padding: var(--inset);
-  border-radius: 8px;
+  border-radius: var(--mantine-radius-md);
   background: var(--panel);
 
   @mixin light {
@@ -69,7 +69,7 @@
   justify-content: center;
   gap: 4px;
   height: 64px;
-  border-radius: 8px;
+  border-radius: var(--mantine-radius-md);
   background: var(--panel);
   font-size: var(--mantine-font-size-sm);
   line-height: 20px;

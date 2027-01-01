@@ -8,7 +8,7 @@
   container-type: inline-size;
   padding: 14px var(--inset);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--mantine-radius-md);
   background: var(--card);
 }
 

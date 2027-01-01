@@ -32,7 +32,7 @@
   display: block;
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--mantine-radius-md);
   background: var(--card);
   overflow: hidden;
 }
@@ -61,7 +61,7 @@
   right: 5px;
   max-width: calc(100% - 20px);
   padding: 3px 4px;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--card);
   overflow: hidden;
 }

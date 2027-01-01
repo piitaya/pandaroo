@@ -17,6 +17,7 @@ export const theme = createTheme({
   primaryColor: "gray",
   primaryShade: 8,
   defaultRadius: "md",
+  radius: { md: "12px" },
   activeClassName: "",
   black: "#212529",
   components: {
