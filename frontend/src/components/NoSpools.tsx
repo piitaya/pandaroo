@@ -1,4 +1,3 @@
-import { IconPlus } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { useArchivedSpools, usePrinters } from "../hooks";
 import { EmptyStateCard } from "./EmptyStateCard";
@@ -23,7 +22,6 @@ export function NoSpools() {
                 label: t("dashboard.no_printers_action"),
                 to: "/settings",
                 state: { openAdd: true },
-                icon: <IconPlus size={16} />,
               }
             : undefined
         }

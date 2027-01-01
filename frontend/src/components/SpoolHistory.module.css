@@ -107,3 +107,7 @@
 .loader {
   margin: 0 auto 16px;
 }
+
+.empty {
+  color: var(--muted);
+}

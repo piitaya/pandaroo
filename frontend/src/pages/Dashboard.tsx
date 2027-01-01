@@ -1,5 +1,4 @@
 import { Alert, Loader } from "@mantine/core";
-import { IconPlus } from "@tabler/icons-react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import type { AmsSlot, Printer } from "../api";
@@ -43,7 +42,6 @@ export default function DashboardPage() {
             label: t("dashboard.no_printers_action"),
             to: "/settings",
             state: { openAdd: true },
-            icon: <IconPlus size={16} />,
           }}
         />
       </PageShell>
@@ -58,7 +56,6 @@ export default function DashboardPage() {
           action={{
             label: t("dashboard.all_disabled_action"),
             to: "/settings",
-            variant: "default",
           }}
         />
       </PageShell>

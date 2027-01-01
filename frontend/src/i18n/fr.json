@@ -165,7 +165,8 @@
     "material": "Matière",
     "unknown_material": "Matière inconnue",
     "unknown_color": "Couleur inconnue",
-    "no_match": "Aucun filament ne correspond.",
+    "no_match_title": "Aucun résultat",
+    "no_match_body": "Essayez un autre nom, une autre couleur ou une autre matière.",
     "selected_filament": "Filament choisi",
     "spool_aria": "Ouvrir la fiche de la bobine, {{weight}}",
     "in_ams": "Dans un AMS",
@@ -196,7 +197,8 @@
     "n_suggestions_other": "{{count}} bobines à archiver ?",
     "archived": "Bobines archivées",
     "archived_hint": "Une bobine scannée ou chargée dans un AMS revient toute seule.",
-    "empty": "Aucune bobine archivée.",
+    "empty_title": "Aucune bobine archivée",
+    "empty_body": "Archivez une bobine finie depuis sa fiche pour la sortir de l'inventaire sans perdre son historique.",
     "notifications": {
       "archived": "Bobine archivée",
       "restored": "Bobine remise dans l'inventaire"
@@ -204,7 +206,9 @@
     "archived_on": "Archivée le {{date}}"
   },
   "catalog": {
-    "empty": "Aucun filament dans le catalogue.",
+    "empty_title": "Catalogue vide",
+    "empty_body": "Téléchargez la liste des filaments Bambu Lab.",
+    "empty_action": "Télécharger",
     "failed_to_load": "Échec du chargement du catalogue",
     "n_colors_one": "{{count}} couleur",
     "n_colors_other": "{{count}} couleurs",

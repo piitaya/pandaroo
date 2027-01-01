@@ -21,7 +21,9 @@ export function SpoolHistory({ spool }: { spool: Spool }) {
   const today = toDay(new Date());
   const levels = spoolLevels(usage.entries, spool, today);
   if (levels.length === 0)
-    return <p className={sheet.text}>{t("history.empty")}</p>;
+    return (
+      <p className={`${sheet.text} ${classes.empty}`}>{t("history.empty")}</p>
+    );
 
   const date = (day: number) => formatDate(fromDay(day), i18n.language);
   const first = levels[0];

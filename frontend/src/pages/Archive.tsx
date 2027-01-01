@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import type { Spool } from "../api";
 import { ColorSwatch } from "../components/ColorSwatch";
+import { EmptyStateCard } from "../components/EmptyStateCard";
 import { PageShell } from "../components/PageShell";
 import { Section } from "../components/Section";
 import { spoolHexes, spoolLabels } from "../components/spoolLabel";
@@ -72,29 +73,35 @@ export default function ArchivePage() {
                 <p className={classes.hint}>{t("archive.suggestions_hint")}</p>
               </div>
             )}
-            <div>
-              <Section title={t("archive.archived")}>
-                {archived.data.length === 0 && (
-                  <p className={classes.empty}>{t("archive.empty")}</p>
-                )}
-                {archived.data.map((spool) => (
-                  <ArchiveRow
-                    key={spool.tag_id}
-                    spool={spool}
-                    date={t("archive.archived_on", {
-                      date: formatDate(spool.archived_at, i18n.language),
-                    })}
-                    action={t("archive.restore")}
-                    loading={
-                      unarchive.isPending &&
-                      unarchive.variables === spool.tag_id
-                    }
-                    onAction={() => unarchive.mutate(spool.tag_id)}
-                  />
-                ))}
-              </Section>
-              <p className={classes.hint}>{t("archive.archived_hint")}</p>
-            </div>
+            {archived.data.length > 0 ? (
+              <div>
+                <Section title={t("archive.archived")}>
+                  {archived.data.map((spool) => (
+                    <ArchiveRow
+                      key={spool.tag_id}
+                      spool={spool}
+                      date={t("archive.archived_on", {
+                        date: formatDate(spool.archived_at, i18n.language),
+                      })}
+                      action={t("archive.restore")}
+                      loading={
+                        unarchive.isPending &&
+                        unarchive.variables === spool.tag_id
+                      }
+                      onAction={() => unarchive.mutate(spool.tag_id)}
+                    />
+                  ))}
+                </Section>
+                <p className={classes.hint}>{t("archive.archived_hint")}</p>
+              </div>
+            ) : (
+              suggestions.length === 0 && (
+                <EmptyStateCard
+                  title={t("archive.empty_title")}
+                  description={t("archive.empty_body")}
+                />
+              )
+            )}
           </>
         )}
       </div>

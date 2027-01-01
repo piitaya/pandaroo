@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "../../lib/breakpoints";
 import type { FilamentSearch } from "../../lib/useFilamentSearch";
+import { EmptyStateCard } from "../EmptyStateCard";
 import { DesktopSearch } from "./DesktopSearch";
 import { PhoneSearch } from "./PhoneSearch";
-import classes from "./SearchLayout.module.css";
 
 export interface SearchLayoutProps {
   title: string;
@@ -24,7 +24,14 @@ export function SearchLayout({
   return (
     <Layout {...props}>
       {isEmpty ? (
-        <p className={classes.noMatch}>{t("inventory.no_match")}</p>
+        <EmptyStateCard
+          title={t("inventory.no_match_title")}
+          description={t("inventory.no_match_body")}
+          action={{
+            label: t("inventory.clear_search"),
+            onClick: props.search.clearAll,
+          }}
+        />
       ) : (
         children
       )}
