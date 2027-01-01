@@ -27,10 +27,6 @@ export function SearchLayout({
         <EmptyStateCard
           title={t("inventory.no_match_title")}
           description={t("inventory.no_match_body")}
-          action={{
-            label: t("inventory.clear_search"),
-            onClick: props.search.clearAll,
-          }}
         />
       ) : (
         children

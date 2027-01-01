@@ -6,10 +6,8 @@ interface EmptyStateCardProps {
   description: string;
   action?: {
     label: string;
-    to?: string;
+    to: string;
     state?: unknown;
-    onClick?: () => void;
-    loading?: boolean;
   };
 }
 
@@ -27,16 +25,11 @@ export function EmptyStateCard({
         <Text size="sm" c="dimmed" maw={420} style={{ textWrap: "balance" }}>
           {description}
         </Text>
-        {action &&
-          (action.to ? (
-            <Button component={Link} to={action.to} state={action.state}>
-              {action.label}
-            </Button>
-          ) : (
-            <Button onClick={action.onClick} loading={action.loading}>
-              {action.label}
-            </Button>
-          ))}
+        {action && (
+          <Button component={Link} to={action.to} state={action.state}>
+            {action.label}
+          </Button>
+        )}
       </Stack>
     </Card>
   );

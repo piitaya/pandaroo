@@ -6,18 +6,13 @@ import { ColorSheet } from "../components/catalog/ColorSheet";
 import { EmptyStateCard } from "../components/EmptyStateCard";
 import { SearchLayout } from "../components/search/SearchLayout";
 import { SearchPageState } from "../components/search/SearchPageState";
-import {
-  useFilamentCatalogEntries,
-  useRefreshMapping,
-  useSpools,
-} from "../hooks";
+import { useFilamentCatalogEntries, useSpools } from "../hooks";
 import { groupByProduct, toCatalogFilaments } from "../lib/catalog";
 import { useFilamentSearch } from "../lib/useFilamentSearch";
 import { useSheetParam } from "../lib/useSheetParam";
 
 export default function CatalogPage() {
   const { data: catalog, isLoading, error } = useFilamentCatalogEntries();
-  const refresh = useRefreshMapping();
   const { t } = useTranslation();
 
   if (!catalog || catalog.length === 0) {
@@ -31,11 +26,6 @@ export default function CatalogPage() {
           <EmptyStateCard
             title={t("catalog.empty_title")}
             description={t("catalog.empty_body")}
-            action={{
-              label: t("catalog.empty_action"),
-              onClick: () => refresh.mutate(),
-              loading: refresh.isPending,
-            }}
           />
         }
       />

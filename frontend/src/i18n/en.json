@@ -207,8 +207,7 @@
   },
   "catalog": {
     "empty_title": "Empty catalog",
-    "empty_body": "Download the list of Bambu Lab filaments.",
-    "empty_action": "Download",
+    "empty_body": "Update it in the settings.",
     "failed_to_load": "Failed to load the catalog",
     "n_colors_one": "{{count}} color",
     "n_colors_other": "{{count}} colors",
