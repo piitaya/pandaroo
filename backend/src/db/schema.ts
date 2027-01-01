@@ -28,6 +28,7 @@ export const spools = sqliteTable(
       .notNull()
       .default(sql`(datetime('now'))`)
       .$onUpdate(() => new Date().toISOString()),
+    archivedAt: text("archived_at"),
   },
   (t) => [index("spool_last_updated_idx").on(t.lastUpdated)],
 );

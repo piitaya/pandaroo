@@ -62,13 +62,14 @@ export type PatchSpoolResult =
   | { ok: true; spool: Spool }
   | { ok: false; reason: "not_found" | "ams_managed" };
 
-export type DeleteSpoolResult =
+export type RemoveSpoolResult =
   { ok: true } | { ok: false; reason: "not_found" | "ams_loaded" };
 
 export interface SpoolService {
   list(): Spool[];
   findByTagId(tagId: string): Spool | undefined;
-  delete(tagId: string): DeleteSpoolResult;
+  delete(tagId: string): RemoveSpoolResult;
+  archive(tagId: string): RemoveSpoolResult;
   patch(tagId: string, data: { remain?: number }): PatchSpoolResult;
   upsert(data: SpoolReading, options?: UpsertOptions): UpsertResult | undefined;
 }
@@ -118,15 +119,30 @@ export function createSpoolService(deps: SpoolServiceDeps): SpoolService {
       return { ok: true };
     },
 
+    archive(tagId) {
+      if (getAmsReading(tagId) != null)
+        return { ok: false, reason: "ams_loaded" };
+      const archived = spoolRepo.archive(tagId);
+      if (!archived) return { ok: false, reason: "not_found" };
+      log.info({ tagId }, "Spool archived");
+      bus.emit("spool:updated", tagId);
+      return { ok: true };
+    },
+
     upsert(data, options) {
       if (!data.tag_id) return undefined;
       const tagId = data.tag_id;
-      const existing = spoolRepo.findByTagId(tagId);
+      let existing = spoolRepo.findByTagId(tagId);
+      const restored = !existing && spoolRepo.restore(tagId);
+      if (restored) {
+        log.info({ tagId }, "Archived spool is back");
+        existing = spoolRepo.findByTagId(tagId);
+      }
       const colorHexes = serializeColorHexes(data.color_hexes);
       const source = options?.source;
 
       let row: SpoolRow;
-      let created = false;
+      let created = restored;
 
       if (existing) {
         const next = {
@@ -149,7 +165,7 @@ export function createSpoolService(deps: SpoolServiceDeps): SpoolService {
           next.remain !== existing.remain ||
           next.lastUsed !== existing.lastUsed;
 
-        if (!changed) {
+        if (!changed && !restored) {
           if (source === "scan") bus.emit("spool:scanned", tagId);
           return { spool: enrichSpool(existing, mapping.byId), created: false };
         }
@@ -178,6 +194,7 @@ export function createSpoolService(deps: SpoolServiceDeps): SpoolService {
           lastUsed: options?.lastUsed ?? null,
           firstSeen: nowIso,
           lastUpdated: nowIso,
+          archivedAt: null,
         };
         spoolRepo.create(row);
         created = true;

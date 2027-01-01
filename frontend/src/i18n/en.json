@@ -240,6 +240,11 @@
     "details": {
       "title": "Details"
     },
+    "archive": {
+      "title": "Archive this spool",
+      "hint": "For a finished spool. It leaves the inventory and its history is kept. It comes back when you scan it or load it in an AMS.",
+      "action": "Archive"
+    },
     "danger_zone": {
       "title": "Danger zone",
       "remove_title": "Remove this spool",
@@ -269,7 +274,7 @@
     "adjust_remain_title": "Adjust filament remaining",
     "adjust_remain_disabled_hint": "Unload the spool from the AMS to adjust.",
     "remove_confirm_title": "Remove spool?",
-    "remove_confirm_body": "\"{{name}}\" will be removed.",
+    "remove_confirm_body": "\"{{name}}\" and its history will be deleted.",
     "filters": {
       "label": "Filters",
       "search_placeholder": "Search by color, product, material…",
@@ -308,6 +313,7 @@
       }
     },
     "notifications": {
+      "archived": "Spool archived",
       "removed": "Spool removed",
       "updated": "Spool updated"
     },

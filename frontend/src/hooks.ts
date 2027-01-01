@@ -377,6 +377,15 @@ export const usePatchSpool = () => {
   });
 };
 
+export const useArchiveSpool = () => {
+  const { t } = useTranslation();
+  return useMutationWithToast({
+    mutationFn: (tagId: string) => api.archiveSpool(tagId),
+    successMessage: t("spools.notifications.archived"),
+    invalidate: [queryKeys.spools],
+  });
+};
+
 export const useRemoveSpool = () => {
   const { t } = useTranslation();
   return useMutationWithToast({

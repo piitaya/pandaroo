@@ -1,5 +1,5 @@
 import { Type } from "@sinclair/typebox";
-import type { FastifyPluginAsync } from "fastify";
+import type { FastifyPluginAsync, FastifyReply } from "fastify";
 import type { SpoolReading } from "@pandaroo/shared";
 import {
   SpoolScanSchema,
@@ -31,6 +31,16 @@ export interface SpoolRouteDeps {
 
 const DEFAULT_HISTORY_LIMIT = 1000;
 const DEFAULT_HISTORY_WINDOW_DAYS = 30;
+
+function removeFailed(reply: FastifyReply, reason: "not_found" | "ams_loaded") {
+  return reason === "ams_loaded"
+    ? conflict(
+        reply,
+        "Unload the spool from the AMS first.",
+        ErrorCode.AmsLoaded,
+      )
+    : notFound(reply, "Spool not found.");
+}
 
 export const spoolRoutes: FastifyPluginAsync<SpoolRouteDeps> = async (
   app,
@@ -263,13 +273,34 @@ export const spoolRoutes: FastifyPluginAsync<SpoolRouteDeps> = async (
     },
   );
 
+  app.post<{ Params: { tagId: string } }>(
+    "/api/spools/:tagId/archive",
+    {
+      schema: {
+        operationId: "archiveSpool",
+        tags: ["Spools"],
+        description:
+          "Hide a finished spool and keep its history. It comes back when it is scanned or loaded in an AMS. 409 when loaded in an AMS.",
+        params: Type.Object({ tagId: Type.String({ minLength: 1 }) }),
+        response: { 204: Type.Null(), 404: ErrorResponse, 409: ErrorResponse },
+      },
+    },
+    async (req, reply) => {
+      const result = spoolService.archive(req.params.tagId);
+      if (!result.ok) return removeFailed(reply, result.reason);
+      reply.code(204);
+      return;
+    },
+  );
+
   app.delete<{ Params: { tagId: string } }>(
     "/api/spools/:tagId",
     {
       schema: {
         operationId: "deleteSpool",
         tags: ["Spools"],
-        description: "Delete a spool. 409 when loaded in an AMS.",
+        description:
+          "Delete a spool and its history. 409 when loaded in an AMS.",
         params: Type.Object({ tagId: Type.String({ minLength: 1 }) }),
         response: { 204: Type.Null(), 404: ErrorResponse, 409: ErrorResponse },
       },
@@ -277,16 +308,7 @@ export const spoolRoutes: FastifyPluginAsync<SpoolRouteDeps> = async (
     async (req, reply) => {
       const { tagId } = req.params;
       const result = spoolService.delete(tagId);
-      if (!result.ok) {
-        if (result.reason === "ams_loaded") {
-          return conflict(
-            reply,
-            "Unload the spool from the AMS first.",
-            ErrorCode.AmsLoaded,
-          );
-        }
-        return notFound(reply, "Spool not found.");
-      }
+      if (!result.ok) return removeFailed(reply, result.reason);
 
       reply.code(204);
       return;

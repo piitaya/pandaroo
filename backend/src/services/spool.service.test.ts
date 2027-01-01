@@ -175,6 +175,40 @@ describe("SpoolService.patch", () => {
   });
 });
 
+describe("SpoolService.archive", () => {
+  it("hides the spool until it is read again", () => {
+    const first = service.upsert(baseReading(), { source: "ams" })!.spool;
+    updates = [];
+    expect(service.archive("TAG-1")).toEqual({ ok: true });
+    expect(service.list()).toEqual([]);
+    expect(service.archive("TAG-1")).toEqual({
+      ok: false,
+      reason: "not_found",
+    });
+    const result = service.upsert(baseReading(), { source: "ams" })!;
+    expect(result.created).toBe(true);
+    expect(result.spool.first_seen).toBe(first.first_seen);
+    expect(service.list()).toHaveLength(1);
+    expect(updates).toEqual(["TAG-1", "TAG-1"]);
+  });
+
+  it("blocks archive when the spool is loaded in an AMS", () => {
+    service.upsert(baseReading(), { source: "ams" });
+    const blocked = createSpoolService({
+      spoolRepo,
+      mapping,
+      bus,
+      log: createTestLogger(),
+      getAmsReading: () => baseReading({ remain: null }),
+    });
+    expect(blocked.archive("TAG-1")).toEqual({
+      ok: false,
+      reason: "ams_loaded",
+    });
+    expect(service.findByTagId("TAG-1")).toBeDefined();
+  });
+});
+
 describe("SpoolService.delete", () => {
   it("returns ok when a spool was deleted", () => {
     service.upsert(baseReading(), { source: "ams" });

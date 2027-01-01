@@ -217,7 +217,8 @@ export function createSpoolHistoryService(
 
     updateManual(tagId, eventId, patch) {
       const row = historyRepo.findById(eventId);
-      if (!row) return { ok: false, reason: "not_found" };
+      if (!row || !spoolRepo.findByTagId(tagId))
+        return { ok: false, reason: "not_found" };
       if (row.tagId !== tagId) return { ok: false, reason: "tag_mismatch" };
       if (row.eventType !== "adjust")
         return { ok: false, reason: "not_manual" };
@@ -229,7 +230,8 @@ export function createSpoolHistoryService(
 
     deleteManual(tagId, eventId) {
       const row = historyRepo.findById(eventId);
-      if (!row) return { ok: false, reason: "not_found" };
+      if (!row || !spoolRepo.findByTagId(tagId))
+        return { ok: false, reason: "not_found" };
       if (row.tagId !== tagId) return { ok: false, reason: "tag_mismatch" };
       if (row.eventType !== "adjust")
         return { ok: false, reason: "not_manual" };
