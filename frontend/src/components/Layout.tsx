@@ -1,4 +1,5 @@
-import { Box } from "@mantine/core";
+import { Box, useComputedColorScheme } from "@mantine/core";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation } from "react-router-dom";
 import { IconChartBar, IconPalette, IconSettings } from "@tabler/icons-react";
@@ -9,7 +10,21 @@ import { Header } from "./Header";
 import { SpoolIcon } from "./SpoolIcon";
 import BottomBar, { BOTTOM_BAR_HEIGHT, type NavItem } from "./BottomBar";
 
+function useBrowserBarColor() {
+  const scheme = useComputedColorScheme("light");
+
+  useEffect(() => {
+    const surface = getComputedStyle(document.documentElement).getPropertyValue(
+      "--surface",
+    );
+    document
+      .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+      .forEach((meta) => (meta.content = surface.trim()));
+  }, [scheme]);
+}
+
 export default function Layout() {
+  useBrowserBarColor();
   const location = useLocation();
   const { t } = useTranslation();
   const isMobile = useIsMobile();

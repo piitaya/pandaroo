@@ -69,6 +69,7 @@ html {
 
 body {
   overflow: hidden;
+  background: var(--surface);
   font-variant-numeric: tabular-nums;
 }
 
