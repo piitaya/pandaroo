@@ -1,1 +1,0 @@
-ALTER TABLE `spools` ADD `deleted_at` text;

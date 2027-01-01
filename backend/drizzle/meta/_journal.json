@@ -54,8 +54,8 @@
     {
       "idx": 7,
       "version": "6",
-      "when": 1798826271183,
-      "tag": "0007_spool_deleted_at",
+      "when": 1798828448528,
+      "tag": "0007_keep_deleted_spools",
       "breakpoints": true
     }
   ]

@@ -54,3 +54,7 @@ export const spoolHistory = sqliteTable(
   },
   (t) => [index("spool_history_tag_created_idx").on(t.tagId, t.createdAt)],
 );
+
+export const historyStart = sqliteTable("history_start", {
+  completeSince: text("complete_since").notNull(),
+});

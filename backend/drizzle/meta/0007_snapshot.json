@@ -1,9 +1,26 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "884a3a65-4add-4740-8ed9-2c8803678880",
+  "id": "41c87c34-c352-4df4-b5ee-fb3865ab6801",
   "prevId": "588cd36f-7cfc-42b6-8560-718cc6a52e58",
   "tables": {
+    "history_start": {
+      "name": "history_start",
+      "columns": {
+        "complete_since": {
+          "name": "complete_since",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
     "spool_history": {
       "name": "spool_history",
       "columns": {
