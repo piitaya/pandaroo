@@ -13,12 +13,13 @@ move it between slots or printers.
 
 ## Features
 
-- Live dashboard of every AMS slot: color, material, remaining
-  weight, match status.
-- Inventory of every spool the app has seen, with first-seen and
-  last-used timestamps.
-- Timeline of each spool's loads, unloads, AMS updates, scans, and
-  manual adjustments.
+- Live view of every AMS: color, remaining weight, humidity and
+  temperature.
+- Inventory grouped by color, with a search that understands words like
+  "blue matte".
+- Catalog of every Bambu Lab filament, showing the ones you have.
+- Filament usage by day, week or month, and stock by material.
+- Archive for finished spools, which keeps them in the usage stats.
 - Manual remaining-weight adjustment when the AMS isn't reporting one.
 - English and French.
 - MCP server, so AI assistants and other MCP clients can answer "what's left in PLA black?" and "what should I reorder?" from your real stock.
@@ -94,7 +95,7 @@ For production: `npm run build && npm start`.
 
 ## First-time setup
 
-1. Go to **Settings → Printers** and add your printer: name, IP,
+1. Go to **Settings** and add your printer: name, IP,
    serial, access code. The serial and access code are on the
    printer's touchscreen, under _Settings → Device_ and
    _Settings → Network → LAN-only mode_.
@@ -103,7 +104,7 @@ For production: `npm run build && npm start`.
 
 ## MCP server
 
-Pandaroo exposes a read-only [MCP](https://modelcontextprotocol.io) endpoint at `/mcp` (Streamable HTTP, stateless) on the same port as the web UI. Settings > General shows the URL for your install. Any client that speaks Streamable HTTP works:
+Pandaroo exposes a read-only [MCP](https://modelcontextprotocol.io) endpoint at `/mcp` (Streamable HTTP, stateless) on the same port as the web UI. The Settings page shows the URL for your install. Any client that speaks Streamable HTTP works:
 
 ```bash
 # Claude Code

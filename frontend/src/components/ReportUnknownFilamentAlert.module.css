@@ -1,0 +1,29 @@
+.panel {
+  margin-bottom: 12px;
+  padding: 12px var(--inset) 4px;
+  border-radius: 8px;
+  background: light-dark(
+    var(--mantine-color-yellow-0),
+    var(--mantine-color-dark-6)
+  );
+  font-size: var(--mantine-font-size-sm);
+  line-height: 20px;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.text {
+  color: var(--muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}

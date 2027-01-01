@@ -1,13 +1,13 @@
-import { Group, Stack, Text, UnstyledButton } from "@mantine/core";
-import type { Icon } from "@tabler/icons-react";
+import type { ComponentType } from "react";
 import { Link } from "react-router-dom";
+import classes from "./BottomBar.module.css";
 
 export const BOTTOM_BAR_HEIGHT = 64;
 
 export interface NavItem {
   to: string;
   label: string;
-  icon: Icon;
+  icon: ComponentType<{ size?: number; stroke?: number }>;
 }
 
 interface BottomBarProps {
@@ -17,40 +17,21 @@ interface BottomBarProps {
 
 export default function BottomBar({ items, isActive }: BottomBarProps) {
   return (
-    <Group
-      component="nav"
-      h="100%"
-      gap={0}
-      grow
-      preventGrowOverflow={false}
-      align="stretch"
-    >
+    <nav className={classes.bar}>
       {items.map(({ to, label, icon: Icon }) => {
         const active = isActive(to);
         return (
-          <UnstyledButton
+          <Link
             key={to}
-            component={Link}
             to={to}
+            className={classes.tab}
             aria-current={active ? "page" : undefined}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: active
-                ? "var(--mantine-primary-color-filled)"
-                : "var(--mantine-color-dimmed)",
-            }}
           >
-            <Stack gap={2} align="center" justify="center">
-              <Icon size={22} stroke={active ? 2 : 1.5} />
-              <Text size="xs" fw={active ? 600 : 400} c="inherit">
-                {label}
-              </Text>
-            </Stack>
-          </UnstyledButton>
+            <Icon size={22} stroke={active ? 2 : 1.5} />
+            {label}
+          </Link>
         );
       })}
-    </Group>
+    </nav>
   );
 }

@@ -21,10 +21,14 @@ export function EmptyStateCard({
   action,
 }: EmptyStateCardProps) {
   return (
-    <Card withBorder padding="xl" radius="md">
+    <Card bd="1px solid var(--line)" padding="xl">
       <Stack gap="md" align="center" ta="center">
-        {title && <Title order={3}>{title}</Title>}
-        <Text c="dimmed" maw={420}>
+        {title && (
+          <Title order={2} fz="xl">
+            {title}
+          </Title>
+        )}
+        <Text size="sm" c="dimmed" maw={420}>
           {description}
         </Text>
         {action &&

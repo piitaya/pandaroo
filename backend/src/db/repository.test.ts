@@ -66,7 +66,9 @@ describe("SpoolRepository", () => {
     expect(spoolRepo.archive("TAG-1")).toBe(false);
     expect(spoolRepo.findByTagId("TAG-1")).toBeUndefined();
     expect(spoolRepo.list()).toEqual([]);
+    expect(spoolRepo.listArchived().map((r) => r.tagId)).toEqual(["TAG-1"]);
     expect(spoolRepo.restore("TAG-1")).toBe(true);
+    expect(spoolRepo.listArchived()).toEqual([]);
     expect(spoolRepo.findByTagId("TAG-1")?.remain).toBe(80);
   });
 

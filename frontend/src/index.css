@@ -1,3 +1,44 @@
+:root {
+  --page-gutter: max(20px, calc(50% - 580px));
+  --inset: 16px;
+  --muted: var(--mantine-color-dimmed);
+
+  @mixin light-root {
+    --surface: var(--mantine-color-gray-1);
+    --card: var(--mantine-color-white);
+    --panel: var(--mantine-color-gray-1);
+    --soft: #e1e6ea;
+    --line: var(--mantine-color-gray-3);
+    --divider: var(--mantine-color-gray-2);
+    --hover: rgba(0, 0, 0, 0.03);
+    --selected: var(--mantine-color-blue-1);
+    --link: var(--mantine-color-blue-8);
+    --ring: rgba(0, 0, 0, 0.22);
+    --edge: rgba(0, 0, 0, 0.14);
+  }
+
+  @mixin dark-root {
+    --surface: var(--mantine-color-dark-8);
+    --card: var(--mantine-color-dark-6);
+    --panel: var(--mantine-color-dark-6);
+    --soft: var(--mantine-color-dark-5);
+    --line: var(--mantine-color-dark-4);
+    --divider: var(--mantine-color-dark-4);
+    --hover: rgba(255, 255, 255, 0.04);
+    --selected: var(--mantine-color-blue-9);
+    --link: var(--mantine-color-blue-4);
+    --ring: rgba(255, 255, 255, 0.3);
+    --edge: rgba(255, 255, 255, 0.18);
+  }
+}
+
+@media (max-width: 48em) {
+  :root {
+    --page-gutter: 16px;
+    --inset: 14px;
+  }
+}
+
 html,
 body,
 #root {
@@ -5,8 +46,13 @@ body,
   margin: 0;
 }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   overflow: hidden;
+  font-variant-numeric: tabular-nums;
 }
 
 /* iOS Safari zooms the viewport whenever a focused form control has a

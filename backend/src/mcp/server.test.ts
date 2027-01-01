@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { MCP_TOOLS } from "@pandaroo/shared";
 import type {
   CatalogEntry,
   Printer,
@@ -121,6 +122,8 @@ const printers: Printer[] = [
         id: 0,
         model: null,
         nozzle_id: null,
+        humidity: null,
+        temperature: null,
         slots: [
           {
             ams_id: 0,
@@ -228,12 +231,7 @@ describe("MCP server", () => {
   it("exposes four read-only tools", async () => {
     const client = await connect();
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual([
-      "get_ams_state",
-      "get_spool",
-      "list_spools",
-      "search_catalog",
-    ]);
+    expect(tools.map((t) => t.name)).toEqual([...MCP_TOOLS]);
     expect(tools.every((t) => t.annotations?.readOnlyHint === true)).toBe(true);
   });
 });

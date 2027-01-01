@@ -41,6 +41,8 @@ describe("parseAmsReport", () => {
         id: 0,
         type: 3,
         nozzle_id: 0,
+        humidity: null,
+        temperature: null,
         slots: [
           expect.objectContaining({
             slot_id: 0,
@@ -276,6 +278,54 @@ describe("parseAmsReport spool presence", () => {
       false,
       false,
     ]);
+  });
+});
+
+describe("AMS humidity and temperature", () => {
+  const report = (ams: object, previous?: ReturnType<typeof parseAmsReport>) =>
+    parseAmsReport(
+      "AC12",
+      { print: { ams: { ams: [{ id: "0", tray: [], ...ams }] } } },
+      previous,
+    );
+  const climate = (...args: Parameters<typeof report>) => {
+    const { humidity, temperature } = report(...args)[0]!;
+    return { humidity, temperature };
+  };
+
+  it("reads the percentage, not the 1 to 5 level", () => {
+    expect(
+      climate({ humidity: "4", humidity_raw: "16", temp: "23.1" }),
+    ).toEqual({ humidity: 16, temperature: 23.1 });
+    expect(climate({ humidity: "4", temp: "23.1" }).humidity).toBeNull();
+  });
+
+  it("keeps the last values when a report leaves them out", () => {
+    const first = report({ humidity_raw: "16", temp: "23.1" });
+    expect(climate({}, first)).toEqual({ humidity: 16, temperature: 23.1 });
+  });
+
+  it("falls back to the zone that does not heat", () => {
+    const zone_info = [
+      { zone_id: 0, zone_slots: [0, 1], humidity_raw: "9", temp: "55.0" },
+      { zone_id: 1, zone_slots: [2, 3, 4], humidity_raw: "32", temp: "21.0" },
+    ];
+    expect(climate({ info: "7", zone_info })).toEqual({
+      humidity: 32,
+      temperature: 21,
+    });
+  });
+
+  it("has no values for an AMS Lite", () => {
+    expect(climate({ info: "2", humidity_raw: "20", temp: "0.0" })).toEqual({
+      humidity: null,
+      temperature: null,
+    });
+  });
+
+  it("drops earlier values once the unit turns out to be an AMS Lite", () => {
+    const first = report({ temp: "0.0" });
+    expect(climate({ info: "2" }, first).temperature).toBeNull();
   });
 });
 

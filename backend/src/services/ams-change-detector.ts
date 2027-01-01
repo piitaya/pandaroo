@@ -1,5 +1,5 @@
 import type { FastifyBaseLogger } from "fastify";
-import type { SpoolReading } from "@pandaroo/shared";
+import type { PrinterConfig, SpoolReading } from "@pandaroo/shared";
 import type { ParsedSlot, ParsedAmsUnit } from "../clients/bambu/types.js";
 import type { AppEventBus, SlotLocation } from "../events.js";
 
@@ -35,6 +35,7 @@ export function createAmsChangeDetector(
   log: FastifyBaseLogger,
 ): AmsChangeDetector {
   const lastBySlot = new Map<string, LastSeen>();
+  const lastClimate = new Map<string, string>();
 
   // So the next AMS report re-emits `spool:detected` after a manual adjust.
   const onSpoolAdjusted = (tagId: string) => {
@@ -43,8 +44,20 @@ export function createAmsChangeDetector(
     }
   };
 
-  const onAmsReported = (_printer: unknown, ams_units: ParsedAmsUnit[]) => {
+  const reportClimate = (printerSerial: string, unit: ParsedAmsUnit) => {
+    const key = `${printerSerial}|${unit.id}`;
+    const climate = `${unit.humidity}|${unit.temperature}`;
+    if (lastClimate.get(key) === climate) return;
+    lastClimate.set(key, climate);
+    bus.emit("ams:climate-changed", printerSerial, unit.id);
+  };
+
+  const onAmsReported = (
+    printer: PrinterConfig,
+    ams_units: ParsedAmsUnit[],
+  ) => {
     for (const unit of ams_units) {
+      reportClimate(printer.serial, unit);
       for (const slot of unit.slots) {
         const key = slotKey(slot);
         const previous = lastBySlot.get(key);
@@ -104,6 +117,7 @@ export function createAmsChangeDetector(
       bus.off("ams:reported", onAmsReported);
       bus.off("spool:adjusted", onSpoolAdjusted);
       lastBySlot.clear();
+      lastClimate.clear();
     },
   };
 }

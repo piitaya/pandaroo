@@ -4,6 +4,13 @@
 
 export const CATALOG_REPO = "piitaya/bambu-filaments";
 
+export const MCP_TOOLS = [
+  "list_spools",
+  "get_spool",
+  "get_ams_state",
+  "search_catalog",
+] as const;
+
 // ---------------------------------------------------------------------------
 // Spool reading — raw attributes from MQTT or NFC scan
 // ---------------------------------------------------------------------------
@@ -114,6 +121,22 @@ export interface SpoolHistoryResponse {
   range: { from: string; to: string };
 }
 
+export interface UsageEntry {
+  tag_id: string;
+  day: string;
+  grams: number;
+}
+
+export interface ArchivedSpool extends Spool {
+  archived_at: string;
+}
+
+export interface UsageResponse {
+  since: string | null;
+  entries: UsageEntry[];
+  archived_spools: Spool[];
+}
+
 // ---------------------------------------------------------------------------
 // Config
 // ---------------------------------------------------------------------------
@@ -212,6 +235,8 @@ export interface AmsUnit {
   id: number;
   model: AmsModel | null;
   nozzle_id: number | null;
+  humidity: number | null;
+  temperature: number | null;
   slots: AmsSlot[];
 }
 

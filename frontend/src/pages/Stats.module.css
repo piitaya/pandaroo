@@ -1,0 +1,11 @@
+.section + .section {
+  margin-top: 24px;
+}
+
+.title {
+  margin: 0 0 8px;
+  padding: 0 2px;
+  font-size: var(--mantine-font-size-xl);
+  line-height: 28px;
+  font-weight: 600;
+}

@@ -189,6 +189,32 @@ describe("AmsChangeDetector", () => {
     detector.stop();
   });
 
+  it("emits ams:climate-changed only when humidity or temperature changes", () => {
+    const bus = createEventBus();
+    const detector = createAmsChangeDetector(bus, createTestLogger());
+    detector.start();
+    const changed = vi.fn();
+    bus.on("ams:climate-changed", changed);
+
+    const report = (humidity: number) =>
+      bus.emit("ams:reported", printer, [
+        {
+          id: 0,
+          type: 3,
+          nozzle_id: 0,
+          humidity,
+          temperature: 21,
+          slots: [],
+        },
+      ]);
+    report(16);
+    report(16);
+    report(17);
+
+    expect(changed).toHaveBeenCalledTimes(2);
+    detector.stop();
+  });
+
   it("does not emit for slots without tag_id", () => {
     const bus = createEventBus();
     const detector = createAmsChangeDetector(bus, createTestLogger());

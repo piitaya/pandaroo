@@ -1,0 +1,136 @@
+.card {
+  padding: 10px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 calc(var(--inset) - 10px);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nozzle {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--mantine-font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.climate {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.measure {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.droplet {
+  color: var(--link);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.row + .row {
+  margin-top: 6px;
+}
+
+.slot {
+  position: relative;
+  box-sizing: border-box;
+  width: 25%;
+  max-width: 110px;
+  padding: 4px 0;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.slot > svg {
+  margin: 0 auto 5px;
+}
+
+.slot:focus-visible {
+  outline: 2px solid var(--mantine-color-blue-filled);
+}
+
+.number {
+  position: absolute;
+  top: 2px;
+  left: calc(50% - 42px);
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--muted);
+  font-size: var(--mantine-font-size-xs);
+  line-height: 18px;
+}
+
+.card[data-wide] .slot {
+  width: 20%;
+}
+
+.card[data-wide] .slot > svg {
+  width: 46px;
+  height: 46px;
+}
+
+.card[data-wide] .product {
+  margin: 0 2px;
+}
+
+.card[data-wide] .number {
+  left: calc(50% - 32px);
+}
+
+.weight,
+.empty {
+  font-size: var(--mantine-font-size-sm);
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.empty {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.product {
+  margin: 0 -2px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--mantine-font-size-xs);
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  button.slot:hover {
+    background: var(--hover);
+  }
+}

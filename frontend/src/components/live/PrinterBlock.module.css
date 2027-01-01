@@ -1,0 +1,17 @@
+.printer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 -2px;
+  padding: 0 2px;
+  font-size: var(--mantine-font-size-xl);
+  line-height: 28px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

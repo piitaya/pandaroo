@@ -1,0 +1,25 @@
+.wheel {
+  display: block;
+  flex-shrink: 0;
+}
+
+.flange {
+  fill: var(--line);
+  stroke: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-3));
+}
+
+.filament {
+  stroke: var(--ring);
+}
+
+.hub {
+  fill: var(--card, var(--mantine-color-body));
+  stroke: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-3));
+}
+
+.empty {
+  fill: none;
+  stroke: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-2));
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}

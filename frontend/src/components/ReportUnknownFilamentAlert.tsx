@@ -1,8 +1,8 @@
-import { Alert, Button, Stack, Text } from "@mantine/core";
-import { IconExternalLink, IconFlag } from "@tabler/icons-react";
+import { IconExternalLink } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { CATALOG_REPO } from "@pandaroo/shared";
 import type { SlotMatchType, SpoolMatchType, SpoolReading } from "../api";
+import classes from "./ReportUnknownFilamentAlert.module.css";
 
 const TEMPLATE = "unknown-filament.yml";
 
@@ -31,28 +31,13 @@ export function ReportUnknownFilamentAlert({ source, matchType }: Props) {
   const href = `https://github.com/${CATALOG_REPO}/issues/new?${params.toString()}`;
 
   return (
-    <Alert
-      icon={<IconFlag size={18} />}
-      title={t("unknown_filament.title")}
-      color="orange"
-      variant="light"
-      p="sm"
-    >
-      <Stack gap="xs" align="flex-start">
-        <Text size="sm">{t("unknown_filament.description")}</Text>
-        <Button
-          component="a"
-          href={href}
-          target="_blank"
-          rel="noreferrer"
-          size="xs"
-          variant="light"
-          color="orange"
-          rightSection={<IconExternalLink size={14} />}
-        >
-          {t("unknown_filament.action")}
-        </Button>
-      </Stack>
-    </Alert>
+    <div className={classes.panel}>
+      <div className={classes.title}>{t("unknown_filament.title")}</div>
+      <div className={classes.text}>{t("unknown_filament.description")}</div>
+      <a href={href} target="_blank" rel="noreferrer" className={classes.link}>
+        {t("unknown_filament.action")}
+        <IconExternalLink size={16} />
+      </a>
+    </div>
   );
 }

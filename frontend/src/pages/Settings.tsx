@@ -1,36 +1,36 @@
 import {
   Button,
-  Card,
-  Group,
-  Select,
+  NativeSelect,
   Stack,
-  Text,
-  Title,
   useMantineColorScheme,
+  type MantineColorScheme,
 } from "@mantine/core";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { CATALOG_REPO } from "@pandaroo/shared";
+import { IconAlertTriangle, IconBrandGithub } from "@tabler/icons-react";
+import { CATALOG_REPO, MCP_TOOLS } from "@pandaroo/shared";
 import { CopyableMono } from "../components/CopyableMono";
+import { PageShell } from "../components/PageShell";
+import { PrinterSettings } from "../components/PrinterSettings";
+import { Section } from "../components/Section";
+import { SettingRow } from "../components/SettingRow";
 import { useFilamentCatalog, useRefreshMapping } from "../hooks";
+import { formatDate } from "../lib/format";
+import { START_PAGES, useStartPage, type StartPage } from "../lib/startPage";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGES,
   persistLanguage,
   type Language,
 } from "../i18n";
+import classes from "./Settings.module.css";
 
 export default function SettingsPage() {
-  const { data: catalog } = useFilamentCatalog();
+  const { data: catalog, error } = useFilamentCatalog();
   const refresh = useRefreshMapping();
   const { t, i18n } = useTranslation();
   const { colorScheme, setColorScheme } = useMantineColorScheme();
-
-  const fetchedAt = catalog?.fetched_at
-    ? new Date(catalog.fetched_at).toLocaleString()
-    : t("settings.mapping_card.never");
-
-  const mcpUrl = `${window.location.origin}/mcp`;
+  const [startPage, setStartPage] = useStartPage();
 
   const languageOptions = useMemo(
     () =>
@@ -41,98 +41,129 @@ export default function SettingsPage() {
     [],
   );
 
-  const onLanguageChange = (value: string | null) => {
-    if (!value || !(value in LANGUAGES)) return;
-    const lang = value as Language;
+  const onLanguageChange = (lang: Language) => {
     i18n.changeLanguage(lang);
     persistLanguage(lang);
   };
 
-  const onThemeChange = (value: string | null) => {
-    if (value === "light" || value === "dark" || value === "auto") {
-      setColorScheme(value);
-    }
-  };
-
   return (
-    <Stack gap="lg" maw={640}>
-      <Title order={2}>{t("settings.title")}</Title>
+    <PageShell title={t("nav.settings")}>
+      <Stack gap={20} maw={680} mx="auto">
+        <PrinterSettings />
+        <Section title={t("settings.display_card.title")}>
+          <SettingRow label={t("settings.display_card.language")}>
+            <NativeSelect
+              aria-label={t("settings.display_card.language")}
+              w={180}
+              value={
+                i18n.language in LANGUAGES ? i18n.language : DEFAULT_LANGUAGE
+              }
+              onChange={(e) =>
+                onLanguageChange(e.currentTarget.value as Language)
+              }
+              data={languageOptions}
+            />
+          </SettingRow>
+          <SettingRow label={t("settings.display_card.theme")}>
+            <NativeSelect
+              aria-label={t("settings.display_card.theme")}
+              w={180}
+              value={colorScheme}
+              onChange={(e) =>
+                setColorScheme(e.currentTarget.value as MantineColorScheme)
+              }
+              data={[
+                {
+                  value: "auto",
+                  label: t("settings.display_card.theme_auto"),
+                },
+                {
+                  value: "light",
+                  label: t("settings.display_card.theme_light"),
+                },
+                {
+                  value: "dark",
+                  label: t("settings.display_card.theme_dark"),
+                },
+              ]}
+            />
+          </SettingRow>
+          <SettingRow label={t("settings.display_card.start_page")}>
+            <NativeSelect
+              aria-label={t("settings.display_card.start_page")}
+              w={180}
+              value={startPage}
+              onChange={(e) => setStartPage(e.currentTarget.value as StartPage)}
+              data={START_PAGES.map((page) => ({
+                value: page,
+                label: t(`nav.${page}`),
+              }))}
+            />
+          </SettingRow>
+        </Section>
 
-      <Card withBorder padding="lg" radius="md">
-        <Stack gap="md">
-          <Title order={4}>{t("settings.appearance_card.title")}</Title>
-          <Select
-            label={t("settings.appearance_card.language")}
-            value={
-              i18n.language in LANGUAGES ? i18n.language : DEFAULT_LANGUAGE
+        <Section title={t("settings.catalog_card.title")}>
+          <SettingRow
+            label={
+              catalog
+                ? t("settings.catalog_card.count", { count: catalog.count })
+                : error
+                  ? t("catalog.failed_to_load")
+                  : "…"
             }
-            onChange={onLanguageChange}
-            data={languageOptions}
-            allowDeselect={false}
-          />
-          <Select
-            label={t("settings.appearance_card.theme")}
-            value={colorScheme}
-            onChange={onThemeChange}
-            data={[
-              {
-                value: "auto",
-                label: t("settings.appearance_card.theme_auto"),
-              },
-              {
-                value: "light",
-                label: t("settings.appearance_card.theme_light"),
-              },
-              {
-                value: "dark",
-                label: t("settings.appearance_card.theme_dark"),
-              },
-            ]}
-            allowDeselect={false}
-          />
-        </Stack>
-      </Card>
-
-      <Card withBorder padding="lg" radius="md">
-        <Stack gap="md">
-          <Title order={4}>{t("settings.mapping_card.title")}</Title>
-          <Text size="sm" c="dimmed">
-            {t("settings.mapping_card.source_hint", { repo: CATALOG_REPO })}
-            <br />
-            {t("settings.mapping_card.last_fetched", {
-              when: fetchedAt,
-              count: catalog?.count ?? 0,
-            })}
-          </Text>
-          <Group>
+            hint={
+              catalog
+                ? catalog.fetched_at
+                  ? t("settings.catalog_card.updated", {
+                      date: formatDate(catalog.fetched_at, i18n.language),
+                    })
+                  : t("settings.catalog_card.never")
+                : error?.message
+            }
+          >
             <Button
               variant="default"
+              size="xs"
+              fz="sm"
               loading={refresh.isPending}
               onClick={() => refresh.mutate()}
             >
-              {t("settings.mapping_card.refresh_now")}
+              {t("settings.catalog_card.refresh")}
             </Button>
-          </Group>
-        </Stack>
-      </Card>
+          </SettingRow>
+          <a
+            className={classes.link}
+            href={`https://github.com/${CATALOG_REPO}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <IconBrandGithub size={18} />
+            {CATALOG_REPO}
+          </a>
+        </Section>
 
-      <Card withBorder padding="lg" radius="md">
-        <Stack gap="md">
-          <Title order={4}>{t("settings.mcp_card.title")}</Title>
-          <Text size="sm" c="dimmed">
-            {t("settings.mcp_card.hint")}
-          </Text>
-          <Stack gap={4}>
-            <Text size="sm" fw={500}>
-              {t("settings.mcp_card.endpoint")}
-            </Text>
-            <CopyableMono value={mcpUrl} />
-          </Stack>
-          <Text size="xs" c="dimmed">
-            {t("settings.mcp_card.security_hint")}
-          </Text>
-        </Stack>
-      </Card>
-    </Stack>
+        <Section title={t("settings.mcp_card.title")}>
+          <p className={classes.warning}>
+            <IconAlertTriangle size={18} />
+            {t("settings.mcp_card.warning")}
+          </p>
+          <SettingRow
+            label={t("settings.mcp_card.address")}
+            hint={<CopyableMono value={`${window.location.origin}/mcp`} />}
+          />
+          <div className={classes.tools}>
+            <div>{t("settings.mcp_card.tools_title")}</div>
+            <ul>
+              {MCP_TOOLS.map((tool) => (
+                <li key={tool}>
+                  {t(`settings.mcp_card.tools.${tool}`)}
+                  <code>{tool}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+      </Stack>
+    </PageShell>
   );
 }

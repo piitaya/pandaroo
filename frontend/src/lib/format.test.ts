@@ -1,18 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { formatGrams } from "./format";
+import { formatDate, formatWeight } from "./format";
 
-describe("formatGrams", () => {
+describe("formatWeight", () => {
   it("returns a dash for null", () => {
-    expect(formatGrams(null)).toBe("—");
+    expect(formatWeight(null, "fr")).toBe("—");
   });
 
-  it("rounds grams below 1000", () => {
-    expect(formatGrams(0)).toBe("0 g");
-    expect(formatGrams(999.4)).toBe("999 g");
+  it("writes grams, then kilograms in the user's language", () => {
+    expect(formatWeight(410, "fr")).toBe("410 g");
+    expect(formatWeight(999.6, "fr")).toBe("1 kg");
+    expect(formatWeight(1410, "fr")).toBe("1,41 kg");
+    expect(formatWeight(1300, "en")).toBe("1.3 kg");
   });
+});
 
-  it("switches to kilograms with two decimals at 1000", () => {
-    expect(formatGrams(1000)).toBe("1.00 kg");
-    expect(formatGrams(1250)).toBe("1.25 kg");
+describe("formatDate", () => {
+  it("writes the day, month and year in the user's language", () => {
+    expect(formatDate("2026-12-05T12:00:00.000Z", "fr")).toBe("5 déc. 2026");
+    expect(formatDate("2026-12-05T12:00:00.000Z", "en")).toBe("Dec 5, 2026");
   });
 });

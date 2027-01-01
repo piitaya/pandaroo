@@ -1,0 +1,64 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface);
+}
+
+.header {
+  display: none;
+}
+
+.scroller {
+  flex: 1;
+  min-height: 0;
+  padding: 16px var(--page-gutter) 32px;
+  overflow-y: auto;
+  scroll-padding-block: 16px;
+}
+
+.scroller:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 48em) {
+  .page {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .header {
+    display: flex;
+    flex-shrink: 0;
+    padding: 12px 18px 8px;
+    border-bottom: 1px solid transparent;
+  }
+
+  .header[data-scrolled] {
+    border-color: var(--line);
+  }
+
+  .back {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -12px;
+    color: inherit;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 28px;
+    line-height: 44px;
+    font-weight: 700;
+  }
+
+  .scroller {
+    padding-block: 12px 24px;
+  }
+
+  .header + .scroller {
+    padding-top: 4px;
+  }
+}

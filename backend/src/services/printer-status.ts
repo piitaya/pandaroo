@@ -27,6 +27,8 @@ export function listPrinterStatuses({
       id: unit.id,
       model: amsModel(unit.type),
       nozzle_id: unit.nozzle_id,
+      humidity: unit.humidity,
+      temperature: unit.temperature,
       slots: unit.slots.map((slot): AmsSlot => {
         const match = matchSlot(slot, mapping.byId);
         return {

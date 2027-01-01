@@ -1,0 +1,79 @@
+.search {
+  --height: 44px;
+
+  display: flex;
+  align-items: center;
+  height: var(--height);
+  padding-left: 12px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.search[data-compact] {
+  --height: 38px;
+
+  border-radius: 8px;
+}
+
+.search:focus-within {
+  outline: 2px solid var(--mantine-color-blue-filled);
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  margin-right: 6px;
+  color: var(--muted);
+}
+
+.terms {
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
+
+.term {
+  flex-shrink: 0;
+  height: var(--height);
+  padding-right: 4px;
+}
+
+.termLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px 0 9px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--link);
+  font-size: var(--mantine-font-size-md);
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.input {
+  flex: 1 1 72px;
+  width: 72px;
+  min-width: 72px;
+  height: var(--height);
+  padding: 0 2px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--mantine-font-size-md);
+}
+
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.clear {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--height);
+  height: var(--height);
+  color: var(--muted);
+}

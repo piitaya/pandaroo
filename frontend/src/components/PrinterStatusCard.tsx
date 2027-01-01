@@ -17,7 +17,7 @@ interface Props {
  */
 export function PrinterStatusCard({ icon, color, title, description }: Props) {
   return (
-    <Card withBorder shadow="sm" radius="md" padding="md">
+    <Card bd="1px solid var(--line)" padding="var(--inset)">
       <Group gap="sm" align="flex-start" wrap="nowrap">
         <ThemeIcon
           variant="light"
@@ -29,7 +29,7 @@ export function PrinterStatusCard({ icon, color, title, description }: Props) {
           {icon}
         </ThemeIcon>
         <Stack gap={2} style={{ minWidth: 0, flex: 1 }}>
-          <Text size="sm" fw={500} c={color === "gray" ? undefined : color}>
+          <Text size="sm" fw={600} c={color === "gray" ? undefined : color}>
             {title}
           </Text>
           <Text size="sm" c="dimmed" style={{ wordBreak: "break-word" }}>

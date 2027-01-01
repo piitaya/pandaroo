@@ -8,6 +8,7 @@ import {
   SpoolHistoryEventSchema,
   SpoolHistoryQuerySchema,
   SpoolHistoryResponseSchema,
+  UsageResponseSchema,
   type SpoolScan,
   type SpoolPatch,
   type SpoolHistoryEventPatch,
@@ -18,6 +19,7 @@ import type { SpoolHistoryService } from "../services/spool-history.service.js";
 import {
   ErrorCode,
   ErrorResponse,
+  ArchivedSpoolResponse,
   LocalSpoolResponse,
   conflict,
   errorBody,
@@ -147,6 +149,36 @@ export const spoolRoutes: FastifyPluginAsync<SpoolRouteDeps> = async (
       }
       return notFound(reply, "Spool not found.");
     },
+  );
+
+  app.get(
+    "/api/spools/archived",
+    {
+      schema: {
+        operationId: "listArchivedSpools",
+        tags: ["Spools"],
+        description: "List archived spools, last archived first.",
+        response: { 200: Type.Array(ArchivedSpoolResponse) },
+      },
+    },
+    async () => spoolService.listArchived(),
+  );
+
+  app.get(
+    "/api/usage",
+    {
+      schema: {
+        operationId: "getUsage",
+        tags: ["Spools"],
+        description:
+          "Filament used per spool and per day, in grams, archived spools included.",
+        response: { 200: UsageResponseSchema },
+      },
+    },
+    async () => ({
+      ...spoolHistoryService.usage(),
+      archived_spools: spoolService.listArchived(),
+    }),
   );
 
   app.get<{ Params: { tagId: string }; Querystring: SpoolHistoryQuery }>(
@@ -288,6 +320,25 @@ export const spoolRoutes: FastifyPluginAsync<SpoolRouteDeps> = async (
     async (req, reply) => {
       const result = spoolService.archive(req.params.tagId);
       if (!result.ok) return removeFailed(reply, result.reason);
+      reply.code(204);
+      return;
+    },
+  );
+
+  app.post<{ Params: { tagId: string } }>(
+    "/api/spools/:tagId/unarchive",
+    {
+      schema: {
+        operationId: "unarchiveSpool",
+        tags: ["Spools"],
+        description: "Put an archived spool back in the inventory.",
+        params: Type.Object({ tagId: Type.String({ minLength: 1 }) }),
+        response: { 204: Type.Null(), 404: ErrorResponse },
+      },
+    },
+    async (req, reply) => {
+      if (!spoolService.unarchive(req.params.tagId))
+        return notFound(reply, "Spool not found.");
       reply.code(204);
       return;
     },

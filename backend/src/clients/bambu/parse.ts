@@ -98,6 +98,46 @@ function trayExistBit(
   }
 }
 
+function toNumber(value: unknown): number | null {
+  if (value == null || value === "") return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function parseHumidity(source: Record<string, unknown> | undefined) {
+  const percent = toNumber(source?.humidity_raw);
+  return percent != null && percent > 0 && percent <= 100 ? percent : null;
+}
+
+// The heated zones of an AMS 3P or 3H hold two slots each. The other zone is the ambient one.
+function ambientZone(zones: unknown): Record<string, unknown> | undefined {
+  if (!Array.isArray(zones)) return undefined;
+  return (
+    zones.find(
+      (z) => !Array.isArray(z?.zone_slots) || z.zone_slots.length !== 2,
+    ) ?? zones[0]
+  );
+}
+
+function parseClimate(
+  ams: Record<string, unknown>,
+  type: number | null,
+  previous: ParsedAmsUnit | undefined,
+) {
+  if (amsModel(type) === "AMS Lite")
+    return { humidity: null, temperature: null };
+  const zone = ambientZone(ams.zone_info);
+  return {
+    humidity:
+      parseHumidity(ams) ?? parseHumidity(zone) ?? previous?.humidity ?? null,
+    temperature:
+      toNumber(ams.temp) ??
+      toNumber(zone?.temp) ??
+      previous?.temperature ??
+      null,
+  };
+}
+
 export function parseAmsReport(
   printerSerial: string,
   payload: unknown,
@@ -142,7 +182,13 @@ export function parseAmsReport(
       };
     });
     slots.sort((a, b) => a.slot_id - b.slot_id);
-    units.push({ id: amsId, type, nozzle_id: nozzleId, slots });
+    units.push({
+      id: amsId,
+      type,
+      nozzle_id: nozzleId,
+      ...parseClimate(ams ?? {}, type, previous),
+      slots,
+    });
   }
   return units;
 }

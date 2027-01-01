@@ -13,6 +13,7 @@ export interface SpoolRepository {
   restore(tagId: string): boolean;
   findByTagId(tagId: string): SpoolRow | undefined;
   list(): SpoolRow[];
+  listArchived(): SpoolRow[];
 }
 
 export function createSpoolRepository(db: AppDatabase): SpoolRepository {
@@ -62,6 +63,15 @@ export function createSpoolRepository(db: AppDatabase): SpoolRepository {
         .from(spools)
         .where(isNull(spools.archivedAt))
         .orderBy(sql`${spools.lastUpdated} DESC`)
+        .all();
+    },
+
+    listArchived() {
+      return db
+        .select()
+        .from(spools)
+        .where(isNotNull(spools.archivedAt))
+        .orderBy(sql`${spools.archivedAt} DESC`)
         .all();
     },
   };

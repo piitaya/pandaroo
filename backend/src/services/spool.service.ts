@@ -1,4 +1,9 @@
-import type { SpoolReading, Spool, CatalogEntry } from "@pandaroo/shared";
+import type {
+  ArchivedSpool,
+  SpoolReading,
+  Spool,
+  CatalogEntry,
+} from "@pandaroo/shared";
 import type { SpoolRepository, SpoolRow } from "../db/spool.repository.js";
 import type { Mapping } from "../filament-catalog.js";
 import { matchSpool } from "../filament-catalog.js";
@@ -24,6 +29,10 @@ function serializeColorHexes(hexes: string[] | null): string | null {
   return JSON.stringify(hexes);
 }
 
+function severalColors(entry: CatalogEntry | undefined): string[] | null {
+  return entry && entry.color_hexes.length > 1 ? entry.color_hexes : null;
+}
+
 function enrichSpool(row: SpoolRow, mapping: Map<string, CatalogEntry>): Spool {
   const match = matchSpool(
     { variant_id: row.variantId, material: row.material, product: row.product },
@@ -36,7 +45,7 @@ function enrichSpool(row: SpoolRow, mapping: Map<string, CatalogEntry>): Spool {
     material: row.material,
     product: row.product,
     color_hex: row.colorHex,
-    color_hexes: parseColorHexes(row.colorHexes),
+    color_hexes: parseColorHexes(row.colorHexes) ?? severalColors(match.entry),
     color_name: match.entry?.color_name ?? null,
     weight: row.weight,
     remain: row.remain,
@@ -67,9 +76,11 @@ export type RemoveSpoolResult =
 
 export interface SpoolService {
   list(): Spool[];
+  listArchived(): ArchivedSpool[];
   findByTagId(tagId: string): Spool | undefined;
   delete(tagId: string): RemoveSpoolResult;
   archive(tagId: string): RemoveSpoolResult;
+  unarchive(tagId: string): boolean;
   patch(tagId: string, data: { remain?: number }): PatchSpoolResult;
   upsert(data: SpoolReading, options?: UpsertOptions): UpsertResult | undefined;
 }
@@ -88,6 +99,13 @@ export function createSpoolService(deps: SpoolServiceDeps): SpoolService {
   return {
     list() {
       return spoolRepo.list().map((row) => enrichSpool(row, mapping.byId));
+    },
+
+    listArchived() {
+      return spoolRepo.listArchived().map((row) => ({
+        ...enrichSpool(row, mapping.byId),
+        archived_at: row.archivedAt!,
+      }));
     },
 
     findByTagId(tagId) {
@@ -127,6 +145,12 @@ export function createSpoolService(deps: SpoolServiceDeps): SpoolService {
       log.info({ tagId }, "Spool archived");
       bus.emit("spool:updated", tagId);
       return { ok: true };
+    },
+
+    unarchive(tagId) {
+      const restored = spoolRepo.restore(tagId);
+      if (restored) bus.emit("spool:updated", tagId);
+      return restored;
     },
 
     upsert(data, options) {
