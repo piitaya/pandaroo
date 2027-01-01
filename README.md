@@ -4,27 +4,22 @@
 
 <h1 align="center">Pandaroo</h1>
 
-<p align="center">Know which Bambu Lab filament you have left, from your phone or your computer.</p>
+<p align="center">Know which Bambu Lab filament you have left.</p>
 
 ![The inventory on a computer and the AMS page on a phone](docs/preview.png)
 
-Before a print, you want to know if there is enough blue PLA left or if you need to open a new spool. Pandaroo tells you in a few taps, without going through your shelves.
+Pandaroo reads the spools in your AMS and remembers what is left on each one, even after you take it out. You host it at home and open it from your phone or your computer.
 
-It is a small app that you host at home. It connects to your Bambu Lab printers and reads the RFID tag of every spool you load in an AMS, so the inventory fills itself. Each spool keeps its remaining weight after you take it out.
+- Find a spool by color
+- See how many grams are left
+- Check what is loaded in each AMS
+- Spot the colors you don't have
+- Follow how much filament you use
+- Ask an AI assistant about your stock, with the [MCP server](#mcp-server)
 
-## What you can do
+It works with Bambu Lab printers that have an AMS, and with genuine Bambu Lab spools.
 
-- 🎨 **Find a spool by color.** Tap a color or type "blue matte" to see what you have and how many grams are left.
-- 🖨️ **See what is loaded.** Every slot of every AMS, with the grams left, the humidity and the temperature.
-- ⚖️ **Keep the weights right.** The AMS updates them while you print, and you can set one yourself when it doesn't know.
-- 🛒 **Know what to buy.** Browse all Bambu Lab colors and show only the ones you don't have.
-- 📊 **Follow what you use.** Filament used over the last month, 3 months or year, by color or by material.
-- 📦 **Archive finished spools.** They leave the inventory but still count in the stats.
-- 💬 **Ask an AI assistant.** "What's left in black PLA?" works through the [MCP server](#mcp-server).
-
-You need a Bambu Lab printer with an AMS, and genuine Bambu Lab spools. Spools from other brands have no tag that Pandaroo can read, so they only show up while they are in the AMS. The interface is in English and French.
-
-> **Beta.** Pandaroo is still changing and can have bugs. Back up your data folder before you update.
+> **Beta.** Pandaroo can still have bugs. Back up your data folder before you update.
 
 ## Install
 
