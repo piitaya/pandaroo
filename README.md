@@ -8,14 +8,7 @@
 
 Pandaroo runs at home, connects to your printers and reads the RFID tag of every spool in your AMS. It keeps an inventory with the remaining weight of each spool, even after you take it out.
 
-![Inventory on desktop](docs/screenshots/desktop-inventory.png)
-
-<p align="center">
-  <img src="docs/screenshots/phone-ams.png" width="200" alt="AMS page">
-  <img src="docs/screenshots/phone-inventory-search.png" width="200" alt="Inventory filtered on blue">
-  <img src="docs/screenshots/phone-catalog.png" width="200" alt="Catalog">
-  <img src="docs/screenshots/phone-stats.png" width="200" alt="Stats">
-</p>
+![The inventory on a computer and the AMS page on a phone](docs/preview.png)
 
 > **Beta.** Pandaroo is still changing and can have bugs. Back up your data folder before you update.
 
