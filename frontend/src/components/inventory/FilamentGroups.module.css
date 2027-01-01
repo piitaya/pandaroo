@@ -92,6 +92,10 @@
   font-weight: 600;
 }
 
+.weight {
+  font-weight: 500;
+}
+
 .finish,
 .count {
   color: var(--muted);

@@ -122,7 +122,7 @@
   .text .weight {
     grid-column: 5;
     color: var(--mantine-color-text);
-    font-weight: 600;
+    font-weight: 500;
     text-align: right;
   }
 

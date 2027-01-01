@@ -127,7 +127,7 @@ function SpoolSheetContent({
             )}
             {percent != null && (
               <div className={classes.weight}>
-                <span className={sheet.title}>
+                <span className={classes.grams}>
                   {grams != null
                     ? formatWeight(grams, i18n.language)
                     : `${percent}%`}

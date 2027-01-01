@@ -13,8 +13,14 @@
 .weight {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.grams {
+  font-size: var(--mantine-font-size-md);
+  line-height: 24px;
+  font-weight: 600;
 }
 
 .slider {
