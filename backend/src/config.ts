@@ -13,79 +13,19 @@ export const PrinterSchema = Type.Object({
   access_code: Type.String({ minLength: 1 }),
   enabled: Type.Boolean({ default: true }),
 });
-// sort.field and group_by are open strings: removing a field in the
-// frontend must not invalidate stored configs.
-const SavedViewSortSchema = Type.Object(
-  {
-    field: Type.String({ minLength: 1 }),
-    direction: Type.Union([Type.Literal("asc"), Type.Literal("desc")]),
-  },
-  { default: { field: "product", direction: "asc" } },
-);
-const savedViewStateBase = {
-  materials: Type.Array(Type.String(), { default: [] }),
-  products: Type.Array(Type.String(), { default: [] }),
-  color_families: Type.Array(Type.String(), { default: [] }),
-  sort: SavedViewSortSchema,
-  group_by: Type.String({ minLength: 1, default: "product" }),
-};
-export const SpoolSavedViewSchema = Type.Object({
-  id: Type.String({ minLength: 1 }),
-  name: Type.String({ minLength: 1 }),
-  state: Type.Object(
-    {
-      ...savedViewStateBase,
-      stock: Type.Union(
-        [Type.Literal("all"), Type.Literal("low"), Type.Literal("full")],
-        { default: "all" },
-      ),
-      ams_only: Type.Boolean({ default: false }),
-      no_remain: Type.Boolean({ default: false }),
-    },
-    { default: {} },
-  ),
-});
-export const FilamentSavedViewSchema = Type.Object({
-  id: Type.String({ minLength: 1 }),
-  name: Type.String({ minLength: 1 }),
-  state: Type.Object(
-    {
-      ...savedViewStateBase,
-      ownership: Type.Union(
-        [Type.Literal("all"), Type.Literal("owned"), Type.Literal("not_owned")],
-        { default: "all" },
-      ),
-    },
-    { default: {} },
-  ),
-});
+
 export const ConfigSchema = Type.Object({
   printers: Type.Array(PrinterSchema, { default: [] }),
-  spool_views: Type.Array(SpoolSavedViewSchema, { default: [] }),
-  filament_views: Type.Array(FilamentSavedViewSchema, { default: [] }),
 });
 
 function parseConfig(data: unknown): Config {
   const coerced = Value.Default(ConfigSchema, Value.Clone(data));
   Value.Clean(ConfigSchema, coerced);
   if (!Value.Check(ConfigSchema, coerced)) {
-    // Drop invalid saved views rather than refusing to boot; fail only
-    // if the rest of the config is broken too.
-    const c = coerced as Record<string, unknown>;
-    for (const [key, schema] of [
-      ["spool_views", SpoolSavedViewSchema],
-      ["filament_views", FilamentSavedViewSchema],
-    ] as const) {
-      if (Array.isArray(c[key])) {
-        c[key] = (c[key] as unknown[]).filter((v) => Value.Check(schema, v));
-      }
-    }
-    if (!Value.Check(ConfigSchema, coerced)) {
-      const errors = [...Value.Errors(ConfigSchema, coerced)];
-      throw new Error(
-        `Invalid config: ${errors.map((e) => `${e.path}: ${e.message}`).join("; ")}`,
-      );
-    }
+    const errors = [...Value.Errors(ConfigSchema, coerced)];
+    throw new Error(
+      `Invalid config: ${errors.map((e) => `${e.path}: ${e.message}`).join("; ")}`,
+    );
   }
   return coerced;
 }
