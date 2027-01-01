@@ -28,7 +28,7 @@ export const spools = sqliteTable(
       .notNull()
       .default(sql`(datetime('now'))`)
       .$onUpdate(() => new Date().toISOString()),
-    deletedAt: text("deleted_at"),
+    archivedAt: text("archived_at"),
   },
   (t) => [index("spool_last_updated_idx").on(t.lastUpdated)],
 );
@@ -54,7 +54,3 @@ export const spoolHistory = sqliteTable(
   },
   (t) => [index("spool_history_tag_created_idx").on(t.tagId, t.createdAt)],
 );
-
-export const historyStart = sqliteTable("history_start", {
-  completeSince: text("complete_since").notNull(),
-});

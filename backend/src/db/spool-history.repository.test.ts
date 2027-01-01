@@ -69,10 +69,12 @@ describe("SpoolHistoryRepository.insertIfChanged", () => {
     expect((observed as { remain: number }).remain).toBe(80);
   });
 
-  it("keeps the history of a deleted spool", () => {
+  it("keeps the history of an archived spool, not of a deleted one", () => {
     historyRepo.insert(baseEvent());
-    spoolRepo.delete("TAG-1");
+    spoolRepo.archive("TAG-1");
     expect(historyRepo.findLatest("TAG-1")).toBeDefined();
+    spoolRepo.delete("TAG-1");
+    expect(historyRepo.findLatest("TAG-1")).toBeUndefined();
   });
 
   it("stores event_type verbatim", () => {

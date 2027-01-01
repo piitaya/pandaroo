@@ -163,6 +163,10 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify(data),
     }),
+  archiveSpool: (tagId: string) =>
+    req<void>(`/api/spools/${encodeURIComponent(tagId)}/archive`, {
+      method: "POST",
+    }),
   removeSpool: (tagId: string) =>
     req<void>(`/api/spools/${encodeURIComponent(tagId)}`, {
       method: "DELETE",

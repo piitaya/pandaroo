@@ -16,6 +16,7 @@ import {
   Tooltip,
 } from "@mantine/core";
 import {
+  IconArchive,
   IconArrowLeft,
   IconGauge,
   IconPencil,
@@ -37,6 +38,7 @@ import { ReportUnknownFilamentAlert } from "../components/ReportUnknownFilamentA
 import { spoolFillColor } from "../components/spoolFillColor";
 import { spoolLabels } from "../components/spoolLabel";
 import {
+  useArchiveSpool,
   useRemoveSpool,
   useSpoolHistory,
   useSpoolLocation,
@@ -66,6 +68,7 @@ export default function SpoolDetailPage() {
   const location = useSpoolLocation(tagId ?? "");
   const amsManagesRemain = useSpoolReportsRemain(tagId ?? "");
 
+  const archiveSpool = useArchiveSpool();
   const removeSpool = useRemoveSpool();
 
   const [adjustOpen, setAdjustOpen] = useState(false);
@@ -287,6 +290,44 @@ export default function SpoolDetailPage() {
                   </Text>
                 </DetailRow>
               </Stack>
+            </Card>
+
+            <Card withBorder padding="lg" radius="md">
+              <Group
+                justify="space-between"
+                align="center"
+                wrap="nowrap"
+                gap="md"
+              >
+                <Stack gap={2} style={{ minWidth: 0, flex: 1 }}>
+                  <Text size="sm" fw={500}>
+                    {t("spool_detail.archive.title")}
+                  </Text>
+                  <Text size="xs" c="dimmed">
+                    {t("spool_detail.archive.hint")}
+                  </Text>
+                </Stack>
+                <Tooltip
+                  label={t("spool_detail.danger_zone.remove_disabled_hint")}
+                  disabled={!location}
+                  withArrow
+                >
+                  <Button
+                    variant="default"
+                    leftSection={<IconArchive size={16} />}
+                    loading={archiveSpool.isPending}
+                    onClick={() =>
+                      archiveSpool.mutate(spool.tag_id, {
+                        onSuccess: () =>
+                          navigate("/inventory", { replace: true }),
+                      })
+                    }
+                    disabled={!!location}
+                  >
+                    {t("spool_detail.archive.action")}
+                  </Button>
+                </Tooltip>
+              </Group>
             </Card>
 
             <Card

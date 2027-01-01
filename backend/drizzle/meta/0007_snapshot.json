@@ -1,26 +1,9 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "41c87c34-c352-4df4-b5ee-fb3865ab6801",
+  "id": "e1aa8493-8d7d-47eb-9096-1c41593b1b16",
   "prevId": "588cd36f-7cfc-42b6-8560-718cc6a52e58",
   "tables": {
-    "history_start": {
-      "name": "history_start",
-      "columns": {
-        "complete_since": {
-          "name": "complete_since",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {}
-    },
     "spool_history": {
       "name": "spool_history",
       "columns": {
@@ -214,8 +197,8 @@
           "autoincrement": false,
           "default": "(datetime('now'))"
         },
-        "deleted_at": {
-          "name": "deleted_at",
+        "archived_at": {
+          "name": "archived_at",
           "type": "text",
           "primaryKey": false,
           "notNull": false,

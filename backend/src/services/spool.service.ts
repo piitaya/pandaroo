@@ -62,13 +62,14 @@ export type PatchSpoolResult =
   | { ok: true; spool: Spool }
   | { ok: false; reason: "not_found" | "ams_managed" };
 
-export type DeleteSpoolResult =
+export type RemoveSpoolResult =
   { ok: true } | { ok: false; reason: "not_found" | "ams_loaded" };
 
 export interface SpoolService {
   list(): Spool[];
   findByTagId(tagId: string): Spool | undefined;
-  delete(tagId: string): DeleteSpoolResult;
+  delete(tagId: string): RemoveSpoolResult;
+  archive(tagId: string): RemoveSpoolResult;
   patch(tagId: string, data: { remain?: number }): PatchSpoolResult;
   upsert(data: SpoolReading, options?: UpsertOptions): UpsertResult | undefined;
 }
@@ -118,13 +119,23 @@ export function createSpoolService(deps: SpoolServiceDeps): SpoolService {
       return { ok: true };
     },
 
+    archive(tagId) {
+      if (getAmsReading(tagId) != null)
+        return { ok: false, reason: "ams_loaded" };
+      const archived = spoolRepo.archive(tagId);
+      if (!archived) return { ok: false, reason: "not_found" };
+      log.info({ tagId }, "Spool archived");
+      bus.emit("spool:updated", tagId);
+      return { ok: true };
+    },
+
     upsert(data, options) {
       if (!data.tag_id) return undefined;
       const tagId = data.tag_id;
       let existing = spoolRepo.findByTagId(tagId);
       const restored = !existing && spoolRepo.restore(tagId);
       if (restored) {
-        log.info({ tagId }, "Deleted spool is back");
+        log.info({ tagId }, "Archived spool is back");
         existing = spoolRepo.findByTagId(tagId);
       }
       const colorHexes = serializeColorHexes(data.color_hexes);
@@ -183,7 +194,7 @@ export function createSpoolService(deps: SpoolServiceDeps): SpoolService {
           lastUsed: options?.lastUsed ?? null,
           firstSeen: nowIso,
           lastUpdated: nowIso,
-          deletedAt: null,
+          archivedAt: null,
         };
         spoolRepo.create(row);
         created = true;

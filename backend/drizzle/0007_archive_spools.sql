@@ -1,0 +1,1 @@
+ALTER TABLE `spools` ADD `archived_at` text;

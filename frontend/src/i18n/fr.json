@@ -240,10 +240,15 @@
     "details": {
       "title": "Détails"
     },
+    "archive": {
+      "title": "Archiver cette bobine",
+      "hint": "Pour une bobine finie. Elle quitte l'inventaire et son historique est conservé. Elle revient si vous la scannez ou la chargez dans un AMS.",
+      "action": "Archiver"
+    },
     "danger_zone": {
       "title": "Zone sensible",
       "remove_title": "Supprimer cette bobine",
-      "remove_hint": "Retire la bobine de l'inventaire. Son historique est conservé.",
+      "remove_hint": "Supprime la bobine et son historique.",
       "remove_disabled_hint": "Retirez la bobine de l'AMS d'abord."
     }
   },
@@ -269,7 +274,7 @@
     "adjust_remain_title": "Filament restant",
     "adjust_remain_disabled_hint": "Retirez la bobine de l'AMS pour l'ajuster.",
     "remove_confirm_title": "Retirer la bobine ?",
-    "remove_confirm_body": "« {{name}} » sera retirée.",
+    "remove_confirm_body": "« {{name}} » et son historique seront supprimés.",
     "filters": {
       "label": "Filtres",
       "search_placeholder": "Rechercher par couleur, produit, matière…",
@@ -308,6 +313,7 @@
       }
     },
     "notifications": {
+      "archived": "Bobine archivée",
       "removed": "Bobine retirée",
       "updated": "Bobine mise à jour"
     },

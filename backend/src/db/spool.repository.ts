@@ -8,8 +8,8 @@ export type SpoolInsert = typeof spools.$inferInsert;
 export interface SpoolRepository {
   create(data: SpoolInsert): void;
   update(tagId: string, data: Partial<Omit<SpoolInsert, "tagId">>): void;
-  /** Hides the spool and keeps its history. */
   delete(tagId: string): boolean;
+  archive(tagId: string): boolean;
   restore(tagId: string): boolean;
   findByTagId(tagId: string): SpoolRow | undefined;
   list(): SpoolRow[];
@@ -26,10 +26,15 @@ export function createSpoolRepository(db: AppDatabase): SpoolRepository {
     },
 
     delete(tagId) {
+      const result = db.delete(spools).where(eq(spools.tagId, tagId)).run();
+      return result.changes > 0;
+    },
+
+    archive(tagId) {
       const result = db
         .update(spools)
-        .set({ deletedAt: new Date().toISOString() })
-        .where(and(eq(spools.tagId, tagId), isNull(spools.deletedAt)))
+        .set({ archivedAt: new Date().toISOString() })
+        .where(and(eq(spools.tagId, tagId), isNull(spools.archivedAt)))
         .run();
       return result.changes > 0;
     },
@@ -37,8 +42,8 @@ export function createSpoolRepository(db: AppDatabase): SpoolRepository {
     restore(tagId) {
       const result = db
         .update(spools)
-        .set({ deletedAt: null })
-        .where(and(eq(spools.tagId, tagId), isNotNull(spools.deletedAt)))
+        .set({ archivedAt: null })
+        .where(and(eq(spools.tagId, tagId), isNotNull(spools.archivedAt)))
         .run();
       return result.changes > 0;
     },
@@ -47,7 +52,7 @@ export function createSpoolRepository(db: AppDatabase): SpoolRepository {
       return db
         .select()
         .from(spools)
-        .where(and(eq(spools.tagId, tagId), isNull(spools.deletedAt)))
+        .where(and(eq(spools.tagId, tagId), isNull(spools.archivedAt)))
         .get();
     },
 
@@ -55,7 +60,7 @@ export function createSpoolRepository(db: AppDatabase): SpoolRepository {
       return db
         .select()
         .from(spools)
-        .where(isNull(spools.deletedAt))
+        .where(isNull(spools.archivedAt))
         .orderBy(sql`${spools.lastUpdated} DESC`)
         .all();
     },
