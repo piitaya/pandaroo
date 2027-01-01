@@ -80,7 +80,7 @@
 .number {
   position: absolute;
   top: 2px;
-  left: calc(50% - 42px);
+  left: calc(50% - 32px);
   width: 18px;
   height: 18px;
   border: 1px solid var(--line);
@@ -95,17 +95,8 @@
   width: 20%;
 }
 
-.card[data-wide] .slot > svg {
-  width: 46px;
-  height: 46px;
-}
-
 .card[data-wide] .product {
   margin: 0 2px;
-}
-
-.card[data-wide] .number {
-  left: calc(50% - 32px);
 }
 
 .weight,

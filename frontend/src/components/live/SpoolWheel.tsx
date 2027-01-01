@@ -5,6 +5,7 @@ import classes from "./SpoolWheel.module.css";
 const SIZE = 58;
 const CENTER = SIZE / 2;
 const RADIUS = 25;
+const DEFAULT_WIDTH = 46;
 
 function slicePath(percent: number): string {
   const angle = (2 * Math.PI * percent) / 100;
@@ -17,7 +18,7 @@ function slicePath(percent: number): string {
 export function SpoolWheel({
   hexes,
   percent,
-  size = 56,
+  size = DEFAULT_WIDTH,
 }: {
   hexes: readonly string[];
   percent: number;
@@ -70,8 +71,8 @@ export function EmptyWheel() {
   return (
     <svg
       className={classes.wheel}
-      width={56}
-      height={56}
+      width={DEFAULT_WIDTH}
+      height={DEFAULT_WIDTH}
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       aria-hidden
     >
