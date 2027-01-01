@@ -43,6 +43,7 @@ export const eventsRoutes: FastifyPluginAsync<EventsRouteDeps> = async (
       const onConfigChanged = () => send("config-changed", {});
 
       bus.on("printer:status-changed", onPrintersChanged);
+      bus.on("ams:climate-changed", onPrintersChanged);
       bus.on("spool:detected", onPrintersChanged);
       bus.on("spool:slot-exited", onPrintersChanged);
       bus.on("spool:updated", onSpoolUpdated);
@@ -60,6 +61,7 @@ export const eventsRoutes: FastifyPluginAsync<EventsRouteDeps> = async (
         disposed = true;
         clearInterval(heartbeat);
         bus.off("printer:status-changed", onPrintersChanged);
+        bus.off("ams:climate-changed", onPrintersChanged);
         bus.off("spool:detected", onPrintersChanged);
         bus.off("spool:slot-exited", onPrintersChanged);
         bus.off("spool:updated", onSpoolUpdated);

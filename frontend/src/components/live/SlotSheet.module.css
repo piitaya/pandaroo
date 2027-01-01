@@ -1,0 +1,6 @@
+.about {
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 20px;
+}

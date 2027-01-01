@@ -11,6 +11,7 @@ import type {
   SpoolHistoryRow,
 } from "../db/spool-history.repository.js";
 import type { SpoolRepository } from "../db/spool.repository.js";
+import { computeUsage, type Usage } from "./usage.js";
 
 const REMAIN_DELTA_THRESHOLD = 1;
 
@@ -26,6 +27,7 @@ export interface SpoolHistoryService {
   start(): void;
   stop(): void;
   list(tagId: string, options: ListHistoryOptions): SpoolHistoryEvent[];
+  usage(): Usage;
   updateManual(
     tagId: string,
     eventId: number,
@@ -213,6 +215,10 @@ export function createSpoolHistoryService(
     },
     list(tagId, options) {
       return historyRepo.list(tagId, options).map(rowToEvent);
+    },
+
+    usage() {
+      return computeUsage(historyRepo.listRemainReadings());
     },
 
     updateManual(tagId, eventId, patch) {

@@ -23,6 +23,7 @@ export interface AppEvents {
   ];
   "spool:slot-exited": [tagId: string, location: SlotLocation];
   "ams:reported": [printer: PrinterConfig, amsUnits: ParsedAmsUnit[]];
+  "ams:climate-changed": [printerSerial: string, amsId: number];
   "printer:status-changed": [printer: PrinterConfig, status: PrinterStatus];
   "config:changed": [config: Config];
 }

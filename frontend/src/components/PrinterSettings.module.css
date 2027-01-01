@@ -1,0 +1,20 @@
+.add {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--inset);
+  border-top: 1px solid var(--divider);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.add:focus-visible {
+  border-radius: calc(var(--mantine-radius-md) - 1px);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .add:hover {
+    background: var(--hover);
+  }
+}

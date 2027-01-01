@@ -1,0 +1,46 @@
+.color {
+  position: relative;
+  height: 200px;
+  margin: 0 -20px 16px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--mantine-color-body) 0 10px,
+    var(--line) 10px 20px
+  );
+  box-shadow: inset 0 -1px var(--line);
+}
+
+.handle {
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.details {
+  margin-top: 16px;
+}
+
+.stock {
+  --gauge-height: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: inherit;
+}
+
+.chevron {
+  color: var(--muted);
+}
+
+@media (min-width: 48em) {
+  .color {
+    margin: -24px -24px 16px;
+  }
+}

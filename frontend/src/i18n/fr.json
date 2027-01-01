@@ -1,141 +1,79 @@
 {
   "nav": {
-    "live": "En direct",
+    "live": "AMS",
     "inventory": "Inventaire",
-    "filaments": "Filaments",
+    "catalog": "Catalogue",
     "stats": "Stats",
     "settings": "Paramètres"
   },
   "common": {
     "cancel": "Annuler",
     "save": "Enregistrer",
-    "edit": "Modifier",
-    "remove": "Retirer",
+    "remove": "Supprimer",
     "copy": "Copier",
     "copied": "Copié",
-    "clear": "Effacer",
-    "no_results": "Aucun résultat",
-    "group_by": "Grouper par",
-    "yes": "Oui",
-    "no": "Non",
     "left_nozzle": "Buse gauche",
     "right_nozzle": "Buse droite",
-    "left_nozzle_short": "G",
-    "right_nozzle_short": "D",
-    "drag_handle": "Glisser pour réordonner"
-  },
-  "views": {
-    "label": "Vues enregistrées",
-    "empty": "Aucune vue enregistrée",
-    "save_current": "Enregistrer la vue…",
-    "save_title": "Enregistrer la vue",
-    "name_label": "Nom",
-    "name_placeholder": "ex. Stock faible, PLA par couleur",
-    "rename": "Renommer la vue",
-    "delete": "Supprimer la vue",
-    "delete_confirm_title": "Supprimer la vue",
-    "delete_confirm_body": "Supprimer « {{name}} » ?",
-    "saved": "Vue enregistrée",
-    "renamed": "Vue renommée",
-    "deleted": "Vue supprimée",
-    "updated": "Vue mise à jour",
-    "update_current": "Mettre à jour « {{name}} »",
-    "create_new": "Créer une nouvelle vue"
+    "drag_handle": "Glisser pour réordonner",
+    "back": "Retour"
   },
   "dashboard": {
-    "title": "Tableau de bord",
-    "help_aria_label": "Que signifient les statuts des slots ?",
     "failed_to_load": "Impossible de charger l'état",
-    "no_printers_title": "Aucune imprimante configurée",
-    "no_printers_body": "Ajoutez votre première imprimante Bambu Lab pour surveiller son AMS.",
+    "no_printers_title": "Aucune imprimante",
+    "no_printers_body": "Ajoutez la vôtre pour suivre ses AMS.",
     "no_printers_action": "Ajouter une imprimante",
     "all_disabled_title": "Toutes les imprimantes sont désactivées",
     "all_disabled_body": "Activez une imprimante pour suivre son AMS.",
     "all_disabled_action": "Gérer les imprimantes",
     "empty": {
-      "title": "En attente de données AMS",
-      "body": "L'imprimante n'a pas encore envoyé son état."
+      "title": "En attente de l'imprimante",
+      "body": "Elle n'a pas encore envoyé son état."
     },
     "errors": {
       "unauthorized": {
         "title": "Code d'accès invalide",
-        "description": "Code d'accès refusé. Vérifiez-le sur la page Imprimantes."
+        "description": "Vérifiez-le dans les paramètres."
       },
       "no_response": {
         "title": "Aucune réponse de l'imprimante",
-        "description": "Connectée mais aucun état reçu. Vérifiez le numéro de série sur la page Imprimantes."
+        "description": "Vérifiez son numéro de série dans les paramètres."
       },
       "unreachable": {
         "title": "Imprimante injoignable",
-        "description": "Connexion impossible. Vérifiez l'hôte sur la page Imprimantes."
+        "description": "Vérifiez son adresse dans les paramètres."
       },
       "other": {
         "title": "Erreur de connexion",
         "description": ""
       }
-    }
+    },
+    "humidity": "Humidité",
+    "temperature": "Température",
+    "slot_aria": "Emplacement {{slot}}, {{filament}}, {{weight}}"
   },
   "slot": {
-    "label": "Slot {{n}}",
-    "no_spool_loaded": "Aucune bobine chargée",
     "unidentified": "Bobine non identifiée",
-    "remaining": "Restant : {{value}}%",
-    "details_aria_label": "Détails du slot",
-    "sections": {
-      "filament": "Filament",
-      "identification": "Identification",
-      "physical": "Caractéristiques",
-      "source": "Source",
-      "history": "Historique",
-      "ams_reading": "Lecture AMS",
-      "linked_spool": "Bobine liée"
-    },
-    "linked_spool": {
-      "not_tracked_hint": "Pas encore suivie. Scannez le tag RFID ou chargez-la dans un AMS.",
-      "view_details": "Voir"
-    },
     "fields": {
-      "color_name": "Couleur",
-      "color": "Aperçu",
-      "colors": "Aperçus",
-      "color_hex": "Hex",
-      "colors_hex": "Couleurs (hex)",
-      "material": "Matériau",
-      "bambu_filament": "Filament Bambu",
-      "spool_uid": "UID de la bobine",
-      "total_weight": "Poids total",
-      "remaining": "Restant",
-      "printer_reports": "Estimation imprimante",
-      "nozzle_temp": "Température buse",
-      "printer_serial": "Imprimante",
-      "current_location": "Chargé dans",
-      "first_seen": "Première détection",
-      "last_used": "Dernière utilisation",
-      "last_updated": "Dernière mise à jour"
+      "first_seen": "Date d'ajout",
+      "last_used": "Dernière utilisation"
     }
   },
   "unknown_filament": {
     "title": "Filament absent du catalogue",
-    "description": "Ce filament n'est pas encore dans le catalogue communautaire. Le signaler ouvre une issue pré-remplie pour demander son ajout.",
-    "action": "Signaler le filament"
+    "description": "Demandez son ajout sur GitHub, le formulaire est déjà rempli.",
+    "action": "Demander son ajout"
   },
   "status": {
-    "legend_title": "Guide des statuts",
-    "legend_intro": "Chaque slot AMS est comparé à une liste communautaire de filaments Bambu.",
     "known": {
-      "label": "Connu",
       "description": "Filament Bambu présent dans le catalogue communautaire."
     },
     "unknown": {
-      "label": "Inconnu",
       "description": "Filament Bambu que nous ne reconnaissons pas encore."
     },
     "third_party": {
-      "label": "Tiers",
       "description": "Filament non-Bambu ou sans étiquette RFID."
     },
     "unidentified": {
-      "label": "Non identifié",
       "description": "Filament détecté mais l'imprimante n'a pas encore d'information."
     },
     "empty": {
@@ -145,259 +83,138 @@
   },
   "printers": {
     "title": "Imprimantes",
+    "disabled": "Désactivée",
     "add_printer": "Ajouter une imprimante",
     "edit_printer": "Modifier l'imprimante",
-    "none": "Aucune imprimante configurée pour le moment.",
-    "columns": {
-      "name": "Nom",
-      "host": "Hôte",
-      "serial": "Numéro de série",
-      "enabled": "Activée"
-    },
+    "none": "Aucune imprimante",
+    "failed_to_load": "Impossible de charger les imprimantes",
     "form": {
       "name": "Nom",
-      "host": "Hôte (IP ou nom de domaine)",
+      "host": "Adresse IP ou nom",
       "host_placeholder": "192.168.1.42",
       "serial": "Numéro de série",
       "access_code": "Code d'accès",
       "enabled": "Activée",
       "required": "Requis"
     },
-    "remove_confirm_title": "Retirer l'imprimante ?",
-    "remove_confirm_body": "« {{name}} » sera retirée de la liste.",
+    "remove_confirm_title": "Supprimer cette imprimante ?",
+    "remove_confirm_body": "« {{name}} » ne sera plus suivie.",
     "notifications": {
       "added": "Imprimante ajoutée",
       "updated": "Imprimante mise à jour",
-      "removed": "Imprimante retirée",
+      "removed": "Imprimante supprimée",
       "duplicate_serial": "Numéro de série déjà utilisé."
     }
   },
   "settings": {
-    "title": "Paramètres",
-    "saved": "Paramètres enregistrés",
-    "tabs": {
-      "general": "Général",
-      "printers": "Imprimantes"
-    },
-    "mapping_card": {
-      "title": "Mappage des filaments",
-      "source_hint": "Le mappage est téléchargé depuis {{repo}}.",
-      "last_fetched": "Dernière mise à jour : {{when}} · {{count}} variantes.",
-      "never": "jamais",
-      "refresh_now": "Rafraîchir maintenant",
-      "refreshed": "Mappage rafraîchi ({{count}} variantes)"
-    },
-    "appearance_card": {
-      "title": "Apparence",
-      "language": "Langue d'affichage",
+    "display_card": {
+      "title": "Affichage",
+      "language": "Langue",
       "theme": "Thème",
-      "theme_auto": "Automatique (système)",
+      "theme_auto": "Automatique",
       "theme_light": "Clair",
-      "theme_dark": "Sombre"
+      "theme_dark": "Sombre",
+      "start_page": "Page d'accueil"
+    },
+    "catalog_card": {
+      "title": "Catalogue Bambu Lab",
+      "count_one": "{{count}} filament",
+      "count_other": "{{count}} filaments",
+      "updated": "Mis à jour le {{date}}",
+      "never": "Jamais téléchargé",
+      "refresh": "Mettre à jour",
+      "refreshed": "Catalogue mis à jour"
     },
     "mcp_card": {
       "title": "Serveur MCP",
-      "hint": "Donne aux assistants IA et autres clients MCP un accès en lecture à vos bobines, au contenu des AMS et au catalogue de filaments. Rien ne peut être modifié par ce biais.",
-      "endpoint": "Endpoint",
-      "security_hint": "Pas d'authentification, comme le reste de Pandaroo : gardez-le sur votre réseau local, ou n'exposez que /mcp derrière un reverse proxy authentifié."
+      "warning": "Accès sans mot de passe : ne l'ouvrez pas sur Internet.",
+      "address": "Adresse",
+      "tools_title": "Outils, en lecture seule",
+      "tools": {
+        "list_spools": "Bobines et poids restant",
+        "get_spool": "Historique d'une bobine",
+        "get_ams_state": "Contenu des AMS",
+        "search_catalog": "Filaments du catalogue"
+      }
     }
   },
   "spool_detail": {
-    "back": "Retour",
-    "not_found": "Cette bobine n'est plus dans l'inventaire.",
-    "location": {
-      "not_loaded": "Pas dans un AMS"
-    },
     "remain": {
-      "no_data": "Pas encore mesurée"
-    },
-    "usage": {
-      "title": "Historique d'utilisation",
-      "has_more": "Des événements plus anciens existent hors de cette fenêtre.",
-      "empty_title": "Aucune activité",
-      "empty_hint": "Chargez dans un AMS, scannez ou ajustez pour voir les événements.",
-      "event": {
-        "enter": "Chargée",
-        "exit": "Retirée",
-        "manual": "Manuel",
-        "scan": "Scannée",
-        "ams_last": "Dernière mise à jour"
-      },
-      "pin": {
-        "remain": "{{value}}%"
-      },
-      "manual": {
-        "menu_aria": "Options de la pesée manuelle",
-        "edit": "Modifier la valeur",
-        "delete": "Supprimer",
-        "edit_title": "Modifier la pesée manuelle",
-        "delete_title": "Supprimer cette pesée ?",
-        "delete_body": "Cette action est définitive.",
-        "updated": "Pesée mise à jour",
-        "deleted": "Pesée supprimée"
-      }
-    },
-    "details": {
-      "title": "Détails"
-    },
-    "archive": {
-      "title": "Archiver cette bobine",
-      "hint": "Pour une bobine finie. Elle quitte l'inventaire et son historique est conservé. Elle revient si vous la scannez ou la chargez dans un AMS.",
-      "action": "Archiver"
-    },
-    "danger_zone": {
-      "title": "Zone sensible",
-      "remove_title": "Supprimer cette bobine",
-      "remove_hint": "Supprime la bobine et son historique.",
-      "remove_disabled_hint": "Retirez la bobine de l'AMS d'abord."
+      "no_data": "Poids restant inconnu"
     }
-  },
-  "stock": {
-    "title": "Stock",
-    "spools_count_one": "sur 1 bobine",
-    "spools_count_other": "sur {{count}} bobines",
-    "spools_count_short_one": "1 bobine",
-    "spools_count_short_other": "{{count}} bobines",
-    "low_stock_one": "1 faible",
-    "low_stock_other": "{{count}} faibles",
-    "low_stock_tooltip": "Bobines sous {{pct}}% restants",
-    "unknown_weight_short": "poids inconnu"
   },
   "spools": {
-    "title": "Bobines",
-    "empty": "Aucune bobine. Scannez un tag ou chargez-en une dans un AMS.",
-    "no_match": "Aucune bobine ne correspond aux filtres.",
     "failed_to_load": "Impossible de charger les bobines",
-    "last_updated": "Dernière mise à jour",
-    "last_used": "Dernière utilisation",
-    "adjust_remain": "Ajuster le poids",
-    "adjust_remain_title": "Filament restant",
-    "adjust_remain_disabled_hint": "Retirez la bobine de l'AMS pour l'ajuster.",
-    "remove_confirm_title": "Retirer la bobine ?",
-    "remove_confirm_body": "« {{name}} » et son historique seront supprimés.",
-    "filters": {
-      "label": "Filtres",
-      "search_placeholder": "Rechercher par couleur, produit, matière…",
-      "material": "Matière",
-      "material_placeholder": "Choisir une matière…",
-      "product": "Produit",
-      "product_placeholder": "Choisir un produit…",
-      "color_family": "Famille de couleur",
-      "color_family_placeholder": "Choisir une famille de couleur…",
-      "any": "Tous",
-      "clear": "Effacer",
-      "stock": {
-        "label": "Niveau",
-        "all": "Tous",
-        "low": "Faible",
-        "full": "Pleine"
-      },
-      "ams_only": "Uniquement dans l'AMS",
-      "no_remain": "Uniquement sans stock connu",
-      "variant_filter": "Filtré par variantes : {{ids}}"
-    },
-    "sort": {
-      "label": "Trier par",
-      "toggle_direction": "Changer le sens du tri",
-      "last_updated": "Dernière mise à jour",
-      "last_used": "Dernière utilisation",
-      "first_seen": "Première vue",
-      "remain": "Restant %",
-      "remain_grams": "Poids restant",
-      "material": "Matière",
-      "product": "Produit",
-      "color_name": "Nom",
-      "direction": {
-        "asc": "Ascendant",
-        "desc": "Descendant"
-      }
-    },
+    "not_found": "Cette bobine n'est pas dans l'inventaire.",
     "notifications": {
-      "archived": "Bobine archivée",
-      "removed": "Bobine retirée",
+      "removed": "Bobine supprimée",
       "updated": "Bobine mise à jour"
     },
-    "view": {
-      "table": "Tableau",
-      "list": "Liste",
-      "grid": "Grille"
-    },
-    "group": {
-      "none": "Aucun groupe",
-      "material": "Matière",
-      "product": "Produit",
-      "color_family": "Famille de couleur"
-    },
-    "columns": {
-      "color_name": "Nom",
-      "product": "Produit",
-      "material": "Matériau",
-      "remaining": "Restant",
-      "in_ams": "AMS",
-      "last_used": "Dernière utilisation",
-      "last_updated": "Dernière mise à jour"
-    }
+    "empty_title": "Aucune bobine",
+    "empty_body": "Chargez une bobine Bambu Lab dans un AMS ou scannez son tag.",
+    "empty_no_printer": "Ajoutez votre imprimante pour voir les bobines de son AMS."
   },
-  "filaments": {
-    "title": "Filaments",
-    "empty": "Aucun filament dans le catalogue.",
-    "no_match": "Aucun filament ne correspond aux filtres.",
-    "failed_to_load": "Échec du chargement des filaments",
-    "filters": {
-      "label": "Filtres",
-      "search_placeholder": "Rechercher par couleur, produit, matière…",
-      "material": "Matière",
-      "material_placeholder": "Choisir une matière…",
-      "product": "Produit",
-      "product_placeholder": "Choisir un produit…",
-      "color_family": "Famille de couleur",
-      "color_family_placeholder": "Choisir une famille de couleur…",
-      "clear": "Effacer",
-      "ownership": {
-        "label": "Possession",
-        "all": "Tout",
-        "owned": "Possédé",
-        "not_owned": "Manquant"
-      }
+  "inventory": {
+    "search": "Rechercher",
+    "search_label": "Rechercher un filament",
+    "clear_search": "Effacer la recherche",
+    "remove_term": "Enlever {{term}}",
+    "colors": "Couleurs",
+    "finishes": "Finitions",
+    "material_and_finish": "Matière et finition",
+    "material": "Matière",
+    "unknown_material": "Matière inconnue",
+    "unknown_color": "Couleur inconnue",
+    "no_match_title": "Aucun résultat",
+    "no_match_body": "Essayez un autre nom, une autre couleur ou une autre matière.",
+    "selected_filament": "Filament choisi",
+    "spool_aria": "Ouvrir la fiche de la bobine, {{weight}}",
+    "in_ams": "Dans un AMS",
+    "of_weight": "sur {{weight}}",
+    "never_used": "Jamais",
+    "remain_aria": "Filament restant",
+    "remove_title": "Supprimer cette bobine ?",
+    "location": "Emplacement",
+    "others": "Aussi en stock",
+    "close_sheet": "Fermer la fiche",
+    "other_finish": "Autres",
+    "n_spools_one": "{{count}} bobine",
+    "n_spools_other": "{{count}} bobines",
+    "last_used": "Utilisée le {{date}}",
+    "spool_never_used": "Jamais utilisée",
+    "remove_warning": "Son historique sera supprimé. Si elle est finie, archivez-la plutôt.",
+    "adjust": "Ajuster"
+  },
+  "archive": {
+    "title": "Archives",
+    "archive": "Archiver",
+    "confirm_title": "Archiver cette bobine ?",
+    "confirm_text": "Elle quitte l'inventaire et garde son historique. Vous pourrez la remettre depuis les archives.",
+    "restore": "Remettre",
+    "suggestions": "À archiver ?",
+    "suggestions_hint": "Bobines à 0 %, hors AMS.",
+    "n_suggestions_one": "{{count}} bobine à archiver ?",
+    "n_suggestions_other": "{{count}} bobines à archiver ?",
+    "archived": "Bobines archivées",
+    "archived_hint": "Une bobine scannée ou chargée dans un AMS revient toute seule.",
+    "empty_title": "Aucune bobine archivée",
+    "empty_body": "Archivez une bobine finie depuis sa fiche pour la sortir de l'inventaire sans perdre son historique.",
+    "notifications": {
+      "archived": "Bobine archivée",
+      "restored": "Bobine remise dans l'inventaire"
     },
-    "sort": {
-      "label": "Trier par",
-      "toggle_direction": "Inverser le tri",
-      "material": "Matière",
-      "product": "Produit",
-      "color_name": "Nom",
-      "owned": "Possession",
-      "remain_grams": "Poids restant",
-      "direction": {
-        "asc": "Croissant",
-        "desc": "Décroissant"
-      }
-    },
-    "view": {
-      "table": "Tableau",
-      "list": "Liste",
-      "grid": "Grille"
-    },
-    "group": {
-      "none": "Aucun groupe",
-      "material": "Matière",
-      "product": "Produit",
-      "color_family": "Famille de couleur",
-      "owned": "Possession"
-    },
-    "columns": {
-      "color_name": "Nom",
-      "product": "Produit",
-      "material": "Matière",
-      "sku": "SKU",
-      "owned": "Possédé",
-      "remaining": "Restant"
-    },
-    "ownership": {
-      "n_spools_one": "{{count}} bobine",
-      "n_spools_other": "{{count}} bobines",
-      "not_owned": "Manquant"
-    }
+    "archived_on": "Archivée le {{date}}"
+  },
+  "catalog": {
+    "empty_title": "Catalogue vide",
+    "empty_body": "Mettez-le à jour dans les paramètres.",
+    "failed_to_load": "Échec du chargement du catalogue",
+    "n_colors_one": "{{count}} couleur",
+    "n_colors_other": "{{count}} couleurs",
+    "reference": "Référence",
+    "stock": "Stock",
+    "owned": "En stock",
+    "missing": "Pas en stock"
   },
   "color_family": {
     "red": "Rouge",
@@ -412,25 +229,49 @@
     "brown": "Marron",
     "white": "Blanc",
     "grey": "Gris",
-    "black": "Noir"
+    "black": "Noir",
+    "clear": "Transparent",
+    "multicolor": "Multicolore"
   },
   "stats": {
-    "title": "Stats",
+    "usage": "Utilisation",
+    "stock": "Stock",
     "failed_to_load": "Impossible de charger les stats",
-    "empty_title": "Aucune bobine suivie pour le moment",
-    "empty_body": "Scannez ou importez des bobines pour voir les répartitions ici.",
-    "no_data": "Aucune donnée",
-    "tiles": {
-      "spools": "Bobines",
-      "remaining": "Poids total",
-      "materials": "Matériaux",
-      "colors": "Couleurs"
+    "period": "Période",
+    "periods": {
+      "days": "30 jours",
+      "weeks": "3 mois",
+      "months": "12 mois"
     },
-    "by_material": "Par matériau",
-    "by_color": "Par couleur",
-    "by_product": "Top produits"
+    "used": {
+      "days": "utilisés en 30 jours",
+      "weeks": "utilisés en 3 mois",
+      "months": "utilisés en 12 mois"
+    },
+    "chart_label": "Filament utilisé",
+    "nothing_used": "Aucun filament utilisé sur cette période.",
+    "group_by": {
+      "label": "Afficher par",
+      "color": "Couleur",
+      "material": "Matière"
+    },
+    "most_used": "Les plus utilisés"
   },
   "errors": {
     "generic": "Erreur"
+  },
+  "to_measure": {
+    "title": "Poids à renseigner",
+    "new": "Neuve",
+    "new_with_weight": "Neuve, {{weight}}",
+    "added": "Ajoutée le {{date}}"
+  },
+  "history": {
+    "title": "Historique",
+    "left": "Poids restant",
+    "left_on": "{{weight}} le {{date}}",
+    "today": "Aujourd'hui",
+    "empty": "Aucune utilisation enregistrée.",
+    "failed_to_load": "Impossible de charger l'historique."
   }
 }

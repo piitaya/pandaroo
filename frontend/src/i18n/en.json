@@ -1,141 +1,79 @@
 {
   "nav": {
-    "live": "Live",
+    "live": "AMS",
     "inventory": "Inventory",
-    "filaments": "Filaments",
+    "catalog": "Catalog",
     "stats": "Stats",
     "settings": "Settings"
   },
   "common": {
     "cancel": "Cancel",
     "save": "Save",
-    "edit": "Edit",
-    "remove": "Remove",
+    "remove": "Delete",
     "copy": "Copy",
     "copied": "Copied",
-    "clear": "Clear",
-    "no_results": "No results",
-    "group_by": "Group by",
-    "yes": "Yes",
-    "no": "No",
     "left_nozzle": "Left nozzle",
     "right_nozzle": "Right nozzle",
-    "left_nozzle_short": "L",
-    "right_nozzle_short": "R",
-    "drag_handle": "Drag to reorder"
-  },
-  "views": {
-    "label": "Saved views",
-    "empty": "No saved views yet",
-    "save_current": "Save view…",
-    "save_title": "Save view",
-    "name_label": "Name",
-    "name_placeholder": "e.g. Low stock, PLA by color",
-    "rename": "Rename view",
-    "delete": "Delete view",
-    "delete_confirm_title": "Delete view",
-    "delete_confirm_body": "Delete \"{{name}}\"?",
-    "saved": "View saved",
-    "renamed": "View renamed",
-    "deleted": "View deleted",
-    "updated": "View updated",
-    "update_current": "Update “{{name}}”",
-    "create_new": "Create a new view"
+    "drag_handle": "Drag to reorder",
+    "back": "Back"
   },
   "dashboard": {
-    "title": "Dashboard",
-    "help_aria_label": "What do the slot statuses mean?",
     "failed_to_load": "Failed to load state",
-    "no_printers_title": "No printers configured",
-    "no_printers_body": "Add your first Bambu Lab printer to start watching its AMS.",
-    "no_printers_action": "Add your first printer",
+    "no_printers_title": "No printers",
+    "no_printers_body": "Add yours to follow its AMS.",
+    "no_printers_action": "Add a printer",
     "all_disabled_title": "All printers are disabled",
     "all_disabled_body": "Enable a printer to start watching its AMS.",
     "all_disabled_action": "Manage printers",
     "empty": {
-      "title": "Waiting for AMS data",
-      "body": "The printer hasn't reported its state yet."
+      "title": "Waiting for the printer",
+      "body": "It hasn't sent its state yet."
     },
     "errors": {
       "unauthorized": {
         "title": "Invalid access code",
-        "description": "Access code rejected. Check it on the Printers page."
+        "description": "Check it in the settings."
       },
       "no_response": {
         "title": "No response from printer",
-        "description": "Connected but no state reported. Check the serial on the Printers page."
+        "description": "Check its serial number in the settings."
       },
       "unreachable": {
         "title": "Printer unreachable",
-        "description": "Couldn't connect. Check the host on the Printers page."
+        "description": "Check its address in the settings."
       },
       "other": {
         "title": "Connection error",
         "description": ""
       }
-    }
+    },
+    "humidity": "Humidity",
+    "temperature": "Temperature",
+    "slot_aria": "Slot {{slot}}, {{filament}}, {{weight}}"
   },
   "slot": {
-    "label": "Slot {{n}}",
-    "no_spool_loaded": "No spool loaded",
     "unidentified": "Unidentified spool",
-    "remaining": "Remaining: {{value}}%",
-    "details_aria_label": "Slot details",
-    "sections": {
-      "filament": "Filament",
-      "identification": "Identification",
-      "physical": "Physical",
-      "source": "Source",
-      "history": "History",
-      "ams_reading": "AMS reading",
-      "linked_spool": "Linked spool"
-    },
-    "linked_spool": {
-      "not_tracked_hint": "Not yet tracked. Scan the RFID tag or load it in an AMS.",
-      "view_details": "View"
-    },
     "fields": {
-      "color_name": "Color",
-      "color": "Swatch",
-      "colors": "Swatches",
-      "color_hex": "Hex",
-      "colors_hex": "Hex colors",
-      "material": "Material",
-      "bambu_filament": "Bambu filament",
-      "spool_uid": "Spool UID",
-      "total_weight": "Total weight",
-      "remaining": "Remaining",
-      "printer_reports": "Printer reports",
-      "nozzle_temp": "Nozzle temp",
-      "printer_serial": "Printer",
-      "current_location": "Currently loaded",
-      "first_seen": "First seen",
-      "last_used": "Last used",
-      "last_updated": "Last updated"
+      "first_seen": "Date added",
+      "last_used": "Last used"
     }
   },
   "unknown_filament": {
     "title": "Filament not in the catalog",
-    "description": "This filament isn't in the community catalog yet. Reporting it opens a pre-filled issue so it can be added.",
-    "action": "Report filament"
+    "description": "Ask for it on GitHub, the form is already filled in.",
+    "action": "Ask to add it"
   },
   "status": {
-    "legend_title": "Slot status guide",
-    "legend_intro": "Each AMS slot is matched against a community-maintained list of Bambu spools.",
     "known": {
-      "label": "Known",
       "description": "Recognized Bambu spool in the community catalog."
     },
     "unknown": {
-      "label": "Unknown",
       "description": "Bambu spool we don't recognize yet."
     },
     "third_party": {
-      "label": "Third party",
       "description": "Non-Bambu spool or no RFID tag."
     },
     "unidentified": {
-      "label": "Unidentified",
       "description": "Spool detected but the printer has no info yet."
     },
     "empty": {
@@ -145,259 +83,138 @@
   },
   "printers": {
     "title": "Printers",
-    "add_printer": "Add printer",
+    "disabled": "Disabled",
+    "add_printer": "Add a printer",
     "edit_printer": "Edit printer",
-    "none": "No printers configured yet.",
-    "columns": {
-      "name": "Name",
-      "host": "Host",
-      "serial": "Serial",
-      "enabled": "Enabled"
-    },
+    "none": "No printers",
+    "failed_to_load": "Failed to load printers",
     "form": {
       "name": "Name",
-      "host": "Host (IP or hostname)",
+      "host": "IP address or hostname",
       "host_placeholder": "192.168.1.42",
-      "serial": "Serial",
+      "serial": "Serial number",
       "access_code": "Access code",
       "enabled": "Enabled",
       "required": "Required"
     },
-    "remove_confirm_title": "Remove printer?",
-    "remove_confirm_body": "\"{{name}}\" will be removed from the list.",
+    "remove_confirm_title": "Delete this printer?",
+    "remove_confirm_body": "\"{{name}}\" will no longer be tracked.",
     "notifications": {
       "added": "Printer added",
       "updated": "Printer updated",
-      "removed": "Printer removed",
+      "removed": "Printer deleted",
       "duplicate_serial": "Serial already in use."
     }
   },
   "settings": {
-    "title": "Settings",
-    "saved": "Settings saved",
-    "tabs": {
-      "general": "General",
-      "printers": "Printers"
-    },
-    "mapping_card": {
-      "title": "Filament mapping",
-      "source_hint": "The mapping is downloaded from {{repo}}.",
-      "last_fetched": "Last fetched: {{when}} · {{count}} variants.",
-      "never": "never",
-      "refresh_now": "Refresh mapping now",
-      "refreshed": "Mapping refreshed ({{count}} variants)"
-    },
-    "appearance_card": {
-      "title": "Appearance",
-      "language": "Display language",
+    "display_card": {
+      "title": "Display",
+      "language": "Language",
       "theme": "Theme",
-      "theme_auto": "Auto (match system)",
+      "theme_auto": "Automatic",
       "theme_light": "Light",
-      "theme_dark": "Dark"
+      "theme_dark": "Dark",
+      "start_page": "Home page"
+    },
+    "catalog_card": {
+      "title": "Bambu Lab catalog",
+      "count_one": "{{count}} filament",
+      "count_other": "{{count}} filaments",
+      "updated": "Updated {{date}}",
+      "never": "Never downloaded",
+      "refresh": "Update",
+      "refreshed": "Catalog updated"
     },
     "mcp_card": {
       "title": "MCP server",
-      "hint": "Gives AI assistants and other MCP clients read access to your spools, AMS contents, and the filament catalog. Nothing can be changed through it.",
-      "endpoint": "Endpoint",
-      "security_hint": "No authentication, same as the rest of Pandaroo: keep it on your LAN, or expose only /mcp through an authenticated reverse proxy."
+      "warning": "No password needed: don't open it to the internet.",
+      "address": "Address",
+      "tools_title": "Tools, read-only",
+      "tools": {
+        "list_spools": "Spools and weight left",
+        "get_spool": "History of a spool",
+        "get_ams_state": "AMS contents",
+        "search_catalog": "Catalog filaments"
+      }
     }
   },
   "spool_detail": {
-    "back": "Back",
-    "not_found": "This spool is no longer in the inventory.",
-    "location": {
-      "not_loaded": "Not currently loaded"
-    },
     "remain": {
-      "no_data": "No measurement yet"
-    },
-    "usage": {
-      "title": "Usage history",
-      "has_more": "Older events exist outside this window.",
-      "empty_title": "No activity yet",
-      "empty_hint": "Load in an AMS, scan, or adjust to see events.",
-      "event": {
-        "enter": "Loaded",
-        "exit": "Removed",
-        "manual": "Manual",
-        "scan": "Scanned",
-        "ams_last": "Last update"
-      },
-      "pin": {
-        "remain": "{{value}}%"
-      },
-      "manual": {
-        "menu_aria": "Manual weighing options",
-        "edit": "Edit value",
-        "delete": "Remove",
-        "edit_title": "Edit manual weighing",
-        "delete_title": "Remove this weighing?",
-        "delete_body": "This cannot be undone.",
-        "updated": "Weighing updated",
-        "deleted": "Weighing removed"
-      }
-    },
-    "details": {
-      "title": "Details"
-    },
-    "archive": {
-      "title": "Archive this spool",
-      "hint": "For a finished spool. It leaves the inventory and its history is kept. It comes back when you scan it or load it in an AMS.",
-      "action": "Archive"
-    },
-    "danger_zone": {
-      "title": "Danger zone",
-      "remove_title": "Remove this spool",
-      "remove_hint": "Deletes the spool and its history.",
-      "remove_disabled_hint": "Unload the spool from the AMS first."
+      "no_data": "Remaining weight unknown"
     }
-  },
-  "stock": {
-    "title": "Stock",
-    "spools_count_one": "across 1 spool",
-    "spools_count_other": "across {{count}} spools",
-    "spools_count_short_one": "1 spool",
-    "spools_count_short_other": "{{count}} spools",
-    "low_stock_one": "1 low",
-    "low_stock_other": "{{count}} low",
-    "low_stock_tooltip": "Spools below {{pct}}% remaining",
-    "unknown_weight_short": "weight unknown"
   },
   "spools": {
-    "title": "Spools",
-    "empty": "No spools yet. Scan a tag or load one in an AMS.",
-    "no_match": "No spools match the current filters.",
     "failed_to_load": "Failed to load spools",
-    "last_updated": "Last updated",
-    "last_used": "Last used",
-    "adjust_remain": "Adjust remaining",
-    "adjust_remain_title": "Adjust filament remaining",
-    "adjust_remain_disabled_hint": "Unload the spool from the AMS to adjust.",
-    "remove_confirm_title": "Remove spool?",
-    "remove_confirm_body": "\"{{name}}\" and its history will be deleted.",
-    "filters": {
-      "label": "Filters",
-      "search_placeholder": "Search by color, product, material…",
-      "material": "Material",
-      "material_placeholder": "Pick a material…",
-      "product": "Product",
-      "product_placeholder": "Pick a product…",
-      "color_family": "Color family",
-      "color_family_placeholder": "Pick a color family…",
-      "any": "Any",
-      "clear": "Clear",
-      "stock": {
-        "label": "Stock level",
-        "all": "All",
-        "low": "Low",
-        "full": "Full"
-      },
-      "ams_only": "Only spools in AMS",
-      "no_remain": "Only spools with unknown stock",
-      "variant_filter": "Filtered to variants: {{ids}}"
-    },
-    "sort": {
-      "label": "Sort by",
-      "toggle_direction": "Toggle sort direction",
-      "last_updated": "Last updated",
-      "last_used": "Last used",
-      "first_seen": "First seen",
-      "remain": "Remaining %",
-      "remain_grams": "Remaining weight",
-      "material": "Material",
-      "product": "Product",
-      "color_name": "Name",
-      "direction": {
-        "asc": "Ascending",
-        "desc": "Descending"
-      }
-    },
+    "not_found": "This spool is not in the inventory.",
     "notifications": {
-      "archived": "Spool archived",
-      "removed": "Spool removed",
+      "removed": "Spool deleted",
       "updated": "Spool updated"
     },
-    "view": {
-      "table": "Table",
-      "list": "List",
-      "grid": "Grid"
-    },
-    "group": {
-      "none": "No grouping",
-      "material": "Material",
-      "product": "Product",
-      "color_family": "Color family"
-    },
-    "columns": {
-      "color_name": "Name",
-      "product": "Product",
-      "material": "Material",
-      "remaining": "Remaining",
-      "in_ams": "AMS",
-      "last_used": "Last used",
-      "last_updated": "Last updated"
-    }
+    "empty_title": "No spools",
+    "empty_body": "Load a Bambu Lab spool in an AMS or scan its tag.",
+    "empty_no_printer": "Add your printer to see the spools in its AMS."
   },
-  "filaments": {
-    "title": "Filaments",
-    "empty": "No filaments in the catalog yet.",
-    "no_match": "No filaments match the current filters.",
-    "failed_to_load": "Failed to load filaments",
-    "filters": {
-      "label": "Filters",
-      "search_placeholder": "Search by color, product, material…",
-      "material": "Material",
-      "material_placeholder": "Pick a material…",
-      "product": "Product",
-      "product_placeholder": "Pick a product…",
-      "color_family": "Color family",
-      "color_family_placeholder": "Pick a color family…",
-      "clear": "Clear",
-      "ownership": {
-        "label": "Ownership",
-        "all": "All",
-        "owned": "Owned",
-        "not_owned": "Not owned"
-      }
+  "inventory": {
+    "search": "Search",
+    "search_label": "Search for a filament",
+    "clear_search": "Clear the search",
+    "remove_term": "Remove {{term}}",
+    "colors": "Colors",
+    "finishes": "Finishes",
+    "material_and_finish": "Material and finish",
+    "material": "Material",
+    "unknown_material": "Unknown material",
+    "unknown_color": "Unknown color",
+    "no_match_title": "No results",
+    "no_match_body": "Try another name, color or material.",
+    "selected_filament": "Selected filament",
+    "spool_aria": "Open spool details, {{weight}}",
+    "in_ams": "In an AMS",
+    "of_weight": "of {{weight}}",
+    "never_used": "Never",
+    "remain_aria": "Filament left",
+    "remove_title": "Delete this spool?",
+    "location": "Location",
+    "others": "Also in stock",
+    "close_sheet": "Close details",
+    "other_finish": "Other",
+    "n_spools_one": "{{count}} spool",
+    "n_spools_other": "{{count}} spools",
+    "last_used": "Last used {{date}}",
+    "spool_never_used": "Never used",
+    "remove_warning": "Its history will be deleted. If it's finished, archive it instead.",
+    "adjust": "Adjust"
+  },
+  "archive": {
+    "title": "Archive",
+    "archive": "Archive",
+    "confirm_title": "Archive this spool?",
+    "confirm_text": "It leaves the inventory and keeps its history. You can put it back from the archive.",
+    "restore": "Put back",
+    "suggestions": "Ready to archive?",
+    "suggestions_hint": "Spools at 0%, not in an AMS.",
+    "n_suggestions_one": "{{count}} spool to archive?",
+    "n_suggestions_other": "{{count}} spools to archive?",
+    "archived": "Archived spools",
+    "archived_hint": "A spool you scan or load in an AMS comes back on its own.",
+    "empty_title": "No archived spools",
+    "empty_body": "Archive a finished spool from its details to take it out of the inventory and keep its history.",
+    "notifications": {
+      "archived": "Spool archived",
+      "restored": "Spool back in the inventory"
     },
-    "sort": {
-      "label": "Sort by",
-      "toggle_direction": "Toggle sort direction",
-      "material": "Material",
-      "product": "Product",
-      "color_name": "Name",
-      "owned": "Ownership",
-      "remain_grams": "Remaining weight",
-      "direction": {
-        "asc": "Ascending",
-        "desc": "Descending"
-      }
-    },
-    "view": {
-      "table": "Table",
-      "list": "List",
-      "grid": "Grid"
-    },
-    "group": {
-      "none": "No grouping",
-      "material": "Material",
-      "product": "Product",
-      "color_family": "Color family",
-      "owned": "Ownership"
-    },
-    "columns": {
-      "color_name": "Name",
-      "product": "Product",
-      "material": "Material",
-      "sku": "SKU",
-      "owned": "Owned",
-      "remaining": "Remaining"
-    },
-    "ownership": {
-      "n_spools_one": "{{count}} spool",
-      "n_spools_other": "{{count}} spools",
-      "not_owned": "Not owned"
-    }
+    "archived_on": "Archived {{date}}"
+  },
+  "catalog": {
+    "empty_title": "Empty catalog",
+    "empty_body": "Update it in the settings.",
+    "failed_to_load": "Failed to load the catalog",
+    "n_colors_one": "{{count}} color",
+    "n_colors_other": "{{count}} colors",
+    "reference": "Reference",
+    "stock": "Stock",
+    "owned": "In stock",
+    "missing": "Not in stock"
   },
   "color_family": {
     "red": "Red",
@@ -412,25 +229,49 @@
     "brown": "Brown",
     "white": "White",
     "grey": "Grey",
-    "black": "Black"
+    "black": "Black",
+    "clear": "Clear",
+    "multicolor": "Multicolor"
   },
   "stats": {
-    "title": "Stats",
+    "usage": "Usage",
+    "stock": "Stock",
     "failed_to_load": "Failed to load stats",
-    "empty_title": "No spools tracked yet",
-    "empty_body": "Scan or import some spools to see distribution charts here.",
-    "no_data": "No data",
-    "tiles": {
-      "spools": "Spools",
-      "remaining": "Total weight",
-      "materials": "Materials",
-      "colors": "Colors"
+    "period": "Period",
+    "periods": {
+      "days": "30 days",
+      "weeks": "3 months",
+      "months": "12 months"
     },
-    "by_material": "By material",
-    "by_color": "By color",
-    "by_product": "Top products"
+    "used": {
+      "days": "used in 30 days",
+      "weeks": "used in 3 months",
+      "months": "used in 12 months"
+    },
+    "chart_label": "Filament used",
+    "nothing_used": "No filament used in this period.",
+    "group_by": {
+      "label": "Show by",
+      "color": "Color",
+      "material": "Material"
+    },
+    "most_used": "Most used"
   },
   "errors": {
     "generic": "Error"
+  },
+  "to_measure": {
+    "title": "Weight to fill in",
+    "new": "New",
+    "new_with_weight": "New, {{weight}}",
+    "added": "Added {{date}}"
+  },
+  "history": {
+    "title": "History",
+    "left": "Weight left",
+    "left_on": "{{weight}} on {{date}}",
+    "today": "Today",
+    "empty": "No use recorded.",
+    "failed_to_load": "Failed to load the history."
   }
 }

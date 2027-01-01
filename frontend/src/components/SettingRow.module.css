@@ -1,0 +1,23 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  padding: 10px var(--inset);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 20px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--divider);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hint {
+  color: var(--muted);
+}

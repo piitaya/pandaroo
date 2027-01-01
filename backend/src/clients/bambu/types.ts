@@ -13,5 +13,7 @@ export interface ParsedAmsUnit {
   id: number;
   type: number | null;
   nozzle_id: number | null;
+  humidity: number | null;
+  temperature: number | null;
   slots: ParsedSlot[];
 }

@@ -155,3 +155,20 @@ export const LocalSpoolResponse = Type.Object({
   first_seen: Type.String(),
   last_updated: Type.String(),
 });
+
+export const ArchivedSpoolResponse = Type.Composite([
+  LocalSpoolResponse,
+  Type.Object({ archived_at: Type.String() }),
+]);
+
+export const UsageResponseSchema = Type.Object({
+  since: NullableString,
+  entries: Type.Array(
+    Type.Object({
+      tag_id: Type.String(),
+      day: Type.String(),
+      grams: Type.Number(),
+    }),
+  ),
+  archived_spools: Type.Array(LocalSpoolResponse),
+});

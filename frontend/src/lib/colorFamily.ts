@@ -65,6 +65,9 @@ export function colorFamily(
   // Warm high-lightness colors are beige / cream / tan.
   if (l > 0.7 && h >= 15 && h < 60) return "beige";
 
+  // Dark pure reds (Maroon Red, Burgundy Red, Brick Red) are red, not brown.
+  if (l < 0.45 && s > 0.45 && (h < 8 || h >= 345)) return "red";
+
   // Low-to-mid lightness warm colors are brown; cap saturation so that
   // saturated dark reds stay in "red".
   if (l < 0.45 && (h < 45 || h >= 340) && s < 0.7) return "brown";
@@ -79,7 +82,7 @@ export function colorFamily(
   return "pink";
 }
 
-function parseHex(
+export function parseHex(
   hex: string | null | undefined,
 ): { r: number; g: number; b: number } | null {
   if (!hex) return null;
@@ -90,7 +93,7 @@ function parseHex(
   return { r: (n >> 16) & 0xff, g: (n >> 8) & 0xff, b: n & 0xff };
 }
 
-function rgbToHsl({ r, g, b }: { r: number; g: number; b: number }): {
+export function rgbToHsl({ r, g, b }: { r: number; g: number; b: number }): {
   h: number;
   s: number;
   l: number;

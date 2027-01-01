@@ -35,6 +35,12 @@ describe("colorFamily", () => {
     expect(colorFamily("#B71C1C")).toBe("red");
   });
 
+  it("files dark reds under red and reddish browns under brown", () => {
+    expect(colorFamily("#9D2235")).toBe("red");
+    expect(colorFamily("#951E23")).toBe("red");
+    expect(colorFamily("#9D432C")).toBe("brown");
+  });
+
   it("maps each representative family hex back to its family", () => {
     for (const family of COLOR_FAMILIES) {
       // The beige swatch (#D2B48C) sits below the l > 0.7 beige threshold

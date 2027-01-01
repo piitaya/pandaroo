@@ -1,52 +1,29 @@
-# Pandaroo
+<p align="center">
+  <img src="frontend/public/logo.svg" width="96" alt="">
+</p>
 
-A local spool tracker for Bambu Lab printers. Uses the RFID chip on
-each spool to identify what's loaded in your AMS.
+<h1 align="center">Pandaroo</h1>
 
-> ⚠️ **Preview.** Under active development, no stable release yet.
-> Expect breaking changes and bugs. Use at your own risk.
+<p align="center">Know which Bambu Lab filament you have left.</p>
 
-Pandaroo connects to each printer over MQTT and reads the AMS state
-as it changes. Every Bambu spool is identified by the variant id
-stamped on its RFID tag, so the same roll is recognized whether you
-move it between slots or printers.
+![The inventory on a computer and the AMS page on a phone](docs/preview.png)
 
-## Features
+Pandaroo reads the spools in your AMS and remembers what is left on each one, even after you take it out. You host it at home and open it from your phone or your computer.
 
-- Live dashboard of every AMS slot: color, material, remaining
-  weight, match status.
-- Inventory of every spool the app has seen, with first-seen and
-  last-used timestamps.
-- Timeline of each spool's loads, unloads, AMS updates, scans, and
-  manual adjustments.
-- Manual remaining-weight adjustment when the AMS isn't reporting one.
-- English and French.
-- MCP server, so AI assistants and other MCP clients can answer "what's left in PLA black?" and "what should I reorder?" from your real stock.
+- Find a spool by color
+- See how many grams are left
+- Check what is loaded in each AMS
+- Spot the colors you don't have
+- Follow how much filament you use
+- Ask an AI assistant about your stock, with the [MCP server](#mcp-server)
 
-## Why RFID
+It works with Bambu Lab printers that have an AMS, and with genuine Bambu Lab spools.
 
-Most Bambu trackers compare material names and hex colors to guess
-which filament is loaded. That's fine until Bambu renames a product
-or ships a slightly different shade, and then you get a wrong match.
-Pandaroo reads the RFID variant id printed on every genuine Bambu
-spool and looks it up in a community-maintained catalog
-([`piitaya/bambu-filaments`](https://github.com/piitaya/bambu-filaments)).
-If the variant is in the catalog, the match is exact. If it isn't,
-the app tells you.
+> **Beta.** Pandaroo can still have bugs. Back up your data folder before you update.
 
-## Slot statuses
+## Install
 
-| Badge        | Meaning                                                 |
-| ------------ | ------------------------------------------------------- |
-| Known        | Recognized Bambu spool from the community catalog       |
-| Unknown      | Looks like a Bambu spool, not yet in the catalog        |
-| Third party  | Non-Bambu spool, or a spool without an RFID tag         |
-| Unidentified | Spool detected but the printer has no info about it yet |
-| Empty        | Slot has no filament loaded                             |
-
-## Getting started
-
-### Docker
+With Docker:
 
 ```bash
 docker run -d --name pandaroo \
@@ -55,10 +32,7 @@ docker run -d --name pandaroo \
   ghcr.io/piitaya/pandaroo:beta
 ```
 
-Then open [http://localhost:4000](http://localhost:4000).
-
-Docker Compose (save as `docker-compose.yml`, then
-`docker compose up -d`):
+Or with Docker Compose:
 
 ```yaml
 services:
@@ -72,147 +46,108 @@ services:
       - ./data:/data
 ```
 
-#### Image tags
+Then open [http://localhost:4000](http://localhost:4000).
 
-| Tag            | Meaning                                                    |
-| -------------- | ---------------------------------------------------------- |
-| `latest`       | Most recent stable release (nothing yet, still in preview) |
-| `beta`         | Most recent beta release (recommended for now)             |
-| `edge`         | Latest commit on `main`, unstable                          |
-| `0.1.0-beta.2` | Pin to an exact version                                    |
+On your phone, open the address of your server instead of `localhost`. On an iPhone, use _Share → Add to Home Screen_ in Safari to open Pandaroo like an app.
 
-### From source
+| Image tag       | What you get                           |
+| --------------- | -------------------------------------- |
+| `beta`          | The latest beta, recommended for now   |
+| `latest`        | The latest stable release, none so far |
+| `edge`          | The latest commit on `main`, unstable  |
+| `0.1.0-beta.24` | One exact version, here as an example  |
 
-Needs Node.js 20 or newer.
+## Add your printer
+
+1. On the printer's touchscreen, note the serial number (_Settings → Device_), then the IP address and the access code (_Settings → Network → LAN-only mode_).
+2. In Pandaroo, open **Settings**, tap **Add a printer** and fill in the form.
+3. Load a Bambu Lab spool in the AMS. It appears in the inventory once the printer has read its tag.
+
+If the printer does not connect, the AMS page tells you why:
+
+| Message                  | What to check                                                             |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Invalid access code      | The access code in the settings                                           |
+| Printer unreachable      | The IP address, that the printer is on, and that port 8883 is not blocked |
+| No response from printer | The serial number in the settings                                         |
+
+## How spools are recognized
+
+Every genuine Bambu Lab spool has an RFID tag with the exact reference of its filament. Pandaroo looks it up in [`piitaya/bambu-filaments`](https://github.com/piitaya/bambu-filaments), a catalog maintained by the community. It never guesses from a name or a color.
+
+If a Bambu Lab filament is missing from the catalog, Pandaroo says so and gives you a link to report it. Spools without a tag, or from another brand, show up in the AMS but are not added to the inventory.
+
+## MCP server
+
+Pandaroo has a read-only [MCP](https://modelcontextprotocol.io) server, so an AI assistant can answer questions about your real stock. Its address is your Pandaroo address followed by `/mcp`, and you can copy it from the settings.
+
+Claude Code:
+
+```bash
+claude mcp add --transport http pandaroo http://localhost:4000/mcp
+```
+
+Cursor (`.cursor/mcp.json`) and other apps configured with JSON:
+
+```json
+{ "mcpServers": { "pandaroo": { "url": "http://localhost:4000/mcp" } } }
+```
+
+Codex (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.pandaroo]
+url = "http://localhost:4000/mcp"
+```
+
+| Tool             | What it returns                                      |
+| ---------------- | ---------------------------------------------------- |
+| `list_spools`    | Your spools, what is left on each and where they are |
+| `get_spool`      | One spool and its recent history                     |
+| `get_ams_state`  | What is in every AMS slot                            |
+| `search_catalog` | Bambu Lab filaments, with the reference to buy       |
+
+Printer access codes are never returned.
+
+## Security and remote access
+
+Pandaroo has no login. Anyone who can open it can change your inventory, so keep it on your home network and don't open its port to the internet.
+
+To use it from outside, put it behind a reverse proxy that asks for a login. Pandaroo sends you back to the login page when your session expires. Two settings to check on the proxy:
+
+- Don't cache HTML pages.
+- Live updates use a connection to `/api/events` that stays open. Turn buffering off for it and allow a long read timeout. For nginx, that is `proxy_buffering off;` and `proxy_read_timeout 1h;`.
+
+Pandaroo only connects to your printers and to GitHub, once a day, to update the filament catalog. It sends no usage data. Your data stays in the `data` folder, including the printer access codes, in `config.json`.
+
+## Options
+
+Set these as environment variables:
+
+| Variable     | Default   | What it does                                                 |
+| ------------ | --------- | ------------------------------------------------------------ |
+| `PORT`       | `4000`    | Port of the web page                                         |
+| `HOST`       | `0.0.0.0` | Address to listen on                                         |
+| `DATA_DIR`   | `./data`  | Folder for the database and the settings (`/data` in Docker) |
+| `LOG_LEVEL`  | `info`    | `fatal`, `error`, `warn`, `info` or `debug`                  |
+| `LOG_FORMAT` | `pretty`  | `json` for logs that another tool will read                  |
+
+## Development
+
+You need Node.js 20 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-For production: `npm run build && npm start`.
+The app is then on [http://localhost:5173](http://localhost:5173). For a production build, use `npm run build && npm start`.
 
-## First-time setup
+- `backend/`: Fastify, SQLite with Drizzle, and one MQTT connection per printer.
+- `frontend/`: React, Vite and Mantine.
+- `shared/`: the types used by both.
 
-1. Go to **Settings → Printers** and add your printer: name, IP,
-   serial, access code. The serial and access code are on the
-   printer's touchscreen, under _Settings → Device_ and
-   _Settings → Network → LAN-only mode_.
-2. Load a spool in the AMS. Pandaroo picks up the RFID reading and
-   starts tracking it.
-
-## MCP server
-
-Pandaroo exposes a read-only [MCP](https://modelcontextprotocol.io) endpoint at `/mcp` (Streamable HTTP, stateless) on the same port as the web UI. Settings > General shows the URL for your install. Any client that speaks Streamable HTTP works:
-
-```bash
-# Claude Code
-claude mcp add --transport http pandaroo http://localhost:4000/mcp
-```
-
-```json
-// Cursor (.cursor/mcp.json) and other JSON-configured clients
-{ "mcpServers": { "pandaroo": { "url": "http://localhost:4000/mcp" } } }
-```
-
-```toml
-# Codex (~/.codex/config.toml)
-[mcp_servers.pandaroo]
-url = "http://localhost:4000/mcp"
-```
-
-Tools:
-
-| Tool             | What it returns                                                                                                             |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `list_spools`    | Every tracked spool with remaining filament (percent and grams) and its AMS slot, filterable by material, color, or printer |
-| `get_spool`      | One spool by tag id, with its recent history                                                                                |
-| `get_ams_state`  | Live contents of every AMS slot, including empty and unidentified ones                                                      |
-| `search_catalog` | The Bambu filament catalog, to find the exact product and SKU to buy                                                        |
-
-Nothing is writable through MCP and printer access codes are never returned. The endpoint has no authentication, same as the REST API: keep it on your LAN, or expose only `/mcp` through a reverse proxy that checks a token or a secret path.
-
-## Behind an authenticating reverse proxy
-
-Pandaroo has no login of its own, so remote access means putting an
-auth layer in front of it. Nothing to configure on either side, but two
-things are worth knowing:
-
-- The service worker precaches assets only, never `index.html`, so
-  every page load reaches the proxy and its redirect to a login page
-  works. If your proxy adds caching of its own, leave HTML documents
-  out of it.
-- Once the session expires, a `401`, a `403` or a redirect on `/api/*`
-  makes the app reload itself so the proxy can send you to its login
-  page — a background request can't follow a login redirect, a page load
-  can. It reloads at most once a minute, so a proxy that serves the page
-  but forbids `/api` shows an error instead of looping.
-
-Server-Sent Events on `/api/events` need buffering off and a generous
-read timeout (for nginx, `proxy_buffering off;` and
-`proxy_read_timeout 1h;`). The stream heartbeats every 20 s and the
-frontend reconnects with backoff if it drops.
-
-## Privacy and security
-
-- Outbound connections: your printers on the LAN, and GitHub (once
-  a day) to refresh the filament catalog. Nothing else.
-- No accounts, no analytics, no telemetry.
-- Printer access codes are stored in `config.json` inside `DATA_DIR`.
-- There's no authentication and no rate limiting. Run Pandaroo on
-  your LAN. For remote access, put it behind an authenticated
-  reverse proxy.
-
-## Under the hood
-
-- **Backend**: Fastify + TypeScript. One MQTT client per printer
-  (port 8883, TLS, LAN-only mode), streaming AMS state as it changes.
-  SQLite via Drizzle and better-sqlite3.
-- **Matching**: the RFID variant id is looked up in the cached
-  [`bambu-filaments`](https://github.com/piitaya/bambu-filaments)
-  catalog. No fuzzy name matching, no hex comparisons.
-- **Storage**: a `spools` table (one row per RFID tag), plus
-  `spool_history`, an append-only event log with types `ams_load`,
-  `ams_unload`, `ams_update`, `scan`, and `adjust`. Migrations live
-  in `backend/drizzle/`.
-- **Real-time**: the backend publishes Server-Sent Events on
-  `/api/events`. The frontend subscribes on mount and invalidates
-  the matching TanStack Query caches.
-- **Frontend**: React 19 + Vite + [Mantine](https://mantine.dev) 7,
-  TanStack Query for server state, react-i18next for translations.
-- **API docs**: Swagger UI at `/docs`. Includes
-  `POST /api/spools/scan` if you want to register spools from an
-  external NFC reader.
-
-### Environment variables
-
-| Var          | Default   | Purpose                                                       |
-| ------------ | --------- | ------------------------------------------------------------- |
-| `PORT`       | `4000`    | HTTP port                                                     |
-| `HOST`       | `0.0.0.0` | Bind address                                                  |
-| `DATA_DIR`   | `./data`  | Where the SQLite DB, `config.json`, and `filaments.json` live |
-| `LOG_LEVEL`  | `info`    | `fatal`, `error`, `warn`, `info`, or `debug`                  |
-| `LOG_FORMAT` | `pretty`  | Set to `json` for machine-readable output                     |
-
-### Logging
-
-Logs go to stdout. The default `info` level covers printer
-connections, new spool detections, errors, and config changes.
-`LOG_LEVEL=debug` adds AMS heartbeats and connection diagnostics.
-
-```yaml
-services:
-  pandaroo:
-    environment:
-      - LOG_LEVEL=debug
-      - LOG_FORMAT=json
-```
-
-Common failures:
-
-- `errorCode="unauthorized"`: wrong access code.
-- `Printer not responding`: wrong IP, printer off, or port 8883
-  blocked by a firewall.
+The API is documented at `/docs` on your install. To add spools from your own NFC reader, send them to `POST /api/spools/scan`.
 
 ## License
 

@@ -1,0 +1,14 @@
+.title {
+  margin: 0 0 6px 2px;
+  color: var(--muted);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--mantine-radius-md);
+  background: var(--card);
+  overflow: hidden;
+}

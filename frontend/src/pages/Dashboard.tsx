@@ -1,85 +1,105 @@
-import { ActionIcon, Alert, Group, Loader, Stack, Title } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
-import { IconHelp, IconPlus } from "@tabler/icons-react";
+import { Alert, Loader } from "@mantine/core";
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { PrinterBlock } from "../components/PrinterBlock";
+import type { AmsSlot, Printer } from "../api";
 import { EmptyStateCard } from "../components/EmptyStateCard";
+import { PrinterBlock } from "../components/live/PrinterBlock";
+import { SlotSheet } from "../components/live/SlotSheet";
 import { PageShell } from "../components/PageShell";
-import { StatusLegend } from "../components/StatusLegend";
-import { usePrinters } from "../hooks";
+import { SpoolSheet } from "../components/SpoolSheet";
+import { usePrinters, useSlotSpool } from "../hooks";
+import { useDropMissingSheet, useSheetParam } from "../lib/useSheetParam";
+import classes from "./Dashboard.module.css";
 
 export default function DashboardPage() {
-  const { data, isLoading, isError, error } = usePrinters();
+  const { data: allPrinters = [], isLoading, error } = usePrinters();
   const { t } = useTranslation();
-  const [legendOpened, { open: openLegend, close: closeLegend }] =
-    useDisclosure(false);
+  const printers = allPrinters.filter((p) => p.enabled);
 
-  if (isLoading)
+  if (isLoading) {
     return (
-      <PageShell>
+      <PageShell title={t("nav.live")}>
         <Loader />
       </PageShell>
     );
-  if (isError) {
+  }
+  if (error) {
     return (
-      <PageShell>
+      <PageShell title={t("nav.live")}>
         <Alert color="red" title={t("dashboard.failed_to_load")}>
-          {error instanceof Error ? error.message : String(error)}
+          {error.message}
         </Alert>
       </PageShell>
     );
   }
+  if (allPrinters.length === 0) {
+    return (
+      <PageShell title={t("nav.live")}>
+        <EmptyStateCard
+          title={t("dashboard.no_printers_title")}
+          description={t("dashboard.no_printers_body")}
+          action={{
+            label: t("dashboard.no_printers_action"),
+            to: "/settings",
+            state: { openAdd: true },
+          }}
+        />
+      </PageShell>
+    );
+  }
+  if (printers.length === 0) {
+    return (
+      <PageShell title={t("nav.live")}>
+        <EmptyStateCard
+          title={t("dashboard.all_disabled_title")}
+          description={t("dashboard.all_disabled_body")}
+          action={{
+            label: t("dashboard.all_disabled_action"),
+            to: "/settings",
+          }}
+        />
+      </PageShell>
+    );
+  }
+  return <Printers printers={printers} />;
+}
 
-  const allPrinters = data ?? [];
-  const printers = allPrinters.filter((p) => p.enabled);
-  const hasAnyPrinter = allPrinters.length > 0;
+function slotKey(printer: Printer, slot: AmsSlot): string {
+  return [printer.serial, slot.ams_id, slot.slot_id].join("/");
+}
+
+function Printers({ printers }: { printers: readonly Printer[] }) {
+  const { t } = useTranslation();
+  const sheet = useSheetParam("slot");
+  const target = printers
+    .flatMap((printer) =>
+      printer.ams_units
+        .flatMap((u) => u.slots)
+        .map((slot) => ({ printer, slot })),
+    )
+    .find(
+      ({ printer, slot }) =>
+        slot.match_type !== "empty" && slotKey(printer, slot) === sheet.value,
+    );
+  useDropMissingSheet("slot", sheet.value != null && !target);
+  const spool = useSlotSpool(target?.slot.reading?.tag_id);
 
   return (
-    <PageShell>
-      <Stack gap="xl">
-        <Group gap="xs" wrap="nowrap">
-          <Title order={2}>{t("dashboard.title")}</Title>
-          <ActionIcon
-            variant="subtle"
-            color="gray"
-            onClick={openLegend}
-            aria-label={t("dashboard.help_aria_label")}
-          >
-            <IconHelp size={20} />
-          </ActionIcon>
-        </Group>
-
-        {printers.length === 0 && !hasAnyPrinter && (
-          <EmptyStateCard
-            title={t("dashboard.no_printers_title")}
-            description={t("dashboard.no_printers_body")}
-            action={{
-              label: t("dashboard.no_printers_action"),
-              to: "/settings/printers",
-              state: { openAdd: true },
-              icon: <IconPlus size={16} />,
-            }}
+    <PageShell title={t("nav.live")}>
+      <div
+        className={classes.printers}
+        style={{ "--columns": printers.length } as CSSProperties}
+      >
+        {printers.map((printer) => (
+          <PrinterBlock
+            key={printer.serial}
+            printer={printer}
+            onOpen={(slot) => sheet.open(slotKey(printer, slot))}
           />
-        )}
-
-        {printers.length === 0 && hasAnyPrinter && (
-          <EmptyStateCard
-            title={t("dashboard.all_disabled_title")}
-            description={t("dashboard.all_disabled_body")}
-            action={{
-              label: t("dashboard.all_disabled_action"),
-              to: "/settings/printers",
-              variant: "default",
-            }}
-          />
-        )}
-
-        {printers.map((p) => (
-          <PrinterBlock key={p.serial} p={p} />
         ))}
-
-        <StatusLegend opened={legendOpened} onClose={closeLegend} />
-      </Stack>
+      </div>
+      <SpoolSheet spool={spool} onClose={sheet.close} />
+      <SlotSheet target={spool ? undefined : target} onClose={sheet.close} />
     </PageShell>
   );
 }

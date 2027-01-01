@@ -7,9 +7,23 @@ import { createEventBus, type AppEventBus } from "../events.js";
 import { createSpoolService, type SpoolService } from "./spool.service.js";
 import type { Mapping } from "../filament-catalog.js";
 
+const gradient = {
+  id: "A00-M2",
+  sku: "10903",
+  material: "PLA",
+  product: "PLA Basic",
+  color_name: "Ocean to Meadow",
+  color_hex: "307FE2FF",
+  color_hexes: ["307FE2FF", "54FF9BFF"],
+  weight: 1000,
+  temp_min: 190,
+  temp_max: 230,
+  integrations: {},
+};
+
 const mapping: Mapping = {
   get byId() {
-    return new Map();
+    return new Map([[gradient.id, gradient]]);
   },
   get fetchedAt() {
     return null;
@@ -62,6 +76,20 @@ describe("SpoolService.upsert", () => {
     const result = service.upsert(baseReading(), { source: "ams" });
     expect(result?.created).toBe(true);
     expect(updates).toEqual(["TAG-1"]);
+  });
+
+  it("takes the colors of a gradient from the catalog when the spool lacks them", () => {
+    service.upsert(
+      baseReading({
+        variant_id: gradient.id,
+        product: gradient.product,
+        color_hex: gradient.color_hex,
+      }),
+      { source: "ams" },
+    );
+    expect(service.findByTagId("TAG-1")!.color_hexes).toEqual(
+      gradient.color_hexes,
+    );
   });
 
   it("preserves remain when a new reading is null — null means 'could not measure'", () => {
@@ -206,6 +234,18 @@ describe("SpoolService.archive", () => {
       reason: "ams_loaded",
     });
     expect(service.findByTagId("TAG-1")).toBeDefined();
+  });
+
+  it("puts an archived spool back", () => {
+    service.upsert(baseReading(), { source: "ams" });
+    service.archive("TAG-1");
+    const [archived] = service.listArchived();
+    expect(archived.tag_id).toBe("TAG-1");
+    expect(Date.parse(archived.archived_at)).not.toBeNaN();
+    expect(service.unarchive("TAG-1")).toBe(true);
+    expect(service.unarchive("TAG-1")).toBe(false);
+    expect(service.list()).toHaveLength(1);
+    expect(service.listArchived()).toEqual([]);
   });
 });
 

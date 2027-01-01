@@ -73,6 +73,7 @@ describe("SpoolHistoryRepository.insertIfChanged", () => {
     historyRepo.insert(baseEvent());
     spoolRepo.archive("TAG-1");
     expect(historyRepo.findLatest("TAG-1")).toBeDefined();
+    expect(historyRepo.listRemainReadings()).toHaveLength(1);
     spoolRepo.delete("TAG-1");
     expect(historyRepo.findLatest("TAG-1")).toBeUndefined();
   });
@@ -124,5 +125,45 @@ describe("SpoolHistoryRepository.findLatestAms", () => {
       weight: null,
     });
     expect(historyRepo.findLatestAms("TAG-1")).toBeUndefined();
+  });
+});
+
+describe("SpoolHistoryRepository.listRemainReadings", () => {
+  it("lists reported levels, oldest first, with the spool weight", () => {
+    const event = {
+      tagId: "TAG-1",
+      eventType: "ams_update" as const,
+      printerSerial: "P1",
+      amsId: 0,
+      slotId: 1,
+      weight: null,
+    };
+    for (const [remain, createdAt] of [
+      [70, "2026-12-02 10:00:00"],
+      [null, "2026-12-01 11:00:00"],
+      [80, "2026-12-01 10:00:00"],
+      [-1, "2026-12-03 10:00:00"],
+    ] as const)
+      historyRepo.insert({ ...event, remain, createdAt });
+    historyRepo.insert({
+      ...event,
+      eventType: "ams_unload",
+      remain: 70,
+      createdAt: "2026-12-04 10:00:00",
+    });
+    expect(historyRepo.listRemainReadings()).toEqual([
+      {
+        tagId: "TAG-1",
+        remain: 80,
+        weight: 1000,
+        createdAt: "2026-12-01 10:00:00",
+      },
+      {
+        tagId: "TAG-1",
+        remain: 70,
+        weight: 1000,
+        createdAt: "2026-12-02 10:00:00",
+      },
+    ]);
   });
 });

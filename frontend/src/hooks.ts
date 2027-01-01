@@ -16,35 +16,19 @@ import {
   type Printer,
   type Spool,
   type AmsLocation,
-  type AmsModel,
 } from "./api";
 import type { SpoolReading } from "@pandaroo/shared";
-import {
-  addSavedView,
-  createSavedViewId,
-  removeSavedView,
-  renameSavedView,
-  updateSavedView,
-} from "./lib/savedViews";
-
-const SPOOL_HISTORY_ROOT = ["spool-history"] as const;
+import { suggestArchive } from "./lib/archive";
 
 const queryKeys = {
   config: ["config"] as const,
   printers: ["printers"] as const,
   spools: ["spools"] as const,
+  archivedSpools: ["spools", "archived"] as const,
+  usage: ["usage"] as const,
   filamentCatalog: ["filament-catalog"] as const,
   filamentCatalogEntries: ["filament-catalog", "entries"] as const,
-  spoolHistory: {
-    all: SPOOL_HISTORY_ROOT,
-    byTag: (tagId: string) => [...SPOOL_HISTORY_ROOT, tagId] as const,
-  },
 };
-
-// Fixed anchor: ask the backend for every event ever recorded for this tag.
-// Keeps the query key stable and avoids first_seen/millisecond-precision
-// mismatches where the first event could slip under `gte`.
-const HISTORY_FROM_ANCHOR = "1970-01-01T00:00:00.000Z";
 
 const SSE_RETRY_BASE_MS = 1_000;
 const SSE_RETRY_MAX_MS = 30_000;
@@ -78,22 +62,15 @@ export function useEventStream() {
         attempts = 0;
         qc.invalidateQueries({ queryKey: queryKeys.printers });
         qc.invalidateQueries({ queryKey: queryKeys.spools });
-        qc.invalidateQueries({ queryKey: queryKeys.spoolHistory.all });
+        qc.invalidateQueries({ queryKey: queryKeys.usage });
         qc.invalidateQueries({ queryKey: queryKeys.config });
       });
       es.addEventListener("printers-changed", () => {
         qc.invalidateQueries({ queryKey: queryKeys.printers });
       });
-      es.addEventListener("spools-changed", (e) => {
+      es.addEventListener("spools-changed", () => {
         qc.invalidateQueries({ queryKey: queryKeys.spools });
-        try {
-          const { tag_id } = JSON.parse((e as MessageEvent).data);
-          if (tag_id) {
-            qc.invalidateQueries({
-              queryKey: queryKeys.spoolHistory.byTag(tag_id),
-            });
-          }
-        } catch {}
+        qc.invalidateQueries({ queryKey: queryKeys.usage });
       });
       es.addEventListener("config-changed", () => {
         qc.invalidateQueries({ queryKey: queryKeys.config });
@@ -135,13 +112,21 @@ export const useSpools = () =>
     queryFn: api.listSpools,
   });
 
-export const useSpoolHistory = (tagId: string | undefined) =>
+export const useArchivedSpools = () =>
   useQuery({
-    queryKey: queryKeys.spoolHistory.byTag(tagId ?? ""),
-    queryFn: () => api.getSpoolHistory(tagId!, { from: HISTORY_FROM_ANCHOR }),
-    enabled: Boolean(tagId),
-    placeholderData: (prev) => prev,
+    queryKey: queryKeys.archivedSpools,
+    queryFn: api.listArchivedSpools,
   });
+
+export function useArchiveSuggestions(spools: readonly Spool[]): Spool[] {
+  const { data: printers } = usePrinters();
+  if (!printers) return [];
+  const slots = buildSlotInfoMap(printers);
+  return suggestArchive(spools, (tagId) => slots.has(tagId));
+}
+
+export const useUsage = () =>
+  useQuery({ queryKey: queryKeys.usage, queryFn: api.getUsage });
 
 export const useFilamentCatalog = () =>
   useQuery({
@@ -170,7 +155,6 @@ const slotInfoCache = new WeakMap<
   readonly Printer[],
   Map<string, AmsSlotInfo>
 >();
-const loadedTagsCache = new WeakMap<readonly Printer[], Set<string>>();
 
 function buildSpoolMap(spools: readonly Spool[]): Map<string, Spool> {
   let map = spoolMapCache.get(spools);
@@ -209,7 +193,7 @@ function buildSlotInfoMap(
   return map;
 }
 
-export function useSpoolMap(): Map<string, Spool> {
+function useSpoolMap(): Map<string, Spool> {
   const { data: spools } = useSpools();
   return buildSpoolMap(spools ?? EMPTY_SPOOLS);
 }
@@ -221,32 +205,12 @@ export function useSpoolLocation(tagId: string): AmsLocation | null {
   );
 }
 
-export function useAmsModel(
-  printerSerial: string | null,
-  amsId: number | null,
-): AmsModel | null {
+export function useSpoolLocations(spools: readonly Spool[]): AmsLocation[] {
   const { data: printers } = usePrinters();
-  const printer = printers?.find((p) => p.serial === printerSerial);
-  return printer?.ams_units.find((u) => u.id === amsId)?.model ?? null;
-}
-
-export function useLoadedTagIds(): ReadonlySet<string> {
-  const { data: printers } = usePrinters();
-  const key = printers ?? EMPTY_PRINTERS;
-  let set = loadedTagsCache.get(key);
-  if (!set) {
-    set = new Set();
-    for (const printer of key) {
-      for (const unit of printer.ams_units) {
-        for (const slot of unit.slots) {
-          const tag = slot.reading?.tag_id;
-          if (tag) set.add(tag);
-        }
-      }
-    }
-    loadedTagsCache.set(key, set);
-  }
-  return set;
+  const slots = buildSlotInfoMap(printers ?? EMPTY_PRINTERS);
+  return spools
+    .map((s) => slots.get(s.tag_id)?.location)
+    .filter((location) => location != null);
 }
 
 // True when the tag's AMS slot reports a remain value (not AMS Lite).
@@ -289,7 +253,7 @@ function useToasts() {
 
 function useMutationWithToast<TData, TVariables>(opts: {
   mutationFn: (vars: TVariables) => Promise<TData>;
-  successMessage: string;
+  successMessage?: string;
   invalidate?: readonly QueryKey[];
   onError?: (err: unknown) => void;
 }) {
@@ -301,7 +265,7 @@ function useMutationWithToast<TData, TVariables>(opts: {
       for (const key of opts.invalidate ?? []) {
         qc.invalidateQueries({ queryKey: key });
       }
-      toast.success(opts.successMessage);
+      if (opts.successMessage) toast.success(opts.successMessage);
     },
     onError: opts.onError ?? toast.error,
   });
@@ -353,16 +317,7 @@ export const useRemovePrinter = () => {
   });
 };
 
-export const usePutConfig = () => {
-  const { t } = useTranslation();
-  return useMutationWithToast({
-    mutationFn: (config: Config) => api.putConfig(config),
-    successMessage: t("settings.saved"),
-    invalidate: [queryKeys.config, queryKeys.printers],
-  });
-};
-
-export const usePatchSpool = () => {
+export const usePatchSpool = ({ quiet = false } = {}) => {
   const { t } = useTranslation();
   return useMutationWithToast({
     mutationFn: ({
@@ -372,8 +327,8 @@ export const usePatchSpool = () => {
       tagId: string;
       data: { remain?: number };
     }) => api.patchSpool(tagId, data),
-    successMessage: t("spools.notifications.updated"),
-    invalidate: [queryKeys.spools, queryKeys.spoolHistory.all],
+    successMessage: quiet ? undefined : t("spools.notifications.updated"),
+    invalidate: [queryKeys.spools, queryKeys.usage],
   });
 };
 
@@ -381,44 +336,26 @@ export const useArchiveSpool = () => {
   const { t } = useTranslation();
   return useMutationWithToast({
     mutationFn: (tagId: string) => api.archiveSpool(tagId),
-    successMessage: t("spools.notifications.archived"),
-    invalidate: [queryKeys.spools],
+    successMessage: t("archive.notifications.archived"),
+    invalidate: [queryKeys.spools, queryKeys.usage],
   });
 };
 
-export const useRemoveSpool = () => {
+export const useUnarchiveSpool = () => {
+  const { t } = useTranslation();
+  return useMutationWithToast({
+    mutationFn: (tagId: string) => api.unarchiveSpool(tagId),
+    successMessage: t("archive.notifications.restored"),
+    invalidate: [queryKeys.spools, queryKeys.usage],
+  });
+};
+
+export const useRemoveSpool = ({ quiet = false } = {}) => {
   const { t } = useTranslation();
   return useMutationWithToast({
     mutationFn: (tagId: string) => api.removeSpool(tagId),
-    successMessage: t("spools.notifications.removed"),
-    invalidate: [queryKeys.spools],
-  });
-};
-
-export const usePatchHistoryEvent = () => {
-  const { t } = useTranslation();
-  return useMutationWithToast({
-    mutationFn: ({
-      tagId,
-      eventId,
-      data,
-    }: {
-      tagId: string;
-      eventId: number;
-      data: { remain: number | null };
-    }) => api.patchHistoryEvent(tagId, eventId, data),
-    successMessage: t("spool_detail.usage.manual.updated"),
-    invalidate: [queryKeys.spoolHistory.all],
-  });
-};
-
-export const useDeleteHistoryEvent = () => {
-  const { t } = useTranslation();
-  return useMutationWithToast({
-    mutationFn: ({ tagId, eventId }: { tagId: string; eventId: number }) =>
-      api.deleteHistoryEvent(tagId, eventId),
-    successMessage: t("spool_detail.usage.manual.deleted"),
-    invalidate: [queryKeys.spoolHistory.all],
+    successMessage: quiet ? undefined : t("spools.notifications.removed"),
+    invalidate: [queryKeys.spools, queryKeys.usage],
   });
 };
 
@@ -451,81 +388,14 @@ export const useRefreshMapping = () => {
   const toast = useToasts();
   return useMutation({
     mutationFn: () => api.refreshFilamentCatalog(),
-    onSuccess: ({ count }) => {
+    onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.printers });
       qc.invalidateQueries({ queryKey: queryKeys.filamentCatalog });
       qc.invalidateQueries({ queryKey: queryKeys.filamentCatalogEntries });
-      toast.success(t("settings.mapping_card.refreshed", { count }));
+      qc.invalidateQueries({ queryKey: queryKeys.spools });
+      qc.invalidateQueries({ queryKey: queryKeys.usage });
+      toast.success(t("settings.catalog_card.refreshed"));
     },
     onError: toast.error,
   });
 };
-
-// ---------------------------------------------------------------------------
-// Saved views — stored in the backend config, synced across clients by
-// the config-changed SSE event
-// ---------------------------------------------------------------------------
-
-function useConfigSavedViews<F extends "spool_views" | "filament_views">(
-  field: F,
-) {
-  type View = Config[F][number];
-  const { t } = useTranslation();
-  const qc = useQueryClient();
-  const toast = useToasts();
-  const { data: config } = useConfig();
-
-  const mutation = useMutation({
-    // Re-read before writing: the PUT replaces the whole config, and a
-    // stale cached copy would resurrect deleted views or clobber
-    // concurrent changes.
-    mutationFn: async ({
-      apply,
-    }: {
-      apply: (views: View[]) => View[];
-      successMessage: string;
-    }) => {
-      const fresh = await api.getConfig();
-      const views = (fresh[field] ?? []) as View[];
-      return api.putConfig({ ...fresh, [field]: apply(views) } as Config);
-    },
-    onSuccess: (updated, { successMessage }) => {
-      qc.setQueryData(queryKeys.config, updated);
-      toast.success(successMessage);
-    },
-    onError: toast.error,
-  });
-
-  const views = (config?.[field] ?? []) as readonly View[];
-
-  return {
-    ready: config != null,
-    views,
-    busy: mutation.isPending,
-    save: (name: string, state: View["state"]) =>
-      mutation.mutate({
-        apply: (v) =>
-          addSavedView(v, { id: createSavedViewId(), name, state } as View),
-        successMessage: t("views.saved"),
-      }),
-    update: (id: string, state: View["state"]) =>
-      mutation.mutate({
-        apply: (v) => updateSavedView(v, id, state),
-        successMessage: t("views.updated"),
-      }),
-    rename: (id: string, name: string) =>
-      mutation.mutate({
-        apply: (v) => renameSavedView(v, id, name),
-        successMessage: t("views.renamed"),
-      }),
-    remove: (id: string) =>
-      mutation.mutate({
-        apply: (v) => removeSavedView(v, id),
-        successMessage: t("views.deleted"),
-      }),
-  };
-}
-
-export const useSpoolSavedViews = () => useConfigSavedViews("spool_views");
-export const useFilamentSavedViews = () =>
-  useConfigSavedViews("filament_views");

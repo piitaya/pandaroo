@@ -4,6 +4,13 @@
 
 export const CATALOG_REPO = "piitaya/bambu-filaments";
 
+export const MCP_TOOLS = [
+  "list_spools",
+  "get_spool",
+  "get_ams_state",
+  "search_catalog",
+] as const;
+
 // ---------------------------------------------------------------------------
 // Spool reading — raw attributes from MQTT or NFC scan
 // ---------------------------------------------------------------------------
@@ -114,6 +121,22 @@ export interface SpoolHistoryResponse {
   range: { from: string; to: string };
 }
 
+export interface UsageEntry {
+  tag_id: string;
+  day: string;
+  grams: number;
+}
+
+export interface ArchivedSpool extends Spool {
+  archived_at: string;
+}
+
+export interface UsageResponse {
+  since: string | null;
+  entries: UsageEntry[];
+  archived_spools: Spool[];
+}
+
 // ---------------------------------------------------------------------------
 // Config
 // ---------------------------------------------------------------------------
@@ -128,51 +151,8 @@ export interface PrinterConfig {
 
 export type PrinterPatch = Partial<PrinterConfig>;
 
-// ---------------------------------------------------------------------------
-// Saved views — saved toolbar states (filters, sort, grouping) for quick
-// re-use, e.g. "Low stock" or "PLA by color".
-// ---------------------------------------------------------------------------
-
-export interface SavedViewSort {
-  /** Open string: a removed sort field must not invalidate stored configs. */
-  field: string;
-  direction: "asc" | "desc";
-}
-
-export interface SpoolSavedViewState {
-  materials: string[];
-  products: string[];
-  color_families: string[];
-  stock: "all" | "low" | "full";
-  ams_only: boolean;
-  no_remain: boolean;
-  sort: SavedViewSort;
-  /** Open string, same reason as `SavedViewSort.field`. */
-  group_by: string;
-}
-
-export interface FilamentSavedViewState {
-  materials: string[];
-  products: string[];
-  color_families: string[];
-  ownership: "all" | "owned" | "not_owned";
-  sort: SavedViewSort;
-  group_by: string;
-}
-
-export interface SavedView<S> {
-  id: string;
-  name: string;
-  state: S;
-}
-
-export type SpoolSavedView = SavedView<SpoolSavedViewState>;
-export type FilamentSavedView = SavedView<FilamentSavedViewState>;
-
 export interface Config {
   printers: PrinterConfig[];
-  spool_views: SpoolSavedView[];
-  filament_views: FilamentSavedView[];
 }
 
 // ---------------------------------------------------------------------------
@@ -212,6 +192,8 @@ export interface AmsUnit {
   id: number;
   model: AmsModel | null;
   nozzle_id: number | null;
+  humidity: number | null;
+  temperature: number | null;
   slots: AmsSlot[];
 }
 

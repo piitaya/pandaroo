@@ -7,25 +7,24 @@ export type {
   SpoolMatchType,
   Spool,
   SpoolReading,
-  SpoolHistoryEvent,
-  SpoolHistoryEventType,
-  SpoolHistoryResponse,
   AmsSlot,
   AmsUnit,
   AmsLocation,
   AmsModel,
   PrinterErrorCode,
+  UsageResponse,
   CatalogEntry,
 } from "@pandaroo/shared";
 
 import type {
+  ArchivedSpool,
   CatalogEntry,
   Config,
   Printer,
   PrinterConfig,
   PrinterPatch,
   Spool,
-  SpoolHistoryResponse,
+  UsageResponse,
 } from "@pandaroo/shared";
 
 /**
@@ -137,51 +136,23 @@ export const api = {
   refreshFilamentCatalog: () =>
     req<{ count: number }>("/api/filament-catalog/refresh", { method: "POST" }),
   listSpools: () => req<Spool[]>("/api/spools"),
-  getSpool: (tagId: string) =>
-    req<Spool>(`/api/spools/${encodeURIComponent(tagId)}`),
-  getSpoolHistory: (
-    tagId: string,
-    params: {
-      from?: string;
-      to?: string;
-      before?: string;
-      limit?: number;
-    } = {},
-  ) => {
-    const search = new URLSearchParams();
-    if (params.from) search.set("from", params.from);
-    if (params.to) search.set("to", params.to);
-    if (params.before) search.set("before", params.before);
-    if (params.limit) search.set("limit", String(params.limit));
-    const qs = search.toString();
-    return req<SpoolHistoryResponse>(
-      `/api/spools/${encodeURIComponent(tagId)}/history${qs ? `?${qs}` : ""}`,
-    );
-  },
+  getUsage: () => req<UsageResponse>("/api/usage"),
   patchSpool: (tagId: string, data: { remain?: number }) =>
     req<Spool>(`/api/spools/${encodeURIComponent(tagId)}`, {
       method: "PATCH",
       body: JSON.stringify(data),
     }),
+  listArchivedSpools: () => req<ArchivedSpool[]>("/api/spools/archived"),
   archiveSpool: (tagId: string) =>
     req<void>(`/api/spools/${encodeURIComponent(tagId)}/archive`, {
       method: "POST",
     }),
+  unarchiveSpool: (tagId: string) =>
+    req<void>(`/api/spools/${encodeURIComponent(tagId)}/unarchive`, {
+      method: "POST",
+    }),
   removeSpool: (tagId: string) =>
     req<void>(`/api/spools/${encodeURIComponent(tagId)}`, {
-      method: "DELETE",
-    }),
-  patchHistoryEvent: (
-    tagId: string,
-    eventId: number,
-    data: { remain: number | null },
-  ) =>
-    req<import("@pandaroo/shared").SpoolHistoryEvent>(
-      `/api/spools/${encodeURIComponent(tagId)}/history/${eventId}`,
-      { method: "PATCH", body: JSON.stringify(data) },
-    ),
-  deleteHistoryEvent: (tagId: string, eventId: number) =>
-    req<void>(`/api/spools/${encodeURIComponent(tagId)}/history/${eventId}`, {
       method: "DELETE",
     }),
 };

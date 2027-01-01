@@ -10,10 +10,9 @@ import { MantineProvider, localStorageColorSchemeManager } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
-import "@mantine/charts/styles.css";
-import "mantine-datatable/styles.css";
 import "./index.css";
 import App from "./App";
+import { cssVariablesResolver, theme } from "./theme";
 import { isAuthRequiredError } from "./api";
 import { noteAuthFailure } from "./lib/session";
 import "./i18n";
@@ -42,6 +41,8 @@ const colorSchemeManager = localStorageColorSchemeManager({
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <MantineProvider
+      theme={theme}
+      cssVariablesResolver={cssVariablesResolver}
       defaultColorScheme="auto"
       colorSchemeManager={colorSchemeManager}
     >

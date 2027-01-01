@@ -29,12 +29,12 @@ export class ErrorBoundary extends Component<Props, State> {
           </Alert>
           <Button.Group>
             <Button
-              variant="default"
+              variant="light"
               onClick={() => this.setState({ error: null })}
             >
               Try again
             </Button>
-            <Button variant="default" onClick={() => window.location.reload()}>
+            <Button variant="light" onClick={() => window.location.reload()}>
               Reload page
             </Button>
           </Button.Group>

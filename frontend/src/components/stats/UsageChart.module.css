@@ -1,0 +1,100 @@
+.chart {
+  position: relative;
+  flex: 1;
+  min-height: 232px;
+  margin: 20px 0 21px;
+}
+
+.tick {
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 0;
+  color: var(--muted);
+  font-size: var(--mantine-font-size-xs);
+}
+
+.tick::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--divider);
+}
+
+.tick span {
+  width: 52px;
+  text-align: right;
+}
+
+.columns {
+  position: absolute;
+  inset: 0 56px 0 0;
+  display: flex;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.slot:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+  width: 72%;
+  max-width: 24px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+  transition: opacity 120ms;
+}
+
+.columns[data-active] .slot:not([data-active]) .column {
+  opacity: 0.35;
+}
+
+.part {
+  flex: 1 1 0;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.label {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  color: var(--muted);
+  font-size: var(--mantine-font-size-xs);
+  line-height: 16px;
+  white-space: nowrap;
+  translate: -50%;
+}
+
+@media (max-width: 48em) {
+  .chart {
+    min-height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .column {
+    transition: none;
+  }
+}

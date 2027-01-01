@@ -1,9 +1,16 @@
-import { Button, Group, Modal, Stack, Switch, TextInput } from "@mantine/core";
+import { Stack, Switch, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useCreatePrinter, useUpdatePrinter } from "../hooks";
 import type { PrinterConfig } from "../api";
+import {
+  Sheet,
+  SheetActions,
+  SheetButton,
+  SheetCancel,
+  SheetHeader,
+} from "./Sheet";
 
 const emptyValues: PrinterConfig = {
   name: "",
@@ -17,12 +24,14 @@ interface PrinterFormModalProps {
   opened: boolean;
   onClose: () => void;
   editing: PrinterConfig | null;
+  onDelete: (printer: PrinterConfig) => void;
 }
 
 export function PrinterFormModal({
   opened,
   onClose,
   editing,
+  onDelete,
 }: PrinterFormModalProps) {
   const { t } = useTranslation();
   const create = useCreatePrinter();
@@ -66,53 +75,67 @@ export function PrinterFormModal({
   };
 
   return (
-    <Modal
-      opened={opened}
-      onClose={onClose}
-      title={editing ? t("printers.edit_printer") : t("printers.add_printer")}
-      centered
-    >
-      <form onSubmit={form.onSubmit(submit)}>
-        <Stack>
-          <TextInput
-            label={t("printers.form.name")}
-            {...form.getInputProps("name")}
+    <Sheet opened={opened} onClose={onClose}>
+      {(parts) => (
+        <>
+          <SheetHeader
+            title={
+              editing ? t("printers.edit_printer") : t("printers.add_printer")
+            }
+            onClose={onClose}
+            {...parts}
           />
-          <TextInput
-            label={t("printers.form.host")}
-            placeholder={t("printers.form.host_placeholder")}
-            {...form.getInputProps("host")}
-          />
-          <TextInput
-            label={t("printers.form.serial")}
-            {...form.getInputProps("serial")}
-          />
-          <TextInput
-            label={t("printers.form.access_code")}
-            autoComplete="off"
-            spellCheck={false}
-            data-1p-ignore
-            data-lpignore="true"
-            data-bwignore
-            {...form.getInputProps("access_code")}
-          />
-          <Switch
-            label={t("printers.form.enabled")}
-            {...form.getInputProps("enabled", { type: "checkbox" })}
-          />
-          <Group justify="flex-end">
-            <Button variant="default" onClick={onClose}>
-              {t("common.cancel")}
-            </Button>
-            <Button
-              type="submit"
-              loading={create.isPending || update.isPending}
-            >
-              {t("common.save")}
-            </Button>
-          </Group>
-        </Stack>
-      </form>
-    </Modal>
+          <form onSubmit={form.onSubmit(submit)}>
+            <Stack>
+              <TextInput
+                label={t("printers.form.name")}
+                {...form.getInputProps("name")}
+              />
+              <TextInput
+                label={t("printers.form.host")}
+                placeholder={t("printers.form.host_placeholder")}
+                {...form.getInputProps("host")}
+              />
+              <TextInput
+                label={t("printers.form.serial")}
+                {...form.getInputProps("serial")}
+              />
+              <TextInput
+                label={t("printers.form.access_code")}
+                autoComplete="off"
+                spellCheck={false}
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore
+                {...form.getInputProps("access_code")}
+              />
+              <Switch
+                label={t("printers.form.enabled")}
+                {...form.getInputProps("enabled", { type: "checkbox" })}
+              />
+              <SheetActions>
+                {editing ? (
+                  <SheetButton
+                    color="red"
+                    variant="light"
+                    onClick={() => onDelete(editing)}
+                  >
+                    {t("common.remove")}
+                  </SheetButton>
+                ) : (
+                  <SheetCancel onClick={onClose} />
+                )}
+                <SheetButton
+                  type="submit"
+                  loading={create.isPending || update.isPending}
+                >
+                  {t("common.save")}
+                </SheetButton>
+              </SheetActions>
+            </Stack>
+          </form>
+        </>
+      )}
+    </Sheet>
   );
 }

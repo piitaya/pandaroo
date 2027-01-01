@@ -1,0 +1,33 @@
+.gauges {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3px;
+}
+
+.gauge {
+  display: flex;
+  align-items: flex-end;
+  width: 6px;
+  height: var(--gauge-height, 22px);
+  border-radius: 2px;
+  overflow: hidden;
+  background: light-dark(
+    var(--mantine-color-gray-3),
+    var(--mantine-color-dark-3)
+  );
+}
+
+.gauge[data-unknown] {
+  box-sizing: border-box;
+  border: 1px dashed
+    light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-2));
+  background: none;
+}
+
+.fill {
+  width: 100%;
+  background: light-dark(
+    var(--mantine-color-gray-7),
+    var(--mantine-color-dark-0)
+  );
+}

@@ -1,5 +1,16 @@
-import { and, desc, eq, gte, inArray, isNotNull, lt, lte } from "drizzle-orm";
-import { spoolHistory } from "./schema.js";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gte,
+  inArray,
+  isNotNull,
+  lt,
+  lte,
+  ne,
+} from "drizzle-orm";
+import { spoolHistory, spools } from "./schema.js";
 import type { AppDatabase } from "./database.js";
 
 export type SpoolHistoryRow = typeof spoolHistory.$inferSelect;
@@ -14,6 +25,13 @@ export interface ListHistoryOptions {
   to?: string;
   before?: string;
   limit: number;
+}
+
+export interface RemainReading {
+  tagId: string;
+  remain: number;
+  weight: number;
+  createdAt: string;
 }
 
 export interface SpoolHistoryRepository {
@@ -31,6 +49,7 @@ export interface SpoolHistoryRepository {
   findLatestAms(tagId: string): SpoolHistoryRow | undefined;
   findLatestWithRemain(tagId: string): SpoolHistoryRow | undefined;
   list(tagId: string, options: ListHistoryOptions): SpoolHistoryRow[];
+  listRemainReadings(): RemainReading[];
   updateRemain(id: number, remain: number | null): boolean;
   deleteById(id: number): boolean;
   deleteByTagId(tagId: string): number;
@@ -142,6 +161,28 @@ export function createSpoolHistoryRepository(
         .orderBy(desc(spoolHistory.createdAt), desc(spoolHistory.id))
         .limit(limit)
         .all();
+    },
+
+    listRemainReadings() {
+      return db
+        .select({
+          tagId: spoolHistory.tagId,
+          remain: spoolHistory.remain,
+          weight: spools.weight,
+          createdAt: spoolHistory.createdAt,
+        })
+        .from(spoolHistory)
+        .innerJoin(spools, eq(spools.tagId, spoolHistory.tagId))
+        .where(
+          and(
+            gte(spoolHistory.remain, 0),
+            isNotNull(spools.weight),
+            // Unload rows repeat the stored level, they are not AMS readings.
+            ne(spoolHistory.eventType, "ams_unload"),
+          ),
+        )
+        .orderBy(asc(spoolHistory.createdAt), asc(spoolHistory.id))
+        .all() as RemainReading[];
     },
 
     deleteByTagId(tagId) {

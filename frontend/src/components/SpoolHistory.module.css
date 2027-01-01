@@ -1,0 +1,113 @@
+.history {
+  margin-bottom: 16px;
+}
+
+.header,
+.dates {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--mantine-font-size-sm);
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.chart {
+  position: relative;
+  height: 150px;
+  margin: 16px 0 8px;
+}
+
+.tick {
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 0;
+  color: var(--muted);
+  font-size: var(--mantine-font-size-xs);
+}
+
+.tick::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--divider);
+}
+
+.tick span {
+  width: 48px;
+  text-align: right;
+}
+
+.plot {
+  position: absolute;
+  inset: 0 52px 0 0;
+  touch-action: pan-y;
+}
+
+.plot:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: var(--mantine-color-text);
+  stroke-linejoin: round;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.area {
+  fill: var(--mantine-color-text);
+  opacity: 0.12;
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--muted);
+  translate: -50%;
+}
+
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mantine-color-text);
+  box-shadow: 0 0 0 2px var(--card);
+  translate: -50% -50%;
+}
+
+.dates {
+  padding-right: 52px;
+  color: var(--muted);
+  font-size: var(--mantine-font-size-xs);
+  line-height: 16px;
+}
+
+.loader {
+  margin: 0 auto 16px;
+}
+
+.empty {
+  color: var(--muted);
+}
