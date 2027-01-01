@@ -57,6 +57,16 @@ describe("SpoolRepository", () => {
     spoolRepo.create(baseSpool);
     expect(spoolRepo.delete("TAG-1")).toBe(true);
     expect(spoolRepo.findByTagId("TAG-1")).toBeUndefined();
+    expect(spoolRepo.list()).toEqual([]);
+    expect(spoolRepo.delete("TAG-1")).toBe(false);
+  });
+
+  it("restores a deleted spool", () => {
+    spoolRepo.create(baseSpool);
+    expect(spoolRepo.restore("TAG-1")).toBe(false);
+    spoolRepo.delete("TAG-1");
+    expect(spoolRepo.restore("TAG-1")).toBe(true);
+    expect(spoolRepo.findByTagId("TAG-1")?.remain).toBe(80);
   });
 
   it("returns false when deleting non-existent spool", () => {

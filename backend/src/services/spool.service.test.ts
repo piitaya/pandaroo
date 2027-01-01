@@ -182,6 +182,17 @@ describe("SpoolService.delete", () => {
     expect(service.findByTagId("TAG-1")).toBeUndefined();
   });
 
+  it("brings a deleted spool back when it is read again", () => {
+    const first = service.upsert(baseReading(), { source: "ams" })!.spool;
+    service.delete("TAG-1");
+    updates = [];
+    const result = service.upsert(baseReading(), { source: "ams" })!;
+    expect(result.created).toBe(true);
+    expect(result.spool.first_seen).toBe(first.first_seen);
+    expect(updates).toEqual(["TAG-1"]);
+    expect(service.list()).toHaveLength(1);
+  });
+
   it("returns not_found when nothing matched", () => {
     expect(service.delete("MISSING")).toEqual({
       ok: false,

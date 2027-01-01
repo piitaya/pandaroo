@@ -69,11 +69,10 @@ describe("SpoolHistoryRepository.insertIfChanged", () => {
     expect((observed as { remain: number }).remain).toBe(80);
   });
 
-  it("foreign key cascades on spool delete", () => {
+  it("keeps the history of a deleted spool", () => {
     historyRepo.insert(baseEvent());
-    expect(historyRepo.findLatest("TAG-1")).toBeDefined();
     spoolRepo.delete("TAG-1");
-    expect(historyRepo.findLatest("TAG-1")).toBeUndefined();
+    expect(historyRepo.findLatest("TAG-1")).toBeDefined();
   });
 
   it("stores event_type verbatim", () => {

@@ -121,12 +121,17 @@ export function createSpoolService(deps: SpoolServiceDeps): SpoolService {
     upsert(data, options) {
       if (!data.tag_id) return undefined;
       const tagId = data.tag_id;
-      const existing = spoolRepo.findByTagId(tagId);
+      let existing = spoolRepo.findByTagId(tagId);
+      const restored = !existing && spoolRepo.restore(tagId);
+      if (restored) {
+        log.info({ tagId }, "Deleted spool is back");
+        existing = spoolRepo.findByTagId(tagId);
+      }
       const colorHexes = serializeColorHexes(data.color_hexes);
       const source = options?.source;
 
       let row: SpoolRow;
-      let created = false;
+      let created = restored;
 
       if (existing) {
         const next = {
@@ -149,7 +154,7 @@ export function createSpoolService(deps: SpoolServiceDeps): SpoolService {
           next.remain !== existing.remain ||
           next.lastUsed !== existing.lastUsed;
 
-        if (!changed) {
+        if (!changed && !restored) {
           if (source === "scan") bus.emit("spool:scanned", tagId);
           return { spool: enrichSpool(existing, mapping.byId), created: false };
         }
@@ -178,6 +183,7 @@ export function createSpoolService(deps: SpoolServiceDeps): SpoolService {
           lastUsed: options?.lastUsed ?? null,
           firstSeen: nowIso,
           lastUpdated: nowIso,
+          deletedAt: null,
         };
         spoolRepo.create(row);
         created = true;

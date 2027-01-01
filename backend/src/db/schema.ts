@@ -28,6 +28,7 @@ export const spools = sqliteTable(
       .notNull()
       .default(sql`(datetime('now'))`)
       .$onUpdate(() => new Date().toISOString()),
+    deletedAt: text("deleted_at"),
   },
   (t) => [index("spool_last_updated_idx").on(t.lastUpdated)],
 );

@@ -269,7 +269,8 @@ export const spoolRoutes: FastifyPluginAsync<SpoolRouteDeps> = async (
       schema: {
         operationId: "deleteSpool",
         tags: ["Spools"],
-        description: "Delete a spool. 409 when loaded in an AMS.",
+        description:
+          "Delete a spool. Its history is kept. 409 when loaded in an AMS.",
         params: Type.Object({ tagId: Type.String({ minLength: 1 }) }),
         response: { 204: Type.Null(), 404: ErrorResponse, 409: ErrorResponse },
       },

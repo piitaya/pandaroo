@@ -243,7 +243,7 @@
     "danger_zone": {
       "title": "Zone sensible",
       "remove_title": "Supprimer cette bobine",
-      "remove_hint": "Supprime la bobine et son historique.",
+      "remove_hint": "Retire la bobine de l'inventaire. Son historique est conservé.",
       "remove_disabled_hint": "Retirez la bobine de l'AMS d'abord."
     }
   },

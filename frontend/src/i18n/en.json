@@ -243,7 +243,7 @@
     "danger_zone": {
       "title": "Danger zone",
       "remove_title": "Remove this spool",
-      "remove_hint": "Deletes the spool and its history.",
+      "remove_hint": "Removes the spool from the inventory. Its history is kept.",
       "remove_disabled_hint": "Unload the spool from the AMS first."
     }
   },
