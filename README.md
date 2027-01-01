@@ -6,23 +6,25 @@
 
 <p align="center">Know which Bambu Lab filament you have left, from your phone or your computer.</p>
 
-Pandaroo runs at home, connects to your printers and reads the RFID tag of every spool in your AMS. It keeps an inventory with the remaining weight of each spool, even after you take it out.
-
 ![The inventory on a computer and the AMS page on a phone](docs/preview.png)
 
-> **Beta.** Pandaroo is still changing and can have bugs. Back up your data folder before you update.
+Before a print, you want to know if there is enough blue PLA left or if you need to open a new spool. Pandaroo tells you in a few taps, without going through your shelves.
+
+It is a small app that you host at home. It connects to your Bambu Lab printers and reads the RFID tag of every spool you load in an AMS, so the inventory fills itself. Each spool keeps its remaining weight after you take it out.
 
 ## What you can do
 
-- See what is in every AMS, with the grams left in each slot, the humidity and the temperature.
-- Find a spool by color. Tap a color, or type something like "blue matte".
-- Browse all Bambu Lab filaments and filter on the ones you don't have.
-- Follow how much filament you use, by color or by material.
-- Archive finished spools. They leave the inventory but still count in the stats.
-- Set the remaining weight yourself when the AMS doesn't report it.
-- Ask an AI assistant "what's left in black PLA?" through the [MCP server](#mcp-server).
+- 🎨 **Find a spool by color.** Tap a color or type "blue matte" to see what you have and how many grams are left.
+- 🖨️ **See what is loaded.** Every slot of every AMS, with the grams left, the humidity and the temperature.
+- ⚖️ **Keep the weights right.** The AMS updates them while you print, and you can set one yourself when it doesn't know.
+- 🛒 **Know what to buy.** Browse all Bambu Lab colors and show only the ones you don't have.
+- 📊 **Follow what you use.** Filament used over the last month, 3 months or year, by color or by material.
+- 📦 **Archive finished spools.** They leave the inventory but still count in the stats.
+- 💬 **Ask an AI assistant.** "What's left in black PLA?" works through the [MCP server](#mcp-server).
 
-The interface is in English and French.
+You need a Bambu Lab printer with an AMS, and genuine Bambu Lab spools. Spools from other brands have no tag that Pandaroo can read, so they only show up while they are in the AMS. The interface is in English and French.
+
+> **Beta.** Pandaroo is still changing and can have bugs. Back up your data folder before you update.
 
 ## Install
 
@@ -51,6 +53,8 @@ services:
 
 Then open [http://localhost:4000](http://localhost:4000).
 
+On your phone, open the address of your server instead of `localhost`. On an iPhone, use _Share → Add to Home Screen_ in Safari to open Pandaroo like an app.
+
 | Image tag       | What you get                           |
 | --------------- | -------------------------------------- |
 | `beta`          | The latest beta, recommended for now   |
@@ -61,7 +65,7 @@ Then open [http://localhost:4000](http://localhost:4000).
 ## Add your printer
 
 1. On the printer's touchscreen, note the serial number (_Settings → Device_), then the IP address and the access code (_Settings → Network → LAN-only mode_).
-2. In Pandaroo, open **Settings**, tap **Add** and fill in the form.
+2. In Pandaroo, open **Settings**, tap **Add a printer** and fill in the form.
 3. Load a Bambu Lab spool in the AMS. It appears in the inventory once the printer has read its tag.
 
 If the printer does not connect, the AMS page tells you why:
