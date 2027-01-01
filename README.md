@@ -1,6 +1,10 @@
-# Pandaroo
+<p align="center">
+  <img src="frontend/public/logo.svg" width="96" alt="">
+</p>
 
-Know which Bambu Lab filament you have left, from your phone or your computer.
+<h1 align="center">Pandaroo</h1>
+
+<p align="center">Know which Bambu Lab filament you have left, from your phone or your computer.</p>
 
 Pandaroo runs at home, connects to your printers and reads the RFID tag of every spool in your AMS. It keeps an inventory with the remaining weight of each spool, even after you take it out.
 
