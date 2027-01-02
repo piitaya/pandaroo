@@ -75,7 +75,7 @@ export function UsageChart({
       role="group"
       aria-label={t("stats.chart_label")}
       onKeyDown={onKeyDown}
-      onPointerLeave={(e) => e.pointerType === "mouse" && onActiveChange(null)}
+      onPointerLeave={(e) => e.pointerType !== "touch" && onActiveChange(null)}
       onBlur={(e) =>
         !e.currentTarget.contains(e.relatedTarget) && onActiveChange(null)
       }
@@ -105,7 +105,7 @@ export function UsageChart({
             tabIndex={index === (active ?? buckets.length - 1) ? 0 : -1}
             aria-label={`${formatBucket(bucket, period, i18n.language)}, ${formatWeight(bucket.total, i18n.language)}`}
             onPointerEnter={(e) =>
-              e.pointerType === "mouse" &&
+              e.pointerType !== "touch" &&
               onActiveChange(bucket.total > 0 ? index : null)
             }
             onFocus={(e) =>

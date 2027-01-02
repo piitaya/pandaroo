@@ -14,6 +14,7 @@ import "./index.css";
 import App from "./App";
 import { cssVariablesResolver, theme } from "./theme";
 import { isAuthRequiredError } from "./api";
+import { sendQuickTapsToTheRightButton } from "./lib/quickTaps";
 import { noteAuthFailure } from "./lib/session";
 import "./i18n";
 
@@ -37,6 +38,8 @@ const queryClient = new QueryClient({
 const colorSchemeManager = localStorageColorSchemeManager({
   key: "color-scheme",
 });
+
+sendQuickTapsToTheRightButton();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

@@ -30,6 +30,7 @@ function CenteredDialog({ opened, onClose, children }: Props) {
       opened={opened}
       onClose={onClose}
       centered
+      lockScroll={false}
       size={420}
       classNames={{ content: classes.dialog }}
     >
@@ -70,6 +71,7 @@ function BottomSheet({ opened, onClose, children }: Props) {
       onClose={onClose}
       onExitTransitionEnd={() => setDrag(0)}
       position="bottom"
+      lockScroll={false}
       classNames={{ content: classes.sheet }}
       styles={{ content: { translate: `0 ${drag}px` } }}
     >

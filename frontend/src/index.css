@@ -1,4 +1,5 @@
 :root {
+  --header-height: calc(56px + env(safe-area-inset-top));
   --page-gutter: max(20px, calc(50% - 580px));
   --inset: 16px;
   --muted: var(--mantine-color-dimmed);
@@ -48,6 +49,15 @@
   :root {
     --page-gutter: 16px;
     --inset: 14px;
+  }
+}
+
+/* iOS blurs the top of installed apps, below the status bar. */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    :root {
+      --header-height: calc(76px + env(safe-area-inset-top));
+    }
   }
 }
 

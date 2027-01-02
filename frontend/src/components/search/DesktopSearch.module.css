@@ -16,7 +16,7 @@
   top: 0;
   align-self: start;
   box-sizing: border-box;
-  max-height: calc(100dvh - 56px);
+  max-height: calc(100dvh - var(--header-height));
   padding: 16px 0 28px;
   scroll-padding-block: 16px 28px;
   overflow-y: auto;
