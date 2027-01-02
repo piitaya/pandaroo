@@ -69,8 +69,14 @@ html {
 
 body {
   overflow: hidden;
-  background: var(--surface);
+  background: var(--mantine-color-body);
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 48em) {
+  body {
+    background: var(--surface);
+  }
 }
 
 /* iOS Safari zooms the viewport whenever a focused form control has a

@@ -51,3 +51,13 @@
     color: var(--mantine-color-text);
   }
 }
+
+/* iOS blurs the top of installed apps, below the status bar. */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    .header {
+      height: calc(76px + env(safe-area-inset-top));
+      padding-top: calc(20px + env(safe-area-inset-top));
+    }
+  }
+}
